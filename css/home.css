@@ -1,0 +1,649 @@
+/* home3.css */
+@import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* === Reset Defaults === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Amaranth', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body,
+html {
+    height: 100%;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2a2a2a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    gap: 50px;
+    background-image: url("/image/photo_2025-11-18_18-35-09.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* === Header Styles === */
+header {
+    width: 100%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(138, 99, 210, 0.1));
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: slideInFromTop 0.8s ease-out;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+header:hover {
+    box-shadow: 0 10px 30px rgba(138, 99, 210, 0.3);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(45deg, #39aaff, #8a63d2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff6b6b;
+    transform: scale(1.1);
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+/* Section Styles */
+section {
+    width: 100%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(57, 170, 255, 0.1));
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 40px;
+    margin-bottom: 20px;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: slideInFromBottom 0.8s ease-out 0.2s both;
+
+    margin-top: 50px;
+}
+
+section:hover {
+    box-shadow: 0 10px 30px rgba(57, 170, 255, 0.3);
+    transform: translateY(-5px);
+}
+
+section h1,
+section h3 {
+    color: #fff;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #fff, #39aaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+section p {
+    color: #eee;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+section a {
+    color: #39aaff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+section a:hover {
+    color: #ff6b6b;
+    transform: scale(1.05);
+}
+
+/* Specific for #home */
+#home {
+    margin-top: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+#home h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#home p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin-bottom: 10px;
+}
+
+#home a {
+    margin: 10px;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #8a63d2, #39aaff);
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 99, 210, 0.3);
+}
+
+#home a:hover {
+    background: linear-gradient(45deg, #8a63d2a9, #8f77f9);
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+}
+
+/* Specific for #ourservices */
+#ourservices h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+#ourservices>div {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.serviceimg {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(138, 99, 210, 0.1));
+    border-radius: 15px;
+    padding: 30px 20px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.serviceimg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.serviceimg:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 12px 30px rgba(138, 99, 210, 0.4);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(57, 170, 255, 0.2));
+}
+
+.serviceimg:hover::before {
+    left: 100%;
+}
+
+.serviceimg img {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.serviceimg:hover img {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.serviceimg p {
+    color: #eee;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Specific for #exploreevent */
+#exploreevent {
+    padding: 30px;
+}
+
+.eventlist {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px;
+    gap: 25px;
+    max-width: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 99, 210, 0.5) transparent;
+}
+
+.eventlist::-webkit-scrollbar {
+    height: 8px;
+}
+
+.eventlist::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.eventlist::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #8a63d2, #39aaff);
+    border-radius: 10px;
+}
+
+.eventlist>div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    margin-right: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    height: 300px;
+}
+
+.eventlist>div:first-child h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.eventlist a {
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #8a63d2, #ff6b6b);
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 99, 210, 0.3);
+}
+
+.eventlist a:hover {
+    background: linear-gradient(45deg, #8a63d2a9, #39aaff);
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(57, 170, 255, 0.5);
+}
+
+.eventcard {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(57, 170, 255, 0.1));
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 280px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: slideInFromRight 0.6s ease-out both;
+}
+
+.eventcard:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.eventcard:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+.eventcard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.eventcard:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 12px 30px rgba(57, 170, 255, 0.4);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(138, 99, 210, 0.2));
+}
+
+.eventcard:hover::before {
+    left: 100%;
+}
+
+.eventcard img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.eventcard:hover img {
+    transform: scale(1.1);
+}
+
+.eventcard h3 {
+    margin: 8px 0;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.eventcard .details-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #39aaff, #ff6b6b);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(57, 170, 255, 0.3);
+}
+
+.eventcard .details-btn:hover {
+    background: linear-gradient(45deg, #ff6b6b, #39aaff);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+/* Specific for #aboutus */
+#aboutus h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+#aboutus p {
+    font-size: 1.1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Specific for #contact */
+#contact h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+#contact>div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#contact>div>div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    transition: transform 0.3s ease, background 0.3s ease;
+    min-width: 300px;
+    justify-content: flex-start;
+}
+
+#contact>div>div:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+#contact img {
+    width: 35px;
+    height: 35px;
+    transition: transform 0.3s ease;
+}
+
+#contact>div>div:hover img {
+    transform: rotate(15deg);
+}
+
+#contact a {
+    color: #39aaff;
+    font-size: 1.1rem;
+}
+
+#contact a:hover {
+    color: #ff6b6b;
+}
+
+/* === Footer Styles === */
+footer {
+    width: 100%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(138, 99, 210, 0.1));
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: slideInFromBottom 0.8s ease-out 0.4s both;
+}
+
+footer:hover {
+    box-shadow: 0 10px 30px rgba(138, 99, 210, 0.3);
+    transform: translateY(-2px);
+}
+
+footer p {
+    color: #eee;
+    font-size: 1rem;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* === Responsive Design === */
+
+/*
+
+
+
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+
+        margin-left: 15px;
+        margin-right: 15px;
+        width: calc(100% - 30px);
+        /* Adjust width to account for margins 
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }*/
+
+/* === Responsive Design - 600px Only === */
+@media (max-width: 600px) {
+    /*
+    body,
+    html {
+        padding: 0 20px;
+        gap: 30px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        margin-left: 15px;
+        margin-right: 15px;
+        width: calc(100% - 70px);
+        max-width: none;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+}*/
+
+    body,
+    html {
+        padding: 0 20px;
+        gap: 30px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    section {
+        padding: 25px;
+        margin-top: 100px;
+    }
+
+    #home {
+        margin-top: 180px;
+    }
+
+    #home h3 {
+        font-size: 1.5rem;
+    }
+
+    #home p {
+        font-size: 1.1rem;
+    }
+
+    #ourservices>div {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .serviceimg {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .eventlist {
+        flex-direction: column;
+        overflow-x: visible;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+    .eventlist>div:first-child {
+        min-width: auto;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 20px;
+        height: auto;
+    }
+
+    .eventcard {
+        min-width: auto;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #contact>div>div {
+        min-width: auto;
+        width: 100%;
+    }}
