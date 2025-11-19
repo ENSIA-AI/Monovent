@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join event</title>
+    <link rel="stylesheet" href="/css/join.css">
+</head>
+
+<body>
+    <header>
+        <h1>MONOVENT</h1>
+        <nav>
+            <ul>
+                <li><a href="/html/index.html#home">Home</a></li>
+                <li><a href="/html/index.html#ourservices">Services</a></li>
+                <li><a href="/html/index.html#exploreevent">Events</a></li>
+                <li><a href="/html/index.html#aboutus">About</a></li>
+                <li><a href="/html/index.html#contact">Contact</a></li>
+                <li><a href="/html_code/user_profile.html">profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="joinevent">
+        <h1>Join Event</h1>
+        <form id="joineventform">
+            <div>
+                <label for="experience">Describe your previous experiences</label>
+                <textarea id="experience" rows="4" maxlength="1000"></textarea>
+            </div>
+
+            <div>
+                <label for="motivation">Your motivation for joining</label>
+                <textarea id="motivation" rows="4" maxlength="1000" ></textarea>
+            </div>
+
+            <div id="AvailableRoles">
+                <label>Choose roles you think they suit you for this event</label>
+                <!--
+                ADDED BY JS
+                <label>
+                    <input type="checkbox" name="role" value="" id="">
+                </label>
+                -->
+
+            </div>
+
+            <div id="attendance">
+                <label>Can you attend a meeting before the event?</label>
+                <label>
+                    <input type="radio" name="meeting" value="yes"> Yes
+                </label>
+                <label>
+                    <input type="radio" name="meeting" value="maybe"> Maybe
+                </label>
+                <label>
+                    <input type="radio" name="meeting" value="no"> No
+                </label>
+            </div>
+
+            <div id="add-comments">
+                <label for="comment">Additional comments</label>
+                <textarea id="comment" rows="3" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="submit">Submit</button>
+                <button type="button" id="cancel-join" class="cancel">Cancel</button>
+                <small></small>
+            </div>
+
+
+        </form>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2025 Monovent. All rights reserved.</p>
+    </footer>
+
+</body>
+<script src="/js/join2.js"></script>
+
+</html>
