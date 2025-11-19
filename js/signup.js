@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (isValid) {
             // If form is valid, redirect to verification page
-            window.location.href = '../html/accul.html';
+            window.location.href = '/Monovent/html/index.html';
         }
     });
     function validateForm() {
