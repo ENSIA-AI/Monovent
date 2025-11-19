@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add event</title>
+    <link rel="stylesheet" href="../css/addevent.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li class="navlinks"><a href="#">Home</a></li>
+                <li class="navlinks"><a href="#services">Services</a></li>
+                <li class="navlinks"><a href="#events">Events</a></li>
+                <li class="navlinks"><a href="#about">About</a></li>
+                <li class="navlinks"><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section class="add-event-container">
+        <h2>Add new event </h2>
+
+        <form class="eventform">
+            <input type="text" id="eventname" placeholder="Enter the event title">
+            <input type="text" id="description" placeholder="Enter the event description" >
+
+            <div class="info-row">
+                <input type="date" class="small-input">
+                <input type="time" class="small-input">
+                <input type="url" class="small-input" placeholder="Location (Google Maps link)">
+            </div>
+
+            <div class="image">
+                <label for="imageUpload">Upload the event image (PNG only)</label>
+                <input type="file" id="imageUpload" accept="image/png">
+            </div>
+
+            <div class="file-upload">
+                <label for="fileInput" id="fileLabel">Upload the event agenda (pdf only)</label>
+                <input type="file" id="fileInput" accept="application/pdf">
+            </div>
+
+            <section class="role">
+                <h3>Add roles for this event</h3>
+
+                <div class="role-box">
+                    <span class="plus-icon">+</span>
+                </div>
+
+            </section>
+
+            <div class="popup_form">
+                <div class="form_details">
+                    <h3>Add new role</h3>
+
+                    <input type="text" placeholder="Add new role" class="input-role">
+
+                    <textarea placeholder="Add tasks" class="input-tasks"></textarea>
+
+                    <div class="role-type">
+                        <label><input type="radio" name="roleType" value="paid">paid</label>
+                        <label><input type="radio" name="roleType" value="Volunteer"> Volunteer</label>
+                    </div>
+
+
+                    <div class="popup-buttons">
+                        <button type="button" class="cancel">Cancel</button>
+                        <button type="button" class="submit">Add</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <input type="url" id="instagram" placeholder="Enter your instagram link">
+            <input type="url" id="linkedIn" placeholder="Enter your linkedIN link">
+
+            <div class="buttons">
+                <button class="cancel">Cancel</button>
+                <button class="submit">Submit</button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+
+<script src="script/addevent.js"></script>
+</body>
+
+</html>
