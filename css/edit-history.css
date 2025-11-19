@@ -1,0 +1,622 @@
+.edit-history-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.edit-history-form {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Form Section Styles */
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h3 {
+    color: #a8e6cf;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Form Labels */
+.form-group label {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group label i {
+    margin-right: 8px;
+    width: 16px;
+}
+
+/* Form Inputs */
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #a8e6cf;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.1);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Date Input Container */
+.date-input-container {
+    position: relative;
+}
+
+.date-input-container .form-input {
+    padding-right: 40px;
+}
+
+.date-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+}
+
+/* Textarea */
+.form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 120px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: #a8e6cf;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.1);
+}
+
+.form-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Select Input */
+.form-input[type="select"],
+select.form-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='rgba(255,255,255,0.6)' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+/* Image Upload Styles */
+.image-upload-container {
+    text-align: center;
+}
+
+.image-preview {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.image-preview:hover {
+    border-color: rgba(168, 230, 207, 0.6);
+    transform: translateY(-2px);
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-preview:hover .image-overlay {
+    opacity: 1;
+}
+
+.upload-image-btn {
+    background: rgba(168, 230, 207, 0.2);
+    color: #a8e6cf;
+    border: 1px solid rgba(168, 230, 207, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.upload-image-btn:hover {
+    background: rgba(168, 230, 207, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Skills Container */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.skill-tag {
+    background: rgba(168, 230, 207, 0.2);
+    color: #a8e6cf;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    border: 1px solid rgba(168, 230, 207, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background: rgba(168, 230, 207, 0.3);
+    transform: translateY(-1px);
+}
+
+.remove-skill {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.remove-skill:hover {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+}
+
+.add-skill-container {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.skill-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: white;
+    font-size: 13px;
+    width: 150px;
+    transition: all 0.3s ease;
+}
+
+.skill-input:focus {
+    outline: none;
+    border-color: #a8e6cf;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.skill-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.add-skill-btn {
+    background: rgba(168, 230, 207, 0.3);
+    color: #a8e6cf;
+    border: 1px solid rgba(168, 230, 207, 0.4);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.add-skill-btn:hover {
+    background: rgba(168, 230, 207, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Character Count */
+.character-count {
+    text-align: right;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.5rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cancel-btn-large {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.cancel-btn-large:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.save-btn-large {
+    background: linear-gradient(45deg, #a8e6cf, #88d8b0);
+    color: #333;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.save-btn-large:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(168, 230, 207, 0.4);
+}
+
+.delete-btn-large {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    font-size: 14px;
+}
+
+.delete-btn-large:hover {
+    background: rgba(255, 107, 107, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animated-section {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Better responsive design */
+@media (max-width: 768px) {
+    .edit-history-container {
+        padding: 1rem;
+        margin: 1rem;
+    }
+    
+    .edit-history-form {
+        padding: 1.5rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column-reverse;
+        gap: 0.75rem;
+    }
+    
+    .delete-btn-large {
+        margin-right: 0;
+        width: 100%;
+        order: 3;
+    }
+    
+    .cancel-btn-large,
+    .save-btn-large {
+        width: 100%;
+    }
+    
+    .image-preview {
+        width: 150px;
+        height: 120px;
+    }
+    
+    .skills-container {
+        justify-content: center;
+    }
+    
+    .add-skill-container {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .skill-input {
+        width: 120px;
+    }
+}
+
+
+
+.field-error {
+    color: #ff6b6b !important;
+    font-size: 12px;
+    margin-top: 5px;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Make required fields more obvious */
+.form-input[required] + label::after,
+.form-textarea[required] + label::after {
+    content: " *";
+    color: #ff6b6b;
+}
+
+/* Card styles for history items in experience tab */
+.card-skills {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.card-links {
+    margin-top: 8px;
+}
+
+.card-links a {
+    color: #a8e6cf;
+    text-decoration: none;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.card-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .edit-history-container {
+        padding: 1.5rem;
+    }
+    
+    .edit-history-form {
+        padding: 1.5rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+}
+
+/* Mobile Devices (600px and below) */
+@media (max-width: 600px) {
+    /* Main Container */
+    .edit-history-container {
+        padding: 10px;
+        margin: 5px;
+    }
+    
+    .edit-history-form {
+        padding: 15px;
+        margin-top: 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Form Sections */
+    .form-section {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    .form-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Image Section */
+    .image-preview {
+        width: 150px;
+        height: 120px;
+    }
+    
+    .upload-image-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    /* Form Elements */
+    .form-input, .form-textarea, .form-select {
+        padding: 12px 14px;
+        font-size: 16px;
+        min-height: 44px;
+    }
+    
+    .form-textarea {
+        min-height: 120px;
+    }
+
+    /* Skills Section */
+    .skills-container {
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .skill-tag {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    .add-skill-container {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .skill-input {
+        width: 100%;
+        margin-bottom: 8px;
+        font-size: 16px;
+        min-height: 44px;
+    }
+    
+    .add-skill-btn {
+        width: 100%;
+        padding: 12px;
+        min-height: 44px;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .cancel-btn-large, .save-btn-large {
+        width: 100%;
+        justify-content: center;
+        padding: 15px 20px;
+        min-height: 50px;
+        font-size: 16px;
+    }
+
+    /* Character Count */
+    .character-count {
+        font-size: 12px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+}

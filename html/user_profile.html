@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Monovent-user-profile</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Monovent/css/style.css">
+    <link rel="stylesheet" href="/Monovent/css/review-modal.css">
+
+</head>
+
+<body>
+
+
+    <div class="profile-card">
+        <!-- LEFT SIDE -->
+        <div class="profile-left">
+            <div class="image-profile">
+                <img class="profile-pic" src="/Monovent/img/photo_profile_main.jpg" alt="Profile Picture">
+            </div>
+            <div class="user-name">
+                <h2 data-field="fullName">Sara Benali</h2>
+                <p style="color: #aaaaaa; font-size: 14px;">Full Stack Web Developer</p>
+                <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university">ENSIA</p>
+                <button onclick="location.href='edit-profile.html'">Edit</button>
+            </div>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="profile-divider"></div>
+
+        <!-- RIGHT SIDE -->
+        <div class="profile-right">
+            <div class="profile-info">
+                <div class="titles">
+                    <p>Availability :</p>
+                    <p>Age :</p>
+                    <p>Location :</p>
+                    <p>Years experience :</p>
+                </div>
+
+                <div class="details">
+                    <p data-field="availability">Full-time (40hr/h)</p>
+                    <p data-field="age">22</p>
+                    <p data-field="location">Sidi Abdellah, Zeralda</p>
+                    <p data-field="experience">3</p>
+                </div>
+            </div>
+
+            <div class="socials">
+                <a href="https://github.com/" target="_blank" class="social-link github-link" data-field="github">
+                    <img class="github-icon" src="/Monovent/img/icons/github.svg" alt="github">
+                </a>
+                <a href="https://x.com/" target="_blank" class="social-link twitter-link" data-field="twitter">
+                    <img class="twitter-icon" src="/Monovent/img/icons/twitter.svg" alt="twitter">
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" class="social-link instagram-link"
+                    data-field="instagram">
+                    <img class="instagram-icon" src="/Monovent/img/icons/instagram.svg" alt="instagram">
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" class="social-link linkedin-link"
+                    data-field="linkedin">
+                    <img class="linkedin-icon" src="/Monovent/img/icons/linkedin.svg" alt="linkedin">
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" class="social-link facebook-link"
+                    data-field="facebook">
+                    <img class="facebook-icon" src="/Monovent/img/icons/facebook.svg" alt="Facebook">
+                </a>
+                <a href="https://www.pinterest.com/" target="_blank" class="social-link pinterest-link"
+                    data-field="pinterest">
+                    <img class="pinterest-icon" src="/Monovent/img/icons/pinterest.svg" alt="pinterest">
+                </a>
+            </div>
+        </div>
+
+    </div>
+    <div class="tabs">
+        <div class="tab active" data-tab="profile">Profile</div>
+        <div class="tab" data-tab="experience">Experience</div>
+    </div>
+
+
+
+    <!-- === PROFILE TAB === -->
+    <div id="profile" class="tab-content active">
+        <div class="profile-grid">
+            <!-- LEFT COLUMN -->
+            <div class="profile-column small">
+                <h3>Personal Information</h3>
+                <div class="personal-info-flex">
+                    <div class="titles-left">
+                        <p><img class="phone-icon" src="/Monovent/img/icons/phone.svg"> <strong>Phone:</strong></p>
+                        <p> <img class="email-icon" src="/Monovent/img/icons/email.svg"><strong>Email:</strong></p>
+                        <p> <img class="DOB-icon" src="/Monovent/img/icons/date-birth.svg"><strong>Date of birth:</strong></p>
+                        <p> <img class="Gender-icon" src="/Monovent/img/icons/gender.svg"><strong>Gender:</strong></p>
+                    </div>
+                    <div class="titles-information-right">
+                        <p data-field="phone">0505 05 05 05</p>
+                        <p data-field="email">hello555@gmail.com</p>
+                        <p data-field="dob">15/09/2006</p>
+                        <p data-field="gender">Female</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- MIDDLE COLUMN (bigger) -->
+            <div class="profile-column large">
+                <h3>About</h3>
+                <p data-field="about">Sarah Benali, a passionate Web Developer with over 3 years of experience
+                    building responsive and
+                    user-friendly websites. I specialize in HTML, CSS, JavaScript, and React, and I love turning ideas
+                    into elegant digital experiences.I've worked on projects ranging from personal portfolios to
+                    full-stack web applications. My goal is to create clean, accessible, and visually appealing
+                    interfaces that make the web a better place for everyone.
+                </p>
+                <hr class="section-devider">
+                <h3>Skills</h3>
+                <div class="skills" data-field="skills">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+                    <span>Python</span><span>SQL</span><span>Node.js</span><span>UX/UI</span>
+                </div>
+                <hr class="section-devider">
+                <div class="lang">
+                    <h3>Languages</h3>
+                    <div class="languages-container" data-field="languages">
+                        <span class="language-item">🇩🇿 Arabic</span>
+                        <span class="language-item">🇬🇧 English</span>
+                        <span class="language-item">🇫🇷 French</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="profile-2column small">
+                <div>
+                    <h3>Rating & Reviews</h3>
+                    <div class="rating-columns">
+                        <div class="average-rating">
+                            <h2>4.9</h2>
+                        </div>
+                        <div class="rating-stars">
+                            <p style="margin-bottom: 2px;"><strong>★★★★★</strong></p>
+                            <p style="margin-top: 2px; font-size: 11px; color: #cccccc;">Based on 120 reviews</p>
+                        </div>
+                        <div class="review-btn-container">
+                            <button class="review-btn">Write Review</button>
+                        </div>
+                    </div>
+                    <div class="rating-bars">
+                        <div class="bar">
+                            <span>5</span>
+                            <div class="bar-fill-background">
+                                <div class="bar-fill" data-width="78"></div>
+                            </div>
+                            <span>78%</span>
+                        </div>
+                        <div class="bar">
+                            <span>4</span>
+                            <div class="bar-fill-background">
+                                <div class="bar-fill" data-width="15"></div>
+                            </div>
+                            <span>15%</span>
+                        </div>
+                        <div class="bar">
+                            <span>3</span>
+                            <div class="bar-fill-background">
+                                <div class="bar-fill" data-width="5"></div>
+                            </div>
+                            <span>5%</span>
+                        </div>
+                        <div class="bar">
+                            <span>2</span>
+                            <div class="bar-fill-background">
+                                <div class="bar-fill" data-width="2"></div>
+                            </div>
+                            <span>2%</span>
+                        </div>
+                        <div class="bar">
+                            <span>1</span>
+                            <div class="bar-fill-background">
+                                <div class="bar-fill" data-width="0"></div>
+                            </div>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIQUE REVIEWS - NO DUPLICATES -->
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <p class="reviewer-name">Imad Imad</p>
+                            <p class="reviewer-title">UI/UX Designer</p>
+                        </div>
+                        <span class="review-date">Nov 7, 2024</span>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-content">I really like her work, but there are some small issues that can be
+                        improved. The attention to detail is impressive and the communication was excellent throughout
+                        the project.</p>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <p class="reviewer-name">Sarah Johnson</p>
+                            <p class="reviewer-title">Product Manager</p>
+                        </div>
+                        <span class="review-date">Nov 5, 2024</span>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-content">Exceptional work! Delivered ahead of schedule and exceeded all
+                        expectations. Will definitely work with again on future projects.</p>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <p class="reviewer-name">Alex Chen</p>
+                            <p class="reviewer-title">Frontend Developer</p>
+                        </div>
+                        <span class="review-date">Nov 2, 2024</span>
+                    </div>
+                    <div class="review-rating">★★★★☆</div>
+                    <p class="review-content">Great collaboration and technical skills. The code was clean and
+                        well-documented. Minor delays but overall excellent quality.</p>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <p class="reviewer-name">Maria Rodriguez</p>
+                            <p class="reviewer-title">Creative Director</p>
+                        </div>
+                        <span class="review-date">Oct 28, 2024</span>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-content">Outstanding creativity and problem-solving skills. Brought fresh ideas to
+                        the table and executed them flawlessly.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- === EXPERIENCE TAB === -->
+    <div id="experience" class="tab-content">
+        <div class="experience-container">
+            <!-- PORTFOLIO SECTION -->
+            <div class="portfolio-section">
+                <div class="section-header">
+                    <h1 class="section-main-title">Portfolio</h1>
+                    <a href="portfolio-full.html" class="see-all-link">See All</a>
+                </div>
+
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio1.jpg" alt="AF ETC - ENSIA">
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT ABC - NHSM</div>
+                            <div class="card-date">september 23,2025</div>
+                            <div class="card-text">
+                               building a program that help students in universities to do their mathematical homeworks ……
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio2.jpg" alt="AI GOG - ENSIA">
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT EBEC - ENSIA</div>
+                            <div class="card-date">october 07,2025</div>
+                            <div class="card-text">
+                                designing a website for managing events and searching for more informations
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio3.jpg" alt="AI ABC - NHSM">
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT GDG - ENSIA</div>
+                            <div class="card-date">november 19,2025</div>
+                            <div class="card-text">
+                                helping in the organisation of the event and designing the posters and the flyers
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio4.jpg" alt="AI ETC - ENSIA">
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT ETC - ENSIA</div>
+                            <div class="card-date">decomber 31,2025</div>
+                            <div class="card-text">
+                               building a c++ program that can calculate the sum , the product , the substraction of two complex
+                                numbers
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section-divider">---</div>
+
+            <!-- HISTORY SECTION -->
+            <div class="portfolio-section">
+                <div class="section-header">
+                    <h1 class="section-main-title">History</h1>
+                    <a href="history-full.html" class="see-all-link">See All</a>
+                </div>
+
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio1.jpg" alt="AI ETC - ENSIA">
+                            <button class="edit-card-btn" onclick="editHistory('0')" data-history-id="0">✏️
+                                Edit</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT GDG - ENSIA</div>
+                            <div class="card-date">september 23,2025</div>
+                            <div class="card-text">
+                                building a c++ program that can calculate the sum , the product , the substraction of two complex
+                                numbers
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio2.jpg" alt="AI ETC - ENSIA">
+                            <button class="edit-card-btn" onclick="editHistory('1')" data-history-id="1">✏️
+                                Edit</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT ETC - ENSIA</div>
+                            <div class="card-date">september 23,2025</div>
+                            <div class="card-text">
+                                helping in the organisation of the event and designing the posters and the flyers
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio3.jpg" alt="AI ETC - ENSIA">
+                            <button class="edit-card-btn" onclick="editHistory('2')" data-history-id="2">✏️
+                                Edit</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT ABC - NHSM</div>
+                            <div class="card-date">september 23,2025</div>
+                            <div class="card-text">
+                                building a website that help students in universities to do their mathematical homeworks ……
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="/Monovent/img/portofolio4.jpg" alt="AI ETC - ENSIA">
+                            <button class="edit-card-btn" onclick="editHistory('3')" data-history-id="3">✏️
+                                Edit</button>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">AT EBEC - ENSIA</div>
+                            <div class="card-date">september 23,2025</div>
+                            <div class="card-text">
+                               designing a website for managing events and searching for more informations
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-button-container">
+                    <button class="add-new-btn" onclick="location.href='add-history.html'">+ Add New History
+                        Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Review Modal -->
+    <div id="reviewModal" class="review-modal">
+        <div class="review-modal-content">
+            <div class="floating-shapes"></div>
+
+            <div class="review-modal-header">
+                <h2>Share Your Experience</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="review-modal-scroll">
+                <div class="review-question">
+                    <div class="emoji-animation">✨</div>
+                    <h3>How was your experience with <span class="user-highlight">Sarah Benali</span>?</h3>
+                </div>
+
+                <div class="rating-section">
+                    <div class="rating-stars-input">
+                        <span class="star" data-rating="1">☆</span>
+                        <span class="star" data-rating="2">☆</span>
+                        <span class="star" data-rating="3">☆</span>
+                        <span class="star" data-rating="4">☆</span>
+                        <span class="star" data-rating="5">☆</span>
+                    </div>
+                    <div class="rating-text">Tap the stars to rate</div>
+                </div>
+
+                <div class="review-form">
+                    <textarea class="review-textarea"
+                        placeholder="Tell us about your experience... What stood out? Any suggestions for improvement?"
+                        rows="6"></textarea>
+
+                    <div class="character-count">
+                        <span class="current-chars">0</span>/500 characters
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-actions">
+                <button class="cancel-review">Cancel</button>
+                <button class="submit-review" disabled>Post Review</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Load and display saved profile data
+        document.addEventListener('DOMContentLoaded', function () {
+            loadProfileData();
+
+            // Check if we're coming from edit page with updates
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('updated')) {
+                showSuccessMessage();
+            }
+        });
+
+        function loadProfileData() {
+            const savedData = localStorage.getItem('profileData');
+            if (savedData) {
+                try {
+                    const profileData = JSON.parse(savedData);
+
+                    // Update profile page with saved data
+                    updateProfileDisplay(profileData);
+                    console.log('Profile data loaded successfully');
+                } catch (error) {
+                    console.error('Error loading profile data:', error);
+                }
+            } else {
+                console.log('No saved profile data found');
+            }
+        }
+
+        function updateProfileDisplay(profileData) {
+            // Update basic information
+            if (profileData.fullName) {
+                const nameElement = document.querySelector('.profile-name, .user-name, [data-field="fullName"]');
+                if (nameElement) nameElement.textContent = profileData.fullName;
+            }
+
+            if (profileData.email) {
+                const emailElement = document.querySelector('.profile-email, .user-email, [data-field="email"]');
+                if (emailElement) emailElement.textContent = profileData.email;
+            }
+
+            if (profileData.phone) {
+                const phoneElement = document.querySelector('.profile-phone, .user-phone, [data-field="phone"]');
+                if (phoneElement) phoneElement.textContent = profileData.phone;
+            }
+
+            if (profileData.location) {
+                const locationElement = document.querySelector('.profile-location, .user-location, [data-field="location"]');
+                if (locationElement) locationElement.textContent = profileData.location;
+            }
+
+            if (profileData.age) {
+                const ageElement = document.querySelector('.profile-age, .user-age, [data-field="age"]');
+                if (ageElement) ageElement.textContent = profileData.age + ' years';
+            }
+
+            if (profileData.experience) {
+                const expElement = document.querySelector('.profile-experience, .user-experience, [data-field="experience"]');
+                if (expElement) expElement.textContent = profileData.experience + ' years experience';
+            }
+
+            if (profileData.availability) {
+                const availabilityElement = document.querySelector('.profile-availability, .user-availability, [data-field="availability"]');
+                if (availabilityElement) availabilityElement.textContent = profileData.availability;
+            }
+
+            // Update about section
+            if (profileData.about) {
+                const aboutElement = document.querySelector('.profile-about, .user-about, .about-text, [data-field="about"]');
+                if (aboutElement) aboutElement.textContent = profileData.about;
+            }
+
+            // Update gender
+            if (profileData.gender) {
+                const genderElement = document.querySelector('.profile-gender, .user-gender, [data-field="gender"]');
+                if (genderElement) {
+                    const genderText = profileData.gender === 'male' ? 'Male' :
+                        profileData.gender === 'female' ? 'Female' : profileData.gender;
+                    genderElement.textContent = genderText;
+                }
+            }
+
+            // Update date of birth
+            if (profileData.dob) {
+                const dobElement = document.querySelector('.profile-dob, .user-dob, [data-field="dob"]');
+                if (dobElement) {
+                    const dobDate = new Date(profileData.dob);
+                    const formattedDate = dobDate.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    dobElement.textContent = formattedDate;
+                }
+            }
+
+            // Update skills
+            if (profileData.skills && profileData.skills.length > 0) {
+                const skillsContainer = document.querySelector('.skills-list, .profile-skills, .user-skills');
+                if (skillsContainer) {
+                    skillsContainer.innerHTML = '';
+                    profileData.skills.forEach(skill => {
+                        if (skill && skill.trim() !== '') {
+                            const skillElement = document.createElement('span');
+                            skillElement.className = 'skill-tag';
+                            skillElement.textContent = skill;
+                            skillsContainer.appendChild(skillElement);
+                        }
+                    });
+                }
+            }
+
+            // Update languages
+            if (profileData.languages && profileData.languages.length > 0) {
+                const languagesContainer = document.querySelector('.languages-list, .profile-languages, .user-languages');
+                if (languagesContainer) {
+                    languagesContainer.innerHTML = '';
+                    profileData.languages.forEach(lang => {
+                        const langElement = document.createElement('span');
+                        langElement.className = 'language-tag';
+                        langElement.innerHTML = `<span class="language-flag">${lang.flag}</span> ${lang.name}`;
+                        languagesContainer.appendChild(langElement);
+                    });
+                }
+            }
+        }
+
+        function showSuccessMessage() {
+            // Create success notification
+            const successMsg = document.createElement('div');
+            successMsg.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(45deg, #a8e6cf, #88d8b0);
+        color: #2d5016;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 1000;
+        animation: slideIn 0.5s ease-out;
+        font-weight: 500;
+    `;
+            successMsg.innerHTML = '<i class="fas fa-check-circle"></i> Profile updated successfully!';
+
+            document.body.appendChild(successMsg);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successMsg.style.animation = 'slideOut 0.5s ease-in';
+                setTimeout(() => {
+                    if (successMsg.parentNode) {
+                        successMsg.parentNode.removeChild(successMsg);
+                    }
+                }, 500);
+            }, 3000);
+
+           
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+       
+        const style = document.createElement('style');
+        style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+    
+    .skill-tag {
+        display: inline-block;
+        background: rgba(168, 230, 207, 0.2);
+        color: #a8e6cf;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin: 5px;
+        font-size: 14px;
+        border: 1px solid rgba(168, 230, 207, 0.3);
+    }
+    
+    .language-tag {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin: 5px;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .language-flag {
+        margin-right: 8px;
+        font-size: 16px;
+    }
+`;
+        document.head.appendChild(style);
+        // Load and display history data
+        function loadHistoryData() {
+            const savedHistory = localStorage.getItem('historyData');
+            if (savedHistory) {
+                try {
+                    const historyData = JSON.parse(savedHistory);
+                    updateHistoryDisplay(historyData);
+                    console.log('History data loaded:', historyData);
+                } catch (error) {
+                    console.error('Error loading history data:', error);
+                }
+            }
+        }
+
+        function updateHistoryDisplay(historyData) {
+            const historyContainer = document.querySelector('.portfolio-section:last-child .cards-container');
+            if (!historyContainer) return;
+
+            historyContainer.innerHTML = '';
+
+            if (historyData.length === 0) {
+                historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
+                return;
+            }
+
+            // Create cards for each history item
+            historyData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                // Use modulo to cycle through portfolio images if no custom image
+                const imageIndex = (index % 4) + 1;
+                const imageSrc = item.image && item.image.startsWith('data:') ? item.image :
+                    item.image || `../images/portofolio${imageIndex}.jpg`;
+
+                card.innerHTML = `
+            <div class="card-image">
+                <img src="${imageSrc}" alt="${item.title}">
+                <button class="edit-card-btn" onclick="editHistoryItem('${item.id}')">✏️ Edit</button>
+            </div>
+            <div class="card-content">
+                <div class="card-title">${item.title}</div>
+                <div class="card-date">${formatHistoryDate(item.date)}</div>
+                <div class="card-text">${item.description}</div>
+            </div>
+        `;
+
+                historyContainer.appendChild(card);
+            });
+        }
+
+        function formatHistoryDate(dateString) {
+            if (!dateString) return '';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        function editHistoryItem(historyId) {
+            window.location.href = `edit-history.html?id=${historyId}&returnTo=experience`;
+        }
+
+        // Call this function when the page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            loadHistoryData();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('updated') === 'true') {
+                showHistorySuccessMessage('History item updated successfully!');
+            }
+            if (urlParams.get('deleted') === 'true') {
+                showHistorySuccessMessage('History item deleted successfully!');
+            }
+        });
+
+        function showHistorySuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(168, 230, 207, 0.9);
+        color: #333;
+        padding: 15px 20px;
+        border-radius: 8px;
+        z-index: 1000;
+        animation: slideInRight 0.5s ease-out;
+        font-weight: bold;
+        border: 2px solid #a8e6cf;
+    `;
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+
+            // Remove the URL parameter
+            window.history.replaceState({}, document.title, window.location.pathname + '?tab=experience');
+        }
+    </script>
+    <script src="/Monovent/js/review-modal.js"></script>
+    <script src="/Monovent/js/script.js"></script>
+    <script src="/Monovent/js/mobile-menu.js"></script>
+</body>
+
+</html>
+
+
