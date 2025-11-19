@@ -173,7 +173,7 @@ input:focus {
   color: #1d6fb8;
 }
 /* Responsive design for screens narrower than 600px (mobile) */
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
   body {
     flex-direction: column;
     justify-content: center;
@@ -211,10 +211,10 @@ input:focus {
   .login-text {
     font-size: 0.75rem;
   }
-}
+} */
 
 /* Responsive design for screens wider than 600px (desktop/tablet) */
-@media (min-width: 600px) {
+/* @media (min-width: 600px) {
   body {
     flex-direction: row;
     justify-content: space-between;
@@ -229,7 +229,26 @@ input:focus {
   .decoration {
     display: block;
   }
+} */
+ @media (max-width: 600px) {
+  body {
+    padding: 20px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .container {
+    max-width: 100%;
+    width: 90%;
+    margin-right: 100px;
+  }
+
+  .decoration {
+    display: none;
+  }
 }
+
 
 
 /* Simple animations */

@@ -54,14 +54,18 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Validate Phone Number
         const phone = document.querySelector('input[name="phone"]');
-        const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
-        if (!phone.value.trim()) {
-            showError(phone, 'Phone number is required');
-            isValid = false;
-        } else if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
-            showError(phone, 'Please enter a valid phone number');
-            isValid = false;
-        }
+
+  // Regex for: starts with 05 or 06 or 07 + 8 digits → total = 10 digits
+   const phoneRegex = /^(05|06|07)\d{8}$/;
+
+    if (!phone.value.trim()) {
+    showError(phone, 'Phone number is required');
+    isValid = false;
+    } else if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+    showError(phone, 'Phone must start with 05, 06 or 07 and contain exactly 10 digits');
+    isValid = false;
+   }
+
         
         // Validate Email
         const email = document.querySelector('input[name="email"]');
