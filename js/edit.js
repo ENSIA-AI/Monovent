@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
             existingRoles.forEach(card => card.remove());
             clearValidationClasses();
             addedRoles = [];
-             window.location.href = "/html/index.html";                // i need to change it later , the user should go back to the profile not the home page
+             window.location.href = "../html/index.html";                // i need to change it later , the user should go back to the profile not the home page
         }
     });
 
@@ -257,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearValidationClasses();
 
             // Redirect to home page
-            window.location.href = "/html/index.html";
+            window.location.href = "../html/index.html";
         };
     };
 });
