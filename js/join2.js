@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!eventId) {
         alert('No event specified. Returning to home.');
-        window.location.href = '/html/index.html';
+        window.location.href = '../html/index.html';
         return;
     }
 
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!event) {
             alert('Event not found. Returning to home.');
-            window.location.href = '/html/index.html';
+            window.location.href = '../html/index.html';
             return;
         }
 
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
         alert('Your application has been submitted successfully!');
         joinForm.reset();
         clearValidationClasses();          // 5th function
-        window.location.href = `/html/details.html?eventId=${eventId}`;
+        window.location.href = `../html/details.html?eventId=${eventId}`;
 
 
     }
@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (confirm("Are you sure you want to cancel? All entered data will be lost.")) {
             joinForm.reset();
             // Redirect back to event details page
-            window.location.href = `/html/details.html?eventId=${eventId}`;
+            window.location.href = `../html/details.html?eventId=${eventId}`;
         }
     });
 

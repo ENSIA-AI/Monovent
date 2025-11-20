@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Display event data
     displayEventDetails(event);
 
-    document.querySelector('#join').href = `/html/join.html?eventId=${eventId}`;
+    document.querySelector('#join').href = `/Monovent/html/join.html?eventId=${eventId}`;
 
 
 function showError(message) {
-    document.body.innerHTML = `<h1>${message}</h1><a href="/html/index.html">Return to Home</a>`;
+    document.body.innerHTML = `<h1>${message}</h1><a href="/Monovent/html/index.html">Return to Home</a>`;
 }
 
 function displayEventDetails(event) {
@@ -53,7 +53,7 @@ function createEventHeader(event) {
     if (event.eventImage && event.eventImage.startsWith('data:image')) {
         image.src = event.eventImage; // Use the uploaded image
     } else {
-        image.src = '/image/page1/bag.png'; // Default image
+        image.src = '/Monovent/img/page1/bag.png'; // Default image
     }
     image.alt = 'Event Image';
 
@@ -183,7 +183,7 @@ function createContactInfo(event) {
 
     const joinButton = document.querySelector('#join');
     if (joinButton) {
-        joinButton.href = `/html/join.html?eventId=${event.id}`;
+        joinButton.href = `../html/join.html?eventId=${event.id}`;
     }
 
     // Append email and phone

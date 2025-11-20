@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             existingRoles.forEach(card => card.remove());
             clearValidationClasses();
             addedRoles = [];
-             window.location.href = "/html/index.html";
+            window.location.href = "../html/index.html";
         }
     });
 
@@ -94,6 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         checkInputs();
     });
+
+
+
 
     function checkInputs() {
         // Get existing events array to display th event in the home page
@@ -115,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             completeFormSubmission(null);
         }
 
+
         function completeFormSubmission(imageData) {
             // Collect form data
             let eventData = {
@@ -134,6 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const small = document.querySelector("small");
             small.innerText = ""; // Clear previous errors
+
+
 
             // Validation functions
             function isEmail(Email) {
@@ -192,9 +198,15 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!eventData.date) {
                 setErrorFor(inputs.date, "You need to set date");
                 hasErrors = true;
+            } else  {
+                const today = new Date();
+                const eventDate = new Date(eventData.date);
+                if (today > eventDate){
+                setErrorFor(inputs.date, "You cannot set date in the past");
+                hasErrors = true;
             } else {
                 setSuccessFor(inputs.date);
-            }
+            }}
 
             if (!eventData.location) {
                 setErrorFor(inputs.location, "You need to add location");
@@ -258,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearValidationClasses();
 
             // Redirect to home page
-            window.location.href = "/html/index.html";
+            window.location.href = "../html/index.html";
         };
     };
 });

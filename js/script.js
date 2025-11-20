@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
     showError(phone, 'Phone must start with 05, 06 or 07 and contain exactly 10 digits');
     isValid = false;
-   }
+}
 
         
         // Validate Email
