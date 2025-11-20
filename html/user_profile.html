@@ -22,9 +22,11 @@
             <div class="user-name">
                 <h2 data-field="fullName">Sara Benali</h2>
                 <p style="color: #aaaaaa; font-size: 14px;">Full Stack Web Developer</p>
-                <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university">ENSIA</p>
+                <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university">ENSIA
+                </p>
                 <button onclick="location.href='edit-profile.html'">Edit</button>
             </div>
+
         </div>
 
         <!-- DIVIDER -->
@@ -92,7 +94,8 @@
                     <div class="titles-left">
                         <p><img class="phone-icon" src="/Monovent/img/icons/phone.svg"> <strong>Phone:</strong></p>
                         <p> <img class="email-icon" src="/Monovent/img/icons/email.svg"><strong>Email:</strong></p>
-                        <p> <img class="DOB-icon" src="/Monovent/img/icons/date-birth.svg"><strong>Date of birth:</strong></p>
+                        <p> <img class="DOB-icon" src="/Monovent/img/icons/date-birth.svg"><strong>Date of
+                                birth:</strong></p>
                         <p> <img class="Gender-icon" src="/Monovent/img/icons/gender.svg"><strong>Gender:</strong></p>
                     </div>
                     <div class="titles-information-right">
@@ -123,8 +126,9 @@
                     <span>Python</span><span>SQL</span><span>Node.js</span><span>UX/UI</span>
                 </div>
                 <hr class="section-devider">
+                <h3>Languages</h3>
                 <div class="lang">
-                    <h3>Languages</h3>
+
                     <div class="languages-container" data-field="languages">
                         <span class="language-item">🇩🇿 Arabic</span>
                         <span class="language-item">🇬🇧 English</span>
@@ -266,7 +270,8 @@
                             <div class="card-title">AT ABC - NHSM</div>
                             <div class="card-date">september 23,2025</div>
                             <div class="card-text">
-                               building a program that help students in universities to do their mathematical homeworks ……
+                                building a program that help students in universities to do their mathematical homeworks
+                                ……
                             </div>
                         </div>
                     </div>
@@ -308,7 +313,8 @@
                             <div class="card-title">AT ETC - ENSIA</div>
                             <div class="card-date">decomber 31,2025</div>
                             <div class="card-text">
-                               building a c++ program that can calculate the sum , the product , the substraction of two complex
+                                building a c++ program that can calculate the sum , the product , the substraction of
+                                two complex
                                 numbers
                             </div>
                         </div>
@@ -337,7 +343,8 @@
                             <div class="card-title">AT GDG - ENSIA</div>
                             <div class="card-date">september 23,2025</div>
                             <div class="card-text">
-                                building a c++ program that can calculate the sum , the product , the substraction of two complex
+                                building a c++ program that can calculate the sum , the product , the substraction of
+                                two complex
                                 numbers
                             </div>
                         </div>
@@ -368,7 +375,8 @@
                             <div class="card-title">AT ABC - NHSM</div>
                             <div class="card-date">september 23,2025</div>
                             <div class="card-text">
-                                building a website that help students in universities to do their mathematical homeworks ……
+                                building a website that help students in universities to do their mathematical homeworks
+                                ……
                             </div>
                         </div>
                     </div>
@@ -383,7 +391,7 @@
                             <div class="card-title">AT EBEC - ENSIA</div>
                             <div class="card-date">september 23,2025</div>
                             <div class="card-text">
-                               designing a website for managing events and searching for more informations
+                                designing a website for managing events and searching for more informations
                             </div>
                         </div>
                     </div>
@@ -441,80 +449,56 @@
         </div>
     </div>
     <script>
-        // Load and display saved profile data
-        document.addEventListener('DOMContentLoaded', function () {
-            loadProfileData();
 
-            // Check if we're coming from edit page with updates
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.has('updated')) {
-                showSuccessMessage();
-            }
-        });
-
-        function loadProfileData() {
-            const savedData = localStorage.getItem('profileData');
-            if (savedData) {
-                try {
-                    const profileData = JSON.parse(savedData);
-
-                    // Update profile page with saved data
-                    updateProfileDisplay(profileData);
-                    console.log('Profile data loaded successfully');
-                } catch (error) {
-                    console.error('Error loading profile data:', error);
-                }
-            } else {
-                console.log('No saved profile data found');
-            }
-        }
 
         function updateProfileDisplay(profileData) {
+            console.log('Full profile data for debugging:', profileData);
+
             // Update basic information
             if (profileData.fullName) {
-                const nameElement = document.querySelector('.profile-name, .user-name, [data-field="fullName"]');
+                const nameElement = document.querySelector('[data-field="fullName"]');
                 if (nameElement) nameElement.textContent = profileData.fullName;
             }
 
             if (profileData.email) {
-                const emailElement = document.querySelector('.profile-email, .user-email, [data-field="email"]');
+                const emailElement = document.querySelector('[data-field="email"]');
                 if (emailElement) emailElement.textContent = profileData.email;
             }
 
             if (profileData.phone) {
-                const phoneElement = document.querySelector('.profile-phone, .user-phone, [data-field="phone"]');
+                const phoneElement = document.querySelector('[data-field="phone"]');
                 if (phoneElement) phoneElement.textContent = profileData.phone;
             }
 
             if (profileData.location) {
-                const locationElement = document.querySelector('.profile-location, .user-location, [data-field="location"]');
+                const locationElement = document.querySelector('[data-field="location"]');
                 if (locationElement) locationElement.textContent = profileData.location;
             }
 
             if (profileData.age) {
-                const ageElement = document.querySelector('.profile-age, .user-age, [data-field="age"]');
-                if (ageElement) ageElement.textContent = profileData.age + ' years';
+                const ageElement = document.querySelector('[data-field="age"]');
+                if (ageElement) ageElement.textContent = profileData.age;
             }
 
             if (profileData.experience) {
-                const expElement = document.querySelector('.profile-experience, .user-experience, [data-field="experience"]');
-                if (expElement) expElement.textContent = profileData.experience + ' years experience';
+                const expElement = document.querySelector('[data-field="experience"]');
+                if (expElement) expElement.textContent = profileData.experience;
             }
 
             if (profileData.availability) {
-                const availabilityElement = document.querySelector('.profile-availability, .user-availability, [data-field="availability"]');
+                const availabilityElement = document.querySelector('[data-field="availability"]');
                 if (availabilityElement) availabilityElement.textContent = profileData.availability;
             }
 
             // Update about section
             if (profileData.about) {
-                const aboutElement = document.querySelector('.profile-about, .user-about, .about-text, [data-field="about"]');
+                const aboutElement = document.querySelector('[data-field="about"]');
                 if (aboutElement) aboutElement.textContent = profileData.about;
             }
 
             // Update gender
             if (profileData.gender) {
-                const genderElement = document.querySelector('.profile-gender, .user-gender, [data-field="gender"]');
+                const genderElement = document.querySelector('[data-field="gender"]');
                 if (genderElement) {
                     const genderText = profileData.gender === 'male' ? 'Male' :
                         profileData.gender === 'female' ? 'Female' : profileData.gender;
@@ -524,7 +508,7 @@
 
             // Update date of birth
             if (profileData.dob) {
-                const dobElement = document.querySelector('.profile-dob, .user-dob, [data-field="dob"]');
+                const dobElement = document.querySelector('[data-field="dob"]');
                 if (dobElement) {
                     const dobDate = new Date(profileData.dob);
                     const formattedDate = dobDate.toLocaleDateString('en-US', {
@@ -538,13 +522,12 @@
 
             // Update skills
             if (profileData.skills && profileData.skills.length > 0) {
-                const skillsContainer = document.querySelector('.skills-list, .profile-skills, .user-skills');
+                const skillsContainer = document.querySelector('.skills');
                 if (skillsContainer) {
                     skillsContainer.innerHTML = '';
                     profileData.skills.forEach(skill => {
                         if (skill && skill.trim() !== '') {
                             const skillElement = document.createElement('span');
-                            skillElement.className = 'skill-tag';
                             skillElement.textContent = skill;
                             skillsContainer.appendChild(skillElement);
                         }
@@ -552,21 +535,45 @@
                 }
             }
 
-            // Update languages
-            if (profileData.languages && profileData.languages.length > 0) {
-                const languagesContainer = document.querySelector('.languages-list, .profile-languages, .user-languages');
-                if (languagesContainer) {
-                    languagesContainer.innerHTML = '';
+            // FIXED: Display languages correctly (as simple strings)
+            const languagesContainer = document.querySelector('.languages-container');
+            if (languagesContainer) {
+                languagesContainer.innerHTML = ''; // Clear old content
+
+                if (profileData.languages && Array.isArray(profileData.languages)) {
+                    console.log('Languages data found:', profileData.languages);
+
                     profileData.languages.forEach(lang => {
-                        const langElement = document.createElement('span');
-                        langElement.className = 'language-tag';
-                        langElement.innerHTML = `<span class="language-flag">${lang.flag}</span> ${lang.name}`;
-                        languagesContainer.appendChild(langElement);
+                        let languageName;
+
+                        if (typeof lang === "object" && lang !== null) {
+                            languageName = lang.name || 'Unknown';
+                        } else if (typeof lang === "string") {
+                            languageName = lang;
+                        } else {
+                            languageName = 'Unknown Language';
+                        }
+
+                        const languageItem = document.createElement('span');
+                        languageItem.className = 'language-item';
+                        languageItem.textContent = languageName;
+                        languagesContainer.appendChild(languageItem);
+                    });
+                } else {
+                    console.warn('No languages data or not an array:', profileData.languages);
+
+                    // Show default languages if none exist
+                    const defaultLanguages = ['Arabic', 'English', 'French'];
+
+                    defaultLanguages.forEach(langName => {
+                        const languageItem = document.createElement('span');
+                        languageItem.className = 'language-item';
+                        languageItem.textContent = langName;
+                        languagesContainer.appendChild(languageItem);
                     });
                 }
             }
         }
-
         function showSuccessMessage() {
             // Create success notification
             const successMsg = document.createElement('div');
@@ -597,11 +604,11 @@
                 }, 500);
             }, 3000);
 
-           
+
             window.history.replaceState({}, document.title, window.location.pathname);
         }
 
-       
+
         const style = document.createElement('style');
         style.textContent = `
     @keyframes slideIn {
@@ -714,15 +721,41 @@
 
         // Call this function when the page loads
         document.addEventListener('DOMContentLoaded', function () {
-            loadHistoryData();
+            // Check if languages data is completely broken
+            const savedData = localStorage.getItem('profileData');
+            if (savedData) {
+                try {
+                    const profileData = JSON.parse(savedData);
 
+                    // If languages exist but are showing as [object Object], reset them
+                    if (profileData.languages &&
+                        (profileData.languages[0] === '[object Object]' ||
+                            !Array.isArray(profileData.languages) ||
+                            (profileData.languages[0] && typeof profileData.languages[0] !== 'object' && typeof profileData.languages[0] !== 'string'))) {
+
+                        console.log('Detected corrupted language data, resetting...');
+
+                        // Completely reset languages to defaults
+                        profileData.languages = ['Arabic', 'English', 'French'];
+
+                        localStorage.setItem('profileData', JSON.stringify(profileData));
+                        console.log('Reset corrupted language data to defaults');
+                    }
+                } catch (error) {
+                    console.error('Error checking language data:', error);
+                }
+            }
+
+            loadProfileData();
+
+            // Check if we're coming from edit page with updates
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('updated') === 'true') {
-                showHistorySuccessMessage('History item updated successfully!');
+            if (urlParams.has('updated')) {
+                showSuccessMessage();
             }
-            if (urlParams.get('deleted') === 'true') {
-                showHistorySuccessMessage('History item deleted successfully!');
-            }
+
+            // Load history data
+            loadHistoryData();
         });
 
         function showHistorySuccessMessage(message) {
@@ -752,10 +785,8 @@
         }
     </script>
     <script src="/Monovent/js/review-modal.js"></script>
-    <script src="/Monovent/js/script.js"></script>
+    <script src="/Monovent/js/script2.js"></script>
     <script src="/Monovent/js/mobile-menu.js"></script>
 </body>
 
 </html>
-
-

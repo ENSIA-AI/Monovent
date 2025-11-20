@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-   
+
     initAnimations();
     initGenderSelection();
     initLanguageSelection();
@@ -153,18 +153,20 @@ function loadSavedProfileData() {
             }
 
             // Load languages
+            // Load languages
             if (profileData.languages && profileData.languages.length > 0) {
                 const selectedLanguages = document.querySelector('.selected-languages');
                 // Clear existing languages
                 selectedLanguages.innerHTML = '';
 
                 profileData.languages.forEach(lang => {
+                    // Handle both string and object formats
+                    const languageName = typeof lang === 'object' ? lang.name : lang;
+
                     const newLanguage = document.createElement('span');
                     newLanguage.className = 'language-tag';
-                    newLanguage.innerHTML = `
-                        <span class="language-flag">${lang.flag}</span> ${lang.name}
-                        <button class="remove-language">×</button>
-                    `;
+                    // REMOVED FLAG - just show language name
+                    newLanguage.innerHTML = `${languageName} <button class="remove-language">×</button>`;
                     selectedLanguages.appendChild(newLanguage);
 
                     // Add remove functionality
@@ -351,12 +353,12 @@ function initLanguageSelection() {
     });
 
     // Add selected language
+    // Add selected language
     addLanguageBtn.addEventListener('click', function () {
         const selectedOption = document.querySelector('.language-option.selected');
 
         if (selectedOption) {
             const languageName = selectedOption.querySelector('.language-name').textContent;
-            const languageFlag = selectedOption.querySelector('.language-flag').textContent;
 
             // Check if language is already added
             const existingLanguages = Array.from(selectedLanguages.querySelectorAll('.language-tag'));
@@ -367,10 +369,8 @@ function initLanguageSelection() {
             if (!isAlreadyAdded) {
                 const newLanguage = document.createElement('span');
                 newLanguage.className = 'language-tag';
-                newLanguage.innerHTML = `
-                    <span class="language-flag">${languageFlag}</span> ${languageName}
-                    <button class="remove-language">×</button>
-                `;
+                // REMOVED FLAG - just show language name
+                newLanguage.innerHTML = `${languageName} <button class="remove-language">×</button>`;
 
                 selectedLanguages.appendChild(newLanguage);
 
@@ -784,20 +784,13 @@ function collectFormData() {
         })
         .filter(skill => skill !== '' && skill !== 'Add');
 
-    // Get languages - handle different formats
+    // Get languages as simple strings (like skills)
     const languages = Array.from(document.querySelectorAll('.language-tag')).map(tag => {
-        const flagElement = tag.querySelector('.language-flag');
-        const flag = flagElement ? flagElement.textContent : '🌐';
-        const name = tag.textContent.replace('×', '').replace(flag, '').trim();
-        return { flag, name };
-    });
+        return tag.textContent.replace('×', '').trim();
+    }).filter(lang => lang !== '');
 
     // If no languages selected, provide defaults
-    const finalLanguages = languages.length > 0 ? languages : [
-        { flag: '🇸🇦', name: 'Arabic' },
-        { flag: '🇺🇸', name: 'English' },
-        { flag: '🇫🇷', name: 'French' }
-    ];
+    const finalLanguages = languages.length > 0 ? languages : ['Arabic', 'English', 'French'];
 
     return {
         fullName: document.querySelector('input[data-field="fullName"]').value,
@@ -811,7 +804,7 @@ function collectFormData() {
         experience: document.querySelector('input[data-field="experience"]').value,
         about: document.querySelector('textarea[data-field="about"]').value.trim(),
         skills: skills,
-        languages: finalLanguages,
+        languages: finalLanguages, // Now it's an array of strings like skills
         github: document.querySelector('input[data-field="github"]').value,
         twitter: document.querySelector('input[data-field="twitter"]').value,
         instagram: document.querySelector('input[data-field="instagram"]').value,
@@ -948,22 +941,22 @@ function validatePhoneField(input) {
 
     // Remove all non-digit characters
     const digitsOnly = input.value.replace(/\D/g, '');
-    
+
     // Check if it has exactly 10 digits
     if (digitsOnly.length !== 10) {
         showFieldError(input, 'Phone number must contain exactly 10 digits');
         return;
     }
-    
+
     // Check if it starts with 05, 06, or 07
     const validPrefixes = ['05', '06', '07'];
     const startsWithValidPrefix = validPrefixes.some(prefix => digitsOnly.startsWith(prefix));
-    
+
     if (!startsWithValidPrefix) {
         showFieldError(input, 'Phone number must start with 05, 06, or 07');
         return;
     }
-    
+
     // If all validations pass, clear any errors
     clearFieldError(input);
 }
