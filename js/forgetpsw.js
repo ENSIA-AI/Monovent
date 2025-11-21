@@ -41,7 +41,7 @@ forgotForm2.addEventListener("submit", function(e) {
     const returnLinks = document.querySelectorAll('.redirect-text a');
   returnLinks.forEach(link => {
     link.addEventListener('click', function(e) {
-      if (this.getAttribute('href') === 'signup.html') {
+      if (this.getAttribute('href') === '../html/signup.html') {
         // Allow navigation to signup.html for page1's return link
         return;
       }
