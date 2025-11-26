@@ -2,7 +2,7 @@ let allPortfolioItems = [];
 let displayedItems = 8;
 const itemsPerLoad = 8;
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     loadAllPortfolioItems();
     setupSearch();
     setupSorting();
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function loadAllPortfolioItems() {
     // Try to load from historyData (same source as user_profile.html)
     const savedHistory = localStorage.getItem('historyData');
-    
+
     if (savedHistory) {
         try {
             allPortfolioItems = JSON.parse(savedHistory);
@@ -42,7 +42,7 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: '1', 
+            id: '1',
             title: 'AT ETC - ENSIA',
             date: '2025-10-07',
             description: 'helping in the organisation of the event and designing the posters and the flyers',
@@ -206,7 +206,7 @@ function loadAllPortfolioItems() {
 
 function renderPortfolioItems(itemsToShow = allPortfolioItems.slice(0, displayedItems)) {
     const portfolioGrid = document.getElementById('portfolioGrid');
-    
+
     if (itemsToShow.length === 0) {
         portfolioGrid.innerHTML = `
             <div class="no-results">
@@ -260,33 +260,33 @@ function formatHistoryDate(dateString) {
 
 function setupSearch() {
     const searchInput = document.getElementById('searchInput');
-    
-    searchInput.addEventListener('input', function() {
+
+    searchInput.addEventListener('input', function () {
         const searchTerm = this.value.toLowerCase().trim();
-        
+
         if (searchTerm === '') {
             displayedItems = 8;
             renderPortfolioItems(allPortfolioItems.slice(0, displayedItems));
         } else {
-            const filteredItems = allPortfolioItems.filter(item => 
+            const filteredItems = allPortfolioItems.filter(item =>
                 item.title.toLowerCase().includes(searchTerm) ||
                 item.description.toLowerCase().includes(searchTerm) ||
-                item.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                (item.skills && item.skills.some(skill => skill.toLowerCase().includes(searchTerm)))  // ← Uses SKILLS (correct)
             );
             renderPortfolioItems(filteredItems);
         }
-        
+
         updateItemCount();
     });
 }
 
 function setupSorting() {
     const sortSelect = document.getElementById('sortSelect');
-    
-    sortSelect.addEventListener('change', function() {
+
+    sortSelect.addEventListener('change', function () {
         const sortBy = this.value;
-        
-        switch(sortBy) {
+
+        switch (sortBy) {
             case 'newest':
                 allPortfolioItems.sort((a, b) => new Date(b.date) - new Date(a.date));
                 break;
@@ -297,7 +297,7 @@ function setupSorting() {
                 allPortfolioItems.sort((a, b) => a.title.localeCompare(b.title));
                 break;
         }
-        
+
         displayedItems = 8;
         renderPortfolioItems(allPortfolioItems.slice(0, displayedItems));
         updateItemCount();
@@ -306,8 +306,8 @@ function setupSorting() {
 
 function setupLoadMore() {
     const loadMoreBtn = document.getElementById('loadMoreBtn');
-    
-    loadMoreBtn.addEventListener('click', function() {
+
+    loadMoreBtn.addEventListener('click', function () {
         displayedItems += itemsPerLoad;
         renderPortfolioItems(allPortfolioItems.slice(0, displayedItems));
     });
@@ -315,7 +315,7 @@ function setupLoadMore() {
 
 function updateLoadMoreButton() {
     const loadMoreBtn = document.getElementById('loadMoreBtn');
-    
+
     if (displayedItems >= allPortfolioItems.length) {
         loadMoreBtn.disabled = true;
         loadMoreBtn.textContent = 'All Projects Loaded';
@@ -334,7 +334,7 @@ function updateItemCount() {
 function editProject(projectId) {
     // Find the project in the current array
     const project = allPortfolioItems.find(item => item.id == projectId);
-    
+
     if (project) {
         // Prepare the data for editing
         const projectData = {
@@ -351,10 +351,10 @@ function editProject(projectId) {
                 documentation: ''
             }
         };
-        
+
         // Save to localStorage so edit-history.js can load it
         localStorage.setItem('currentHistoryEdit', JSON.stringify(projectData));
-        
+
         // Redirect to edit page
         window.location.href = `edit-history.html?id=${projectId}&returnTo=history`;
     } else {
