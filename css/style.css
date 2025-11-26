@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 body {
+  background: transparent !important;
+  /* Make body transparent to show html background */
+  opacity: 1;
+  transition: opacity 0.3s ease;
   background-image: url(/Monovent/img/image_backround.jpg);
   background-size: cover;
   background-position: center;
@@ -13,7 +17,21 @@ body {
   margin-left: 0;
   margin-right: 0;
   font-family: 'Amaranth', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  
+
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+html {
+ background: #1a0231;
+  /* Dark color that matches the background image */
+  background-image: url(/Monovent/img/image_backround.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 html,
@@ -25,15 +43,71 @@ body {
   padding: 0;
 }
 
+header {
+  width: 90%;
+  max-width: 1200px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(138, 99, 210, 0.1));
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  padding: 0px 20px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  animation: slideInFromTop 0.8s ease-out;
+
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+header:hover {
+  box-shadow: 0 10px 30px rgba(138, 99, 210, 0.3);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(45deg, #39aaff, #8a63d2);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #ff6b6b;
+  transform: scale(1.1);
+  text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
 
 /* === CARD CONTAINER === */
 .profile-card {
- 
+
   display: flex;
   justify-content: space-between;
   border-radius: 20px;
-  width: 85%;
+  width: 90%;
   margin: 40px auto;
+  margin-top: 155px;
   padding: 20px;
   background: #ffffff22;
 }
@@ -158,7 +232,7 @@ h2 {
 
 .tab-content {
   display: none;
-  width: 85%;
+  width: 93%;
   margin: 20px auto;
   border-radius: 15px;
   padding-left: 0;
@@ -176,7 +250,7 @@ h2 {
   justify-content: flex-start;
   gap: 40px;
   margin: 30px auto 0;
-  width: 85%;
+  width: 92%;
   border-bottom: 2px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -239,6 +313,7 @@ h2 {
 
 .profile-2column.small {
   flex: 1;
+  margin-top: 18px;
 }
 
 .personal-info-flex {
@@ -267,6 +342,7 @@ h2 {
   row-gap: 10px;
   justify-content: start;
 }
+
 .phone-icon,
 .email-icon,
 .DOB-icon,
@@ -356,6 +432,7 @@ hr,
   font-size: 16px;
   color: #ffd700;
   margin-bottom: 0;
+  padding-left: 0;
 }
 
 .rating-stars p:last-child {
@@ -368,23 +445,8 @@ hr,
   flex-shrink: 0;
 }
 
-.review-btn {
-  background-color: #ffffff;
-  color: #000;
-  border: none;
-  border-radius: 20px;
-  padding: 8px 18px;
-  cursor: pointer;
-  transition: 0.3s;
-  font-weight: bold;
-  white-space: nowrap;
-  min-width: 120px;
-}
-
-
-.review-btn:hover {
-  background-color: #c8c8c8;
-  transform: translateY(-1px);
+.review-form {
+  margin-right: 35px;
 }
 
 /* Rating bars */
@@ -537,12 +599,12 @@ hr,
   color: #000;
   border: none;
   border-radius: 20px;
-  padding: 8px 18px;
+  padding: 8px 6px;
   cursor: pointer;
   transition: 0.3s;
   font-weight: bold;
   white-space: nowrap;
-  min-width: 120px;
+  min-width: 80px;
 }
 
 .review-btn:hover {
@@ -700,7 +762,7 @@ hr,
 .experience-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 3px;
 }
 
 .portfolio-section {
@@ -920,16 +982,6 @@ hr,
   left: 100%;
 }
 
-/* Responsive Design */
-@media (max-width: 1200px) {
-  .cards-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-  }
-}
-
-
-
 .profile-column.large p {
   line-height: 1.5;
   margin-bottom: 15px;
@@ -979,136 +1031,153 @@ hr,
   @media (max-width: 768px) {
 
     .profile-card {
-     margin-left: 20px !important;
-    margin-right: 20px !important;
-    width: auto !important;
-  }
-  
-  /* Your other mobile styles remain unchanged */
-  .profile-grid {
-    margin-left: 0px !important;
-    margin-right: 30px !important;
-    padding-left: 0px !important;
-    padding-right: 10px !important;
-  }
+      margin-left: 20px !important;
+      margin-right: 20px !important;
+      width: auto !important;
+    }
+
+    /* Your other mobile styles remain unchanged */
+    .profile-grid {
+      margin-left: 0px !important;
+      margin-right: 30px !important;
+      padding-left: 0px !important;
+      padding-right: 10px !important;
+    }
 
     .profile-2column.small {
       padding-left: 20px !important;
 
     }
-    
+  }
 
+  header h1 {
+    padding: 0;
+    margin: 0;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
   }
 
   .profile-card {
-    margin-top: 30px;
-    
+    margin-top: 180px;
   }
 
-    .profile-card {
-        flex-direction: row !important;
-        align-items: flex-start;
-        gap: 25px;
-        padding: 20px 20px 30px 20px !important;
-    }
+  .profile-card {
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 20px 20px 30px 20px !important;
+  }
 
-    .profile-left {
-        flex: 1;
-        flex-direction: column !important;
-        align-items: center;
-        text-align: center;
-        gap: 2px !important;
-        padding-top: 0px !important;
-    }
+  .profile-left {
+    flex: 1;
+    flex-direction: column !important;
+    align-items: center;
+    text-align: center;
+    gap: 2px !important;
+    padding-top: 0px !important;
+  }
 
-    .profile-pic {
-        width: 100px !important;
-        height: 100px !important;
-    }
+  .profile-pic {
+    width: 100px !important;
+    height: 100px !important;
+  }
 
-    .user-name h2 {
-        font-size: 1.3rem !important;
-        margin-bottom: 5px !important;
-        
-    }
+  .user-name h2 {
+    font-size: 1.3rem !important;
+    margin-bottom: 5px !important;
 
-    .user-name p {
-        font-size: 0.9rem !important;
-        margin: 0 0 !important;
-        color: #cccccc;
-    }
+  }
 
-    .user-name button {
-        margin-top: 15px !important;
-        padding: 12px 25px !important;
-        font-size: 1rem !important;
-        font-weight: bold !important;
-    }
+  .user-name p {
+    font-size: 0.9rem !important;
+    margin: 0 0 !important;
+    color: #cccccc;
+  }
 
-    .profile-divider {
-        display: none !important;
-    }
+  .user-name button {
+    margin-top: 15px !important;
+    padding: 12px 25px !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+  }
 
-    .profile-right {
-        flex: 2;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding-top: 0 !important;
-    }
- 
-    .profile-info {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 20px 25px !important;
-        margin-bottom: 7px !important;
-        margin-top: 20px;
-    }
+  .profile-divider {
+    display: none !important;
+  }
 
-    .titles p, .details p {
-        display: flex !important;
-        align-items: center !important;
-        padding: 12px 0 !important;
-        margin: 0 !important;
-        font-size: 1rem !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
-    }
+  .profile-right {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 0 !important;
+  }
 
-    .titles p:last-child, .details p:last-child {
-        border-bottom: none !important;
-    }
+  .profile-info {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px 25px !important;
+    margin-bottom: 7px !important;
+    margin-top: 20px;
+  }
 
-    .titles p {
-        font-weight: bold !important;
-        color: rgba(255, 255, 255, 0.9) !important;
-        justify-content: flex-start !important;
-    }
+  .titles p,
+  .details p {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+    font-size: 1rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
 
-    .details p {
-        color: white !important;
-        justify-content: flex-start !important;
-    }
+  .titles p:last-child,
+  .details p:last-child {
+    border-bottom: none !important;
+  }
 
-    .socials {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 25px !important;
-        margin-top: 15px !important;
-        padding-top: 20px;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
+  .titles p {
+    font-weight: bold !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    justify-content: flex-start !important;
+  }
 
-    /* Make Edit button appear with social icons */
-    .user-name {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-    }
+  .details p {
+    color: white !important;
+    justify-content: flex-start !important;
+  }
+
+  .socials {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 25px !important;
+    margin-top: 15px !important;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Make Edit button appear with social icons */
+  .user-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
 
   /* Tabs mobile layout */
-.tabs {
+  .tabs {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -1125,6 +1194,7 @@ hr,
     font-size: 1rem;
     margin: 0;
   }
+
   /* Profile grid mobile layout */
   .profile-grid {
     display: flex;
@@ -1233,8 +1303,5 @@ hr,
     margin-top: 25px;
   }
 
-  
+
 }
-
-
-

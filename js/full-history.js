@@ -10,16 +10,29 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function loadAllPortfolioItems() {
-    // Sample data - 12+ portfolio items with correct image assignments
+    // Try to load from historyData (same source as user_profile.html)
+    const savedHistory = localStorage.getItem('historyData');
+    
+    if (savedHistory) {
+        try {
+            allPortfolioItems = JSON.parse(savedHistory);
+            console.log('Loaded history items from localStorage:', allPortfolioItems);
+            updateItemCount();
+            renderPortfolioItems();
+            return;
+        } catch (error) {
+            console.error('Error loading from localStorage:', error);
+        }
+    }
+
+    // If no saved data, use sample data but convert to same format
     allPortfolioItems = [
         {
-            id: 1,
+            id: '0',
             title: 'AT GDG - ENSIA',
-            date: 'september 23,2025',
+            date: '2025-09-23',
             description: 'building a c++ program that can calculate the sum , the product , the substraction of two complex numbers',
             image: '/Monovent/img/portofolio1.jpg',
-            tags: ['Web Development', 'UI/UX'],
-            category: 'web',
             type: 'Web Development',
             skills: ['C++', 'Programming', 'Algorithms'],
             links: {
@@ -29,14 +42,12 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 2,
+            id: '1', 
             title: 'AT ETC - ENSIA',
-            date: 'october 07,2025',
-            description: 'helping in the organisation of the event and designing the posters and the flyers ',
+            date: '2025-10-07',
+            description: 'helping in the organisation of the event and designing the posters and the flyers',
             image: '/Monovent/img/portofolio2.jpg',
-            tags: ['Mobile App', 'React Native'],
-            category: 'mobile',
-            type: 'Mobile App',
+            type: 'Web Development',
             skills: ['React Native', 'Design', 'Event Management'],
             links: {
                 github: '',
@@ -45,14 +56,12 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 3,
+            id: '2',
             title: 'AT ABC - NHSM',
-            date: 'november 19,2025',
+            date: '2025-11-19',
             description: 'building a website that help students in universities to do their mathematical homeworks',
             image: '/Monovent/img/portofolio3.jpg',
-            tags: ['UI/UX Design', 'Figma'],
-            category: 'design',
-            type: 'UI/UX Design',
+            type: 'Web Development',
             skills: ['Web Design', 'Figma', 'UI/UX'],
             links: {
                 github: '',
@@ -61,13 +70,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 4,
+            id: '3',
             title: 'AT EBEC - ENSIA',
-            date: 'decomber 31,2025',
+            date: '2025-12-31',
             description: 'designing a website for managing events and searching for more informations',
             image: '/Monovent/img/portofolio4.jpg',
-            tags: ['Web Development', 'JavaScript'],
-            category: 'web',
             type: 'Web Development',
             skills: ['JavaScript', 'Web Development', 'Event Management'],
             links: {
@@ -76,14 +83,13 @@ function loadAllPortfolioItems() {
                 documentation: ''
             }
         },
+        // Add more sample items with the same format
         {
-            id: 5,
+            id: '4',
             title: 'Web App - Tech Startup',
-            date: 'january 15,2026',
+            date: '2026-01-15',
             description: 'Built a full-stack web application with React and Node.js that serves thousands of users daily',
-            image: '/Monovent/img/portofolio1.jpg', // Same as project 1
-            tags: ['React', 'Node.js', 'MongoDB'],
-            category: 'web',
+            image: '/Monovent/img/portofolio1.jpg',
             type: 'Web Development',
             skills: ['React', 'Node.js', 'MongoDB', 'Full-stack'],
             links: {
@@ -93,13 +99,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 6,
+            id: '5',
             title: 'Mobile Banking App',
-            date: 'february 28,2026',
+            date: '2026-02-28',
             description: 'Developed a secure mobile banking application with biometric authentication and real-time notifications',
-            image: '/Monovent/img/portofolio2.jpg', // Same as project 2
-            tags: ['React Native', 'Firebase', 'Security'],
-            category: 'mobile',
+            image: '/Monovent/img/portofolio2.jpg',
             type: 'Mobile App',
             skills: ['React Native', 'Firebase', 'Security', 'Biometrics'],
             links: {
@@ -109,13 +113,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 7,
+            id: '6',
             title: 'E-commerce Platform',
-            date: 'march 12,2026',
+            date: '2026-03-12',
             description: 'Created a responsive e-commerce platform with payment integration and inventory management',
-            image: '/Monovent/img/portofolio3.jpg', // Same as project 3
-            tags: ['Vue.js', 'Stripe', 'AWS'],
-            category: 'web',
+            image: '/Monovent/img/portofolio3.jpg',
             type: 'Web Development',
             skills: ['Vue.js', 'Stripe', 'AWS', 'E-commerce'],
             links: {
@@ -125,13 +127,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 8,
+            id: '7',
             title: 'Healthcare Dashboard',
-            date: 'april 05,2026',
+            date: '2026-04-05',
             description: 'Designed and developed a healthcare dashboard for patient monitoring and data visualization',
-            image: '/Monovent/img/portofolio4.jpg', // Same as project 4
-            tags: ['Dashboard', 'Healthcare', 'Data Viz'],
-            category: 'design',
+            image: '/Monovent/img/portofolio4.jpg',
             type: 'UI/UX Design',
             skills: ['Dashboard Design', 'Healthcare', 'Data Visualization'],
             links: {
@@ -141,13 +141,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 9,
+            id: '8',
             title: 'Social Media Analytics',
-            date: 'may 20,2026',
+            date: '2026-05-20',
             description: 'Built analytics tools for social media platforms with real-time data processing',
-            image: '/Monovent/img/portofolio1.jpg', // Same as project 1
-            tags: ['Analytics', 'Python', 'API'],
-            category: 'web',
+            image: '/Monovent/img/portofolio1.jpg',
             type: 'Web Development',
             skills: ['Analytics', 'Python', 'API', 'Data Processing'],
             links: {
@@ -157,13 +155,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 10,
+            id: '9',
             title: 'IoT Smart Home App',
-            date: 'june 08,2026',
+            date: '2026-06-08',
             description: 'Mobile application for controlling smart home devices with voice commands and automation',
-            image: '/Monovent/img/portofolio2.jpg', // Same as project 2
-            tags: ['IoT', 'Mobile', 'Automation'],
-            category: 'mobile',
+            image: '/Monovent/img/portofolio2.jpg',
             type: 'Mobile App',
             skills: ['IoT', 'Mobile Development', 'Automation', 'Voice Control'],
             links: {
@@ -173,13 +169,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 11,
+            id: '10',
             title: 'Educational Platform',
-            date: 'july 15,2026',
+            date: '2026-07-15',
             description: 'Online learning platform with video streaming, quizzes, and progress tracking',
-            image: '/Monovent/img/portofolio3.jpg', // Same as project 3
-            tags: ['Education', 'Video', 'Learning'],
-            category: 'web',
+            image: '/Monovent/img/portofolio3.jpg',
             type: 'Web Development',
             skills: ['Education', 'Video Streaming', 'E-learning', 'Progress Tracking'],
             links: {
@@ -189,13 +183,11 @@ function loadAllPortfolioItems() {
             }
         },
         {
-            id: 12,
+            id: '11',
             title: 'Fitness Tracking App',
-            date: 'august 22,2026',
+            date: '2026-08-22',
             description: 'Comprehensive fitness app with workout plans, nutrition tracking, and community features',
-            image: '/Monovent/img/portofolio4.jpg', // Same as project 4
-            tags: ['Fitness', 'Health', 'Community'],
-            category: 'mobile',
+            image: '/Monovent/img/portofolio4.jpg',
             type: 'Mobile App',
             skills: ['Fitness', 'Health Tracking', 'Community', 'Nutrition'],
             links: {
@@ -206,6 +198,8 @@ function loadAllPortfolioItems() {
         }
     ];
 
+    // Save to localStorage using the same key as user_profile.html
+    localStorage.setItem('historyData', JSON.stringify(allPortfolioItems));
     updateItemCount();
     renderPortfolioItems();
 }
@@ -225,21 +219,21 @@ function renderPortfolioItems(itemsToShow = allPortfolioItems.slice(0, displayed
 
     portfolioGrid.innerHTML = '';
 
-    itemsToShow.forEach((item, index) => {
+    itemsToShow.forEach((item) => {
         const cardHTML = `
-            <div class="full-card" data-category="${item.category}">
+            <div class="full-card">
                 <div class="full-card-image">
-                    <img src="${item.image}" alt="${item.title}" onerror="this.src='../images/default-project.jpg'">
+                    <img src="${item.image}" alt="${item.title}" onerror="this.src='/Monovent/img/portofolio1.jpg'">
                 </div>
                 <div class="full-card-content">
                     <div class="full-card-title">${item.title}</div>
-                    <div class="full-card-date">${item.date}</div>
+                    <div class="full-card-date">${formatHistoryDate(item.date)}</div>
                     <div class="full-card-text">${item.description}</div>
                     <div class="full-card-tags">
-                        ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        ${(item.skills || []).map(skill => `<span class="tag">${skill}</span>`).join('')}
                     </div>
                     <div class="full-card-actions">
-                        <button class="action-btn edit-btn" onclick="editProject(${item.id})">Edit</button>
+                        <button class="action-btn edit-btn" onclick="editProject('${item.id}')">Edit</button>
                     </div>
                 </div>
             </div>
@@ -247,6 +241,21 @@ function renderPortfolioItems(itemsToShow = allPortfolioItems.slice(0, displayed
         portfolioGrid.innerHTML += cardHTML;
     });
     updateLoadMoreButton();
+}
+
+// Add this helper function to format dates
+function formatHistoryDate(dateString) {
+    if (!dateString) return '';
+    try {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    } catch (e) {
+        return dateString;
+    }
 }
 
 function setupSearch() {
@@ -323,9 +332,11 @@ function updateItemCount() {
 }
 
 function editProject(projectId) {
-    const project = allPortfolioItems.find(item => item.id === projectId);
+    // Find the project in the current array
+    const project = allPortfolioItems.find(item => item.id == projectId);
+    
     if (project) {
-        // Save the specific project data to localStorage so edit-history.js can find it
+        // Prepare the data for editing
         const projectData = {
             id: project.id,
             title: project.title,
@@ -333,7 +344,7 @@ function editProject(projectId) {
             description: project.description,
             image: project.image,
             type: project.type || 'Web Development',
-            skills: project.skills || project.tags || [],
+            skills: project.skills || [],
             links: project.links || {
                 github: '',
                 demo: '',
@@ -342,10 +353,13 @@ function editProject(projectId) {
         };
         
         // Save to localStorage so edit-history.js can load it
-        localStorage.setItem('currentEditProject', JSON.stringify(projectData));
+        localStorage.setItem('currentHistoryEdit', JSON.stringify(projectData));
         
-        // Redirect to edit page with the project ID
+        // Redirect to edit page
         window.location.href = `edit-history.html?id=${projectId}&returnTo=history`;
+    } else {
+        console.error('Project not found:', projectId);
+        alert('Project not found!');
     }
 }
 

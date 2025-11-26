@@ -1,6 +1,62 @@
+header {
+    width: 90%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(138, 99, 210, 0.1));
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 0px 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    animation: slideInFromTop 0.8s ease-out;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+header:hover {
+    box-shadow: 0 10px 30px rgba(138, 99, 210, 0.3);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(45deg, #39aaff, #8a63d2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff6b6b;
+    transform: scale(1.1);
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
 .edit-profile-container {
-    width: 85%;
+    width: 88.5%;
     margin: 40px auto;
+    margin-top: 155px;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 20px;
     padding: 30px;
@@ -706,6 +762,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+       header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+    }
+
     .edit-profile-grid {
         flex-direction: column;
     }
@@ -753,11 +822,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @media (max-width: 600px) {
+       header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+    }
+
 
     /* Main Container */
     .edit-profile-container {
         margin-left: 20px !important;
         margin-right: 20px !important;
+        margin-top: 175px;
         width: auto !important;
         padding: 20px;
     }

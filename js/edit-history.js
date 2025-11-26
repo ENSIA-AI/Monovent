@@ -171,20 +171,23 @@ function clearAllErrors() {
 }
 
 function loadHistoryItem(historyId) {
-    // Try to load from localStorage first (from full-history.js)
-    const currentEditProject = localStorage.getItem('currentEditProject');
+    // Try to load from localStorage first (from the profile page OR full-history page)
+    const currentHistoryEdit = localStorage.getItem('currentHistoryEdit');
     let historyData = null;
 
-    if (currentEditProject) {
+    if (currentHistoryEdit) {
         try {
-            historyData = JSON.parse(currentEditProject);
-            console.log('Loaded from currentEditProject:', historyData);
+            historyData = JSON.parse(currentHistoryEdit);
+            console.log('Loaded from currentHistoryEdit:', historyData);
+            
+            // Clear the temporary storage after loading
+            localStorage.removeItem('currentHistoryEdit');
         } catch (error) {
             console.error('Error loading current project data:', error);
         }
     }
 
-    // If no current project found, try to load from historyData
+    // If no current project found, try to load from historyData storage
     if (!historyData) {
         const savedHistory = localStorage.getItem('historyData');
         if (savedHistory) {
@@ -252,40 +255,117 @@ function getDefaultHistoryData(historyId) {
 function populateForm(historyData) {
     console.log('Populating form with:', historyData);
     
-    // Set basic form values
-    document.getElementById('historyTitle').value = historyData.title || '';
-    document.getElementById('historyDate').value = historyData.date || '';
-    document.getElementById('historyDescription').value = historyData.description || '';
-    document.getElementById('historyType').value = historyData.type || 'Web Development';
-    
-    // Set image - IMPORTANT: Make sure we store the full image data
-    const imagePreview = document.getElementById('historyImagePreview');
-    if (historyData.image && imagePreview) {
-        imagePreview.src = historyData.image;
-        // Store the original image source for comparison
-        imagePreview.setAttribute('data-original-src', historyData.image);
-    }
-
-    // Set skills
-    const skillsContainer = document.querySelector('.skills-container');
-    if (skillsContainer && historyData.skills) {
-        // Clear existing skills (except the add-skill container)
-        document.querySelectorAll('.skill-tag').forEach(tag => tag.remove());
+    // Handle both the simple data structure (from profile page) and full data structure (from full-history)
+    if (historyData.title && historyData.skills) {
+        // Full data structure from full-history page or saved data
+        document.getElementById('historyTitle').value = historyData.title || '';
+        document.getElementById('historyDate').value = formatDateForInput(historyData.date) || '';
+        document.getElementById('historyDescription').value = historyData.description || '';
+        document.getElementById('historyType').value = historyData.type || 'Web Development';
         
-        historyData.skills.forEach(skill => {
-            addSkillToContainer(skill, skillsContainer);
-        });
-    }
+        // Set image
+        const imagePreview = document.getElementById('historyImagePreview');
+        if (historyData.image && imagePreview) {
+            imagePreview.src = historyData.image;
+        }
 
-    // Set links
-    if (historyData.links) {
-        document.getElementById('githubLink').value = historyData.links.github || '';
-        document.getElementById('demoLink').value = historyData.links.demo || '';
-        document.getElementById('docLink').value = historyData.links.documentation || '';
+        // Set skills
+        const skillsContainer = document.querySelector('.skills-container');
+        if (skillsContainer && historyData.skills) {
+            document.querySelectorAll('.skill-tag').forEach(tag => tag.remove());
+            historyData.skills.forEach(skill => {
+                addSkillToContainer(skill, skillsContainer);
+            });
+        }
+
+        // Set links
+        if (historyData.links) {
+            document.getElementById('githubLink').value = historyData.links.github || '';
+            document.getElementById('demoLink').value = historyData.links.demo || '';
+            document.getElementById('docLink').value = historyData.links.documentation || '';
+        }
+        
+    } else {
+        // Simple data structure from profile page
+        document.getElementById('historyTitle').value = historyData.title || '';
+        document.getElementById('historyDate').value = formatDateForInput(historyData.date) || '';
+        document.getElementById('historyDescription').value = historyData.description || '';
+        
+        // Set default values for other fields
+        document.getElementById('historyType').value = 'Web Development';
+        
+        // Set image - USE THE IMAGE FROM THE DATA (not from title mapping)
+        const imagePreview = document.getElementById('historyImagePreview');
+        if (historyData.image && imagePreview) {
+            imagePreview.src = historyData.image;
+        } else {
+            // Fallback to title-based mapping only if no image in data
+            const imagePath = getImagePathFromTitle(historyData.title);
+            if (imagePreview && imagePath) {
+                imagePreview.src = imagePath;
+            }
+        }
+        
+        // Set default skills
+        const skillsContainer = document.querySelector('.skills-container');
+        if (skillsContainer) {
+            document.querySelectorAll('.skill-tag').forEach(tag => tag.remove());
+            const defaultSkills = ['HTML', 'CSS', 'JavaScript', 'React'];
+            defaultSkills.forEach(skill => {
+                addSkillToContainer(skill, skillsContainer);
+            });
+        }
     }
 
     // Update character count
     updateCharacterCount();
+}
+
+// Helper function to convert date format
+function formatDateForInput(dateString) {
+    if (!dateString) return '';
+    
+    // If it's already in YYYY-MM-DD format, return as is
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+        return dateString;
+    }
+    
+    // Try to parse other date formats (like "september 23,2025")
+    try {
+        // Handle "september 23,2025" format
+        if (dateString.toLowerCase().includes('september')) {
+            return '2025-09-23';
+        } else if (dateString.toLowerCase().includes('october')) {
+            return '2025-10-07';
+        } else if (dateString.toLowerCase().includes('november')) {
+            return '2025-11-19';
+        } else if (dateString.toLowerCase().includes('december')) {
+            return '2025-12-31';
+        }
+        
+        // Try general date parsing
+        const date = new Date(dateString);
+        if (!isNaN(date.getTime())) {
+            return date.toISOString().split('T')[0];
+        }
+    } catch (e) {
+        console.error('Error parsing date:', e);
+    }
+    
+    // Default fallback
+    return '2025-09-23';
+}
+
+// Helper function to get image path based on title
+function getImagePathFromTitle(title) {
+    const imageMap = {
+        'AT GDG - ENSIA': '/Monovent/img/portofolio1.jpg',
+        'AT ETC - ENSIA': '/Monovent/img/portofolio2.jpg',
+        'AT ABC - NHSM': '/Monovent/img/portofolio3.jpg',
+        'AT EBEC - ENSIA': '/Monovent/img/portofolio4.jpg'
+    };
+    
+    return imageMap[title] || '/Monovent/img/portofolio1.jpg';
 }
 
 function initEventListeners(historyId, returnTo) {
@@ -584,12 +664,12 @@ function collectFormData(historyId) {
         .map(tag => tag.textContent.replace('×', '').trim())
         .filter(skill => skill !== '');
 
-    // Get the current image - make sure we get the updated base64 data
+    // Get the current image - make sure we get the updated base64 data if image was changed
     const imagePreview = document.getElementById('historyImagePreview');
     const currentImage = imagePreview.src;
 
     return {
-        id: historyId,
+        id: historyId || Date.now().toString(), // Use provided ID or generate new one
         title: document.getElementById('historyTitle').value,
         date: document.getElementById('historyDate').value,
         description: document.getElementById('historyDescription').value,
@@ -608,10 +688,9 @@ function collectFormData(historyId) {
 function saveHistoryItem(historyId, returnTo) {
     console.log('Attempting to save history item...');
     
-    // Validate form before saving - THIS IS THE KEY FIX
+    // Validate form before saving
     if (!validateForm()) {
         console.log('Form validation failed');
-        // Scroll to first error
         const firstError = document.querySelector('.field-error, .container-error');
         if (firstError) {
             firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -622,7 +701,7 @@ function saveHistoryItem(historyId, returnTo) {
     const formData = collectFormData(historyId);
     console.log('Form data collected:', formData);
     
-    // Save to localStorage
+    // Save to localStorage - use historyData as the main storage
     let allHistory = JSON.parse(localStorage.getItem('historyData') || '[]');
     
     // Find if history item already exists
@@ -638,10 +717,10 @@ function saveHistoryItem(historyId, returnTo) {
         console.log('Added new history item');
     }
     
+    // Save to main storage (both pages use this)
     localStorage.setItem('historyData', JSON.stringify(allHistory));
     
     console.log('History item saved:', formData);
-    console.log('All history items:', allHistory);
     
     // Show success message and redirect
     showSuccessMessage(returnTo);
@@ -657,6 +736,9 @@ function deleteHistoryItem(historyId, returnTo) {
         
         // Save back to localStorage
         localStorage.setItem('historyData', JSON.stringify(allHistory));
+        
+        // Clear temporary storage
+        localStorage.removeItem('currentHistoryEdit');
         
         console.log('History item deleted:', historyId);
         console.log('Remaining history items:', allHistory);

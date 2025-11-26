@@ -11,7 +11,19 @@
 </head>
 
 <body>
-
+    <header>
+        <h1>MONOVENT</h1>
+        <nav>
+            <ul>
+                <li><a href="/Monovent/html/index.html#home">Home</a></li>
+                <li><a href="/Monovent/html/index.html#ourservices">Services</a></li>
+                <li><a href="/Monovent/html/index.html#exploreevent">Events</a></li>
+                <li><a href="/Monovent/html/index.html#aboutus">About</a></li>
+                <li><a href="/Monovent/html/index.html#contact">Contact</a></li>
+                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <div class="profile-card">
         <!-- LEFT SIDE -->
@@ -325,83 +337,20 @@
 
             <div class="section-divider">---</div>
 
-            <!-- HISTORY SECTION -->
+            <!-- Replace the entire History section in user_profile.html -->
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">History</h1>
                     <a href="history-full.html" class="see-all-link">See All</a>
                 </div>
 
-                <div class="cards-container">
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio1.jpg" alt="AI ETC - ENSIA">
-                            <button class="edit-card-btn" onclick="editHistory('0')" data-history-id="0">✏️
-                                Edit</button>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT GDG - ENSIA</div>
-                            <div class="card-date">september 23,2025</div>
-                            <div class="card-text">
-                                building a c++ program that can calculate the sum , the product , the substraction of
-                                two complex
-                                numbers
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio2.jpg" alt="AI ETC - ENSIA">
-                            <button class="edit-card-btn" onclick="editHistory('1')" data-history-id="1">✏️
-                                Edit</button>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT ETC - ENSIA</div>
-                            <div class="card-date">september 23,2025</div>
-                            <div class="card-text">
-                                helping in the organisation of the event and designing the posters and the flyers
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio3.jpg" alt="AI ETC - ENSIA">
-                            <button class="edit-card-btn" onclick="editHistory('2')" data-history-id="2">✏️
-                                Edit</button>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT ABC - NHSM</div>
-                            <div class="card-date">september 23,2025</div>
-                            <div class="card-text">
-                                building a website that help students in universities to do their mathematical homeworks
-                                ……
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio4.jpg" alt="AI ETC - ENSIA">
-                            <button class="edit-card-btn" onclick="editHistory('3')" data-history-id="3">✏️
-                                Edit</button>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT EBEC - ENSIA</div>
-                            <div class="card-date">september 23,2025</div>
-                            <div class="card-text">
-                                designing a website for managing events and searching for more informations
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="add-button-container">
-                    <button class="add-new-btn" onclick="location.href='add-history.html'">+ Add New History
-                        Item</button>
+                <div class="cards-container" id="historyCardsContainer">
+                    <!-- Cards will be dynamically loaded from JavaScript -->
                 </div>
             </div>
+
+
+
         </div>
     </div>
     <!-- Review Modal -->
@@ -433,7 +382,7 @@
 
                 <div class="review-form">
                     <textarea class="review-textarea"
-                        placeholder="Tell us about your experience... What stood out? Any suggestions for improvement?"
+                        placeholder=" Tell us about your experience . . . . . What stood out ? Any suggestions for improvement?"
                         rows="6"></textarea>
 
                     <div class="character-count">
@@ -451,129 +400,7 @@
     <script>
 
 
-        function updateProfileDisplay(profileData) {
-            console.log('Full profile data for debugging:', profileData);
 
-            // Update basic information
-            if (profileData.fullName) {
-                const nameElement = document.querySelector('[data-field="fullName"]');
-                if (nameElement) nameElement.textContent = profileData.fullName;
-            }
-
-            if (profileData.email) {
-                const emailElement = document.querySelector('[data-field="email"]');
-                if (emailElement) emailElement.textContent = profileData.email;
-            }
-
-            if (profileData.phone) {
-                const phoneElement = document.querySelector('[data-field="phone"]');
-                if (phoneElement) phoneElement.textContent = profileData.phone;
-            }
-
-            if (profileData.location) {
-                const locationElement = document.querySelector('[data-field="location"]');
-                if (locationElement) locationElement.textContent = profileData.location;
-            }
-
-            if (profileData.age) {
-                const ageElement = document.querySelector('[data-field="age"]');
-                if (ageElement) ageElement.textContent = profileData.age;
-            }
-
-            if (profileData.experience) {
-                const expElement = document.querySelector('[data-field="experience"]');
-                if (expElement) expElement.textContent = profileData.experience;
-            }
-
-            if (profileData.availability) {
-                const availabilityElement = document.querySelector('[data-field="availability"]');
-                if (availabilityElement) availabilityElement.textContent = profileData.availability;
-            }
-
-            // Update about section
-            if (profileData.about) {
-                const aboutElement = document.querySelector('[data-field="about"]');
-                if (aboutElement) aboutElement.textContent = profileData.about;
-            }
-
-            // Update gender
-            if (profileData.gender) {
-                const genderElement = document.querySelector('[data-field="gender"]');
-                if (genderElement) {
-                    const genderText = profileData.gender === 'male' ? 'Male' :
-                        profileData.gender === 'female' ? 'Female' : profileData.gender;
-                    genderElement.textContent = genderText;
-                }
-            }
-
-            // Update date of birth
-            if (profileData.dob) {
-                const dobElement = document.querySelector('[data-field="dob"]');
-                if (dobElement) {
-                    const dobDate = new Date(profileData.dob);
-                    const formattedDate = dobDate.toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                    });
-                    dobElement.textContent = formattedDate;
-                }
-            }
-
-            // Update skills
-            if (profileData.skills && profileData.skills.length > 0) {
-                const skillsContainer = document.querySelector('.skills');
-                if (skillsContainer) {
-                    skillsContainer.innerHTML = '';
-                    profileData.skills.forEach(skill => {
-                        if (skill && skill.trim() !== '') {
-                            const skillElement = document.createElement('span');
-                            skillElement.textContent = skill;
-                            skillsContainer.appendChild(skillElement);
-                        }
-                    });
-                }
-            }
-
-            // FIXED: Display languages correctly (as simple strings)
-            const languagesContainer = document.querySelector('.languages-container');
-            if (languagesContainer) {
-                languagesContainer.innerHTML = ''; // Clear old content
-
-                if (profileData.languages && Array.isArray(profileData.languages)) {
-                    console.log('Languages data found:', profileData.languages);
-
-                    profileData.languages.forEach(lang => {
-                        let languageName;
-
-                        if (typeof lang === "object" && lang !== null) {
-                            languageName = lang.name || 'Unknown';
-                        } else if (typeof lang === "string") {
-                            languageName = lang;
-                        } else {
-                            languageName = 'Unknown Language';
-                        }
-
-                        const languageItem = document.createElement('span');
-                        languageItem.className = 'language-item';
-                        languageItem.textContent = languageName;
-                        languagesContainer.appendChild(languageItem);
-                    });
-                } else {
-                    console.warn('No languages data or not an array:', profileData.languages);
-
-                    // Show default languages if none exist
-                    const defaultLanguages = ['Arabic', 'English', 'French'];
-
-                    defaultLanguages.forEach(langName => {
-                        const languageItem = document.createElement('span');
-                        languageItem.className = 'language-item';
-                        languageItem.textContent = langName;
-                        languagesContainer.appendChild(languageItem);
-                    });
-                }
-            }
-        }
         function showSuccessMessage() {
             // Create success notification
             const successMsg = document.createElement('div');
@@ -664,42 +491,7 @@
             }
         }
 
-        function updateHistoryDisplay(historyData) {
-            const historyContainer = document.querySelector('.portfolio-section:last-child .cards-container');
-            if (!historyContainer) return;
 
-            historyContainer.innerHTML = '';
-
-            if (historyData.length === 0) {
-                historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
-                return;
-            }
-
-            // Create cards for each history item
-            historyData.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                // Use modulo to cycle through portfolio images if no custom image
-                const imageIndex = (index % 4) + 1;
-                const imageSrc = item.image && item.image.startsWith('data:') ? item.image :
-                    item.image || `../images/portofolio${imageIndex}.jpg`;
-
-                card.innerHTML = `
-            <div class="card-image">
-                <img src="${imageSrc}" alt="${item.title}">
-                <button class="edit-card-btn" onclick="editHistoryItem('${item.id}')">✏️ Edit</button>
-            </div>
-            <div class="card-content">
-                <div class="card-title">${item.title}</div>
-                <div class="card-date">${formatHistoryDate(item.date)}</div>
-                <div class="card-text">${item.description}</div>
-            </div>
-        `;
-
-                historyContainer.appendChild(card);
-            });
-        }
 
         function formatHistoryDate(dateString) {
             if (!dateString) return '';
@@ -756,6 +548,184 @@
 
             // Load history data
             loadHistoryData();
+        });
+
+        function showHistorySuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(168, 230, 207, 0.9);
+        color: #333;
+        padding: 15px 20px;
+        border-radius: 8px;
+        z-index: 1000;
+        animation: slideInRight 0.5s ease-out;
+        font-weight: bold;
+        border: 2px solid #a8e6cf;
+    `;
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+
+            // Remove the URL parameter
+            window.history.replaceState({}, document.title, window.location.pathname + '?tab=experience');
+        }
+        // Function to load and display history data
+        function loadHistoryData() {
+            const savedHistory = localStorage.getItem('historyData');
+            const historyContainer = document.getElementById('historyCardsContainer');
+
+            if (!historyContainer) return;
+
+            if (savedHistory) {
+                try {
+                    const historyData = JSON.parse(savedHistory);
+                    updateHistoryDisplay(historyData);
+                    console.log('History data loaded:', historyData);
+                } catch (error) {
+                    console.error('Error loading history data:', error);
+                    // Load default data if there's an error
+                    loadDefaultHistory();
+                }
+            } else {
+                // Load default data if no saved data
+                loadDefaultHistory();
+            }
+        }
+
+function updateHistoryDisplay(historyData) {
+    const historyContainer = document.getElementById('historyCardsContainer');
+    if (!historyContainer) return;
+
+    historyContainer.innerHTML = '';
+
+    if (historyData.length === 0) {
+        historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
+        return;
+    }
+
+    // SHOW ONLY FIRST 4 ITEMS in Experience tab
+    const itemsToShow = historyData.slice(0, 4);
+
+    // Create cards for each history item (only first 4)
+    itemsToShow.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // Use the actual image from the data (could be base64 or URL)
+        const imageSrc = item.image || `/Monovent/img/portofolio${(index % 4) + 1}.jpg`;
+
+        card.innerHTML = `
+            <div class="card-image">
+                <img src="${imageSrc}" alt="${item.title}" onerror="this.src='/Monovent/img/portofolio${(index % 4) + 1}.jpg'">
+                <button class="edit-card-btn" onclick="editHistoryItem('${item.id}')">✏️ Edit</button>
+            </div>
+            <div class="card-content">
+                <div class="card-title">${item.title}</div>
+                <div class="card-date">${formatHistoryDate(item.date)}</div>
+                <div class="card-text">${item.description}</div>
+            </div>
+        `;
+
+        historyContainer.appendChild(card);
+    });
+}
+
+        function loadDefaultHistory() {
+            const historyContainer = document.getElementById('historyCardsContainer');
+            if (!historyContainer) return;
+
+            // Default history items
+            const defaultHistory = [
+                {
+                    id: '0',
+                    title: 'AT GDG - ENSIA',
+                    date: '2025-09-23',
+                    description: 'building a c++ program that can calculate the sum , the product , the substraction of two complex numbers',
+                    image: '/Monovent/img/portofolio1.jpg',
+                    type: 'Web Development'
+                },
+                {
+                    id: '1',
+                    title: 'AT ETC - ENSIA',
+                    date: '2025-10-07',
+                    description: 'helping in the organisation of the event and designing the posters and the flyers',
+                    image: '/Monovent/img/portofolio2.jpg',
+                    type: 'Web Development'
+                },
+                {
+                    id: '2',
+                    title: 'AT ABC - NHSM',
+                    date: '2025-11-19',
+                    description: 'building a website that help students in universities to do their mathematical homeworks',
+                    image: '/Monovent/img/portofolio3.jpg',
+                    type: 'Web Development'
+                },
+                {
+                    id: '3',
+                    title: 'AT EBEC - ENSIA',
+                    date: '2025-12-31',
+                    description: 'designing a website for managing events and searching for more informations',
+                    image: '/Monovent/img/portofolio4.jpg',
+                    type: 'Web Development'
+                }
+            ];
+
+            updateHistoryDisplay(defaultHistory);
+        }
+
+        function formatHistoryDate(dateString) {
+            if (!dateString) return '';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        function editHistoryItem(historyId) {
+            // Store the current history item in temporary storage for editing
+            const savedHistory = localStorage.getItem('historyData');
+            if (savedHistory) {
+                try {
+                    const historyData = JSON.parse(savedHistory);
+                    const itemToEdit = historyData.find(item => item.id === historyId);
+                    if (itemToEdit) {
+                        localStorage.setItem('currentHistoryEdit', JSON.stringify(itemToEdit));
+                    }
+                } catch (error) {
+                    console.error('Error preparing history item for editing:', error);
+                }
+            }
+
+            window.location.href = `edit-history.html?id=${historyId}&returnTo=experience`;
+        }
+
+        // Call this when the page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            loadHistoryData();
+
+            // Check if we need to show a success message
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('updated') === 'true' || urlParams.get('deleted') === 'true') {
+                showHistorySuccessMessage(
+                    urlParams.get('updated') === 'true' ?
+                        'History item updated successfully!' :
+                        'History item deleted successfully!'
+                );
+                // Reload history data to reflect changes
+                loadHistoryData();
+            }
         });
 
         function showHistorySuccessMessage(message) {

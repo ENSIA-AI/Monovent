@@ -21,44 +21,42 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function initProfilePictureUpload() {
-    const profilePhotoPreview = document.querySelector('.profile-photo-preview');
-    const choosePhotoBtn = document.querySelector('.photo-btn:nth-child(2)');
-    const takePhotoBtn = document.querySelector('.photo-btn:nth-child(1)');
+    const profilePhotoPreview = document.getElementById('profilePhotoPreview');
+    const choosePhotoBtn = document.getElementById('choosePhotoBtn');
+    const profileImageInput = document.getElementById('profileImageInput');
+    const profileImage = document.getElementById('profileImage');
 
-    // Choose photo functionality
+    // Choose photo functionality using existing file input
     choosePhotoBtn.addEventListener('click', function (e) {
         e.preventDefault();
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.click();
-
-        fileInput.addEventListener('change', function () {
-            if (this.files && this.files[0]) {
-                const file = this.files[0];
-                const reader = new FileReader();
-
-                reader.onload = function (e) {
-                    const img = profilePhotoPreview.querySelector('img');
-                    img.src = e.target.result;
-                    localStorage.setItem('profilePicture', e.target.result);
-                    showPhotoUploadSuccess();
-                };
-
-                reader.readAsDataURL(file);
-            }
-        });
+        profileImageInput.click(); // Use the existing file input
     });
-    takePhotoBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        this.innerHTML = '<i class="fas fa-camera"></i> Taking photo...';
-        setTimeout(() => {
-            this.innerHTML = '<i class="fas fa-camera"></i> Take a photo';
-            alert('Camera functionality would be implemented here. For now, please use "Choose one" to upload a photo.');
-        }, 2000);
+
+    // Handle file selection from the existing input
+    profileImageInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+            const file = this.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                // Update the profile image
+                profileImage.src = e.target.result;
+
+                // Save to localStorage for profile page
+                localStorage.setItem('profilePicture', e.target.result);
+
+                showPhotoUploadSuccess();
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Optional: Add click functionality to the profile photo preview itself
+    profilePhotoPreview.addEventListener('click', function () {
+        profileImageInput.click();
     });
 }
-
 function showPhotoUploadSuccess() {
     const successMsg = document.createElement('div');
     successMsg.style.cssText = `
@@ -112,7 +110,8 @@ function loadSavedProfileData() {
             if (profileData.location) document.querySelector('input[data-field="location"]').value = profileData.location;
             if (profileData.experience) document.querySelector('input[data-field="experience"]').value = profileData.experience;
             if (profileData.about) document.querySelector('textarea[data-field="about"]').value = profileData.about;
-
+            if (profileData.university) document.querySelector('input[data-field="university"]').value = profileData.university;
+            if (profileData.qualifications) document.querySelector('input[data-field="qualifications"]').value = profileData.qualifications;
             // Set availability
             if (profileData.availability) {
                 const availabilitySelect = document.querySelector('.availability-select');
@@ -553,7 +552,9 @@ function validateForm() {
         { selector: 'input[data-field="email"]', name: 'Email Address' },
         { selector: 'input[data-field="age"]', name: 'Age' },
         { selector: 'input[data-field="location"]', name: 'Location' },
-        { selector: 'input[data-field="experience"]', name: 'Years Experience' }
+        { selector: 'input[data-field="experience"]', name: 'Years Experience' },
+        { selector: 'input[data-field="university"]', name: 'University' },
+        { selector: 'input[data-field="qualifications"]', name: 'Qualifications' }
         // Removed About from required fields
     ];
 
@@ -805,6 +806,8 @@ function collectFormData() {
         about: document.querySelector('textarea[data-field="about"]').value.trim(),
         skills: skills,
         languages: finalLanguages, // Now it's an array of strings like skills
+        university: document.querySelector('input[data-field="university"]').value,
+        qualifications: document.querySelector('input[data-field="qualifications"]').value,
         github: document.querySelector('input[data-field="github"]').value,
         twitter: document.querySelector('input[data-field="twitter"]').value,
         instagram: document.querySelector('input[data-field="instagram"]').value,
@@ -830,6 +833,16 @@ function saveProfileData() {
     const formData = collectFormData();
     localStorage.setItem('profileData', JSON.stringify(formData));
     console.log('Profile data saved:', formData);
+
+    // CRITICAL FIX: Always save the current profile picture
+    const profileImage = document.getElementById('profileImage');
+    if (profileImage) {
+        localStorage.setItem('profilePicture', profileImage.src);
+        console.log('Profile picture saved:', profileImage.src.substring(0, 50) + '...');
+    } else {
+        console.log('WARNING: Profile image element not found for saving');
+    }
+
     return true;
 }
 
@@ -866,6 +879,7 @@ function initFormInteractions() {
     if (uploadBtn) {
         uploadBtn.addEventListener('click', function (e) {
             e.preventDefault();
+            console.log('Save button clicked');
 
             if (saveProfileData()) {
                 // Add loading animation
@@ -877,8 +891,13 @@ function initFormInteractions() {
                     this.innerHTML = '<i class="fas fa-check"></i> Saved!';
                     this.style.background = 'linear-gradient(45deg, #a8e6cf, #88d8b0)';
 
+                    // DOUBLE CHECK: Verify everything is saved before redirecting
+                    const savedData = localStorage.getItem('profileData');
+                    const savedPicture = localStorage.getItem('profilePicture');
+                    console.log('Before redirect - Data saved:', savedData ? 'YES' : 'NO');
+                    console.log('Before redirect - Picture saved:', savedPicture ? 'YES' : 'NO');
+
                     setTimeout(() => {
-                        // Redirect to profile page with success parameter
                         window.location.href = 'user_profile.html?updated=true';
                     }, 1000);
                 }, 2000);
