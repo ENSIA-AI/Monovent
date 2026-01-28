@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!eventId) {
         alert('No event specified. Returning to home.');
-        window.location.href = '../html/index.html';
+        window.location.href = '../index.php';
         return;
     }
 
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!event) {
             alert('Event not found. Returning to home.');
-            window.location.href = '../html/index.html';
+            window.location.href = '../index.php';
             return;
         }
 

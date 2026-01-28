@@ -124,11 +124,11 @@ $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <h1>MONOVENT</h1>
         <nav>
             <ul>
-                <li><a href="/Monovent/html/index.html#home">Home</a></li>
-                <li><a href="/Monovent/html/index.html#ourservices">Services</a></li>
-                <li><a href="/Monovent/html/index.html#exploreevent">Events</a></li>
-                <li><a href="/Monovent/html/index.html#aboutus">About</a></li>
-                <li><a href="/Monovent/html/index.html#contact">Contact</a></li>
+                <li><a href="/Monovent/index.php#home">Home</a></li>
+                <li><a href="/Monovent/index.php#ourservices">Services</a></li>
+                <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
+                <li><a href="/Monovent/index.php#aboutus">About</a></li>
+                <li><a href="/Monovent/index.php#contact">Contact</a></li>
                 <li><a href="/Monovent/html/user_profile.html">profile</a></li>
             </ul>
         </nav>

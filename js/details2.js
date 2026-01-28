@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 function showError(message) {
-    document.body.innerHTML = `<h1>${message}</h1><a href="/Monovent/html/index.html">Return to Home</a>`;
+    document.body.innerHTML = `<h1>${message}</h1><a href="/Monovent/index.php">Return to Home</a>`;
 }
 
 function displayEventDetails(event) {
