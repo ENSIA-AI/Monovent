@@ -25,35 +25,35 @@
 
     <section id="addevent">
         <h1>Add your event</h1>
-        <form id="addeventform">
+        <form id="addeventform" method="post" action="/addevent.php" enctype="multipart/form-data">
             <div>
                 <label for="Eventname">Event name</label>
-                <input type="text" id="Eventname" maxlength="50">
+                <input type="text" id="Eventname" name="Eventname" maxlength="50">
             </div>
             <div>
                 <label for="Eventdiscription">Event discription</label>
-                <textarea id="Eventdiscription" ></textarea>
+                <textarea id="Eventdiscription" name="Eventdiscription" ></textarea>
             </div>
             <div>
                 <label for="Eventtime">Event time</label>
-                <input type="time" id="Eventtime">
+                <input type="time" id="Eventtime" name="Eventtime">
             </div>
             <div>
                 <label for="Eventdate">Event date</label>
-                <input type="date" id="Eventdate">
+                <input type="date" id="Eventdate" name="Eventdate">
             </div>
             <div>
                 <label for="Eventlocation">Event location</label>
-                <input type="url" id="Eventlocation">
+                <input type="url" id="Eventlocation" name="Eventlocation">
             </div>
             <div>
                 <label for="addrole-btn">Add roles</label>
-                <button type="button" id="addrole-btn">+</button>
-                <div id="addrole">
+                <button type="button" id="addrole-btn" name="addrole-btn">+</button>
+                <div id="addrole" name="addrole">
                     <p>Roles</p>
                     <!--
                     ADDED BY JAVASCRIPT
-                    <div class="role-card">
+                    <div class="role-card" data-id="newRole.id">
                     <p>Role Name</p>
                     <button type="button" class="remove-role">x</button>
                     </div>
@@ -62,28 +62,28 @@
             </div>
             <div>
                 <label for="eventimage">Event image</label>
-                <input type="file" id="eventimage" accept="image/*">
+                <input type="file" id="eventimage" name="eventimage" accept="image/*">
             </div>
             <div>
                 <label for="email">email</label>
-                <input type="email" id="email">
+                <input type="email" id="email" name="email">
             </div>
             <div>
                 <label for="phone">phone</label>
-                <input type="text" id="phone">
+                <input type="text" id="phone" name="phone">
             </div>
             <div>
                 <label for="linkedin">linkedin</label>
-                <input type="url" id="linkedin">
+                <input type="url" id="linkedin" name="linkedin">
             </div>
             <div>
                 <label for="Instagram">Instagram</label>
-                <input type="url" id="Instagram">
+                <input type="url" id="Instagram" name="Instagram">
             </div>
 
             <div class="form-buttons">
-                <button type="submit" class="submit" id="submit-main">Submit</button>
-                <button type="button" id="cancel-main" class="cancel">Cancel</button>
+                <button type="submit" class="submit" id="submit-main" name="submit-main">Submit</button>
+                <button type="button" id="cancel-main" name="cancel-main" class="cancel">Cancel</button>
                 <small></small>
             </div>
         </form>
@@ -92,15 +92,16 @@
 
     <!-- it  appears when the user click on + button -->
 
-    <div id="addrole-popup" class="rolebox-popup">
+    <div id="addrole-popup" name="addrole-popup" class="rolebox-popup">
         <h2>Add role</h2>
 
         <div class="rolecontent">
+            
             <label>role name</label>
-            <input type="text" id="rolename">
+            <input type="text" id="rolename" name="rolename">
 
             <label>role description</label>
-            <textarea id="roledescription"></textarea>
+            <textarea id="roledescription" name="roledescription"></textarea>
 
             <div class="paiment">
                 <label>
@@ -115,8 +116,8 @@
             </div>
 
             <div class="popup-buttons">
-                <button type="button" id="saverole" class="submit">add</button>
-                <button type="button" id="cancelrole" class="cancel">Cancel</button>
+                <button type="button" id="saverole" name="saverole" class="submit">add</button>
+                <button type="button" id="cancelrole" name="cancelrole" class="cancel">Cancel</button>
             </div>
         </div>
     </div>
