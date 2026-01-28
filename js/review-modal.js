@@ -120,3 +120,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+const stars = document.querySelectorAll('.star');
+const ratingInput = document.getElementById('ratingInput');
+
+stars.forEach(star => {
+    star.addEventListener('click', () => {
+        ratingInput.value = star.dataset.rating;
+    });
+});

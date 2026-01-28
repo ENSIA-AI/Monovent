@@ -1,3 +1,111 @@
+<?php
+session_start(); // start session to get logged-in user info
+require_once "../phps/config/db.php"; // database connection
+
+// Determine which user profile to show
+if (isset($_GET['id'])) {
+    // If ?id= is in URL, show that user's profile
+    $user_id = intval($_GET['id']);
+} elseif (isset($_SESSION['user_id'])) {
+    // Otherwise, show the logged-in user's profile
+    $user_id = $_SESSION['user_id'];
+} else {
+    // No user specified and not logged in, redirect or show error
+    die("No user specified.");
+}
+// ================== HANDLE REVIEW SUBMISSION ==================
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['comment'])) {
+
+    // reviewer: allow self-review OR logged-in user
+    $reviewer_id = $_SESSION['user_id'] ?? $user_id;
+    $reviewee_id = $user_id;
+
+    $rating  = (int) $_POST['rating'];
+    $comment = trim($_POST['comment']);
+
+    if ($rating >= 1 && $rating <= 5 && $comment !== '') {
+        $stmt = $pdo->prepare("
+            INSERT INTO reviews (reviewer_id, reviewee_id, rating, comment)
+            VALUES (?, ?, ?, ?)
+        ");
+        $stmt->execute([$reviewer_id, $reviewee_id, $rating, $comment]);
+
+        // Prevent duplicate submit
+        header("Location: user_profile.php?id=" . $user_id);
+        exit;
+    }
+}
+
+
+// Fetch user info from database
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->execute([$user_id]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Calculate age if date of birth exists
+$age = null;
+if (!empty($user['date_of_birth'])) {
+    $dob = new DateTime($user['date_of_birth']);
+    $today = new DateTime();
+    $age = $today->diff($dob)->y;
+}
+
+// Fetch skills
+$stmt = $pdo->prepare("
+    SELECT s.name 
+    FROM skills s
+    JOIN user_skills us ON s.id = us.skill_id
+    WHERE us.user_id = ?
+");
+$stmt->execute([$user_id]);
+$skills = $stmt->fetchAll(PDO::FETCH_COLUMN); // gives array of skill names
+
+$all_languages = [
+    1 => ['name' => 'English', 'flag' => '🇬🇧'],
+    2 => ['name' => 'French',  'flag' => '🇫🇷'],
+    3 => ['name' => 'Arabic',  'flag' => '🇩🇿'],
+    4 => ['name' => 'Spanish', 'flag' => '🇪🇸'],
+    5 => ['name' => 'German',  'flag' => '🇩🇪'],
+    6 => ['name' => 'Italian', 'flag' => '🇮🇹'],
+    7 => ['name' => 'Portuguese', 'flag' => '🇵🇹'],
+    8 => ['name' => 'Chinese', 'flag' => '🇨🇳'],
+    9 => ['name' => 'Japanese', 'flag' => '🇯🇵'],
+    10 => ['name' => 'Russian', 'flag' => '🇷🇺']
+];
+// Fetch languages
+$stmt = $pdo->prepare("
+    SELECT l.name 
+    FROM languages l
+    JOIN user_languages ul ON l.id = ul.language_id
+    WHERE ul.user_id = ?
+");
+$stmt->execute([$user_id]);
+$languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+$user_language_ids = [];
+foreach ($languages as $langName) {
+    foreach ($all_languages as $id => $lang) {
+        if ($lang['name'] === $langName) {
+            $user_language_ids[] = $id;
+        }
+    }
+}
+
+// Fetch reviews for this user
+$stmt = $pdo->prepare("
+    SELECT r.rating, r.comment, r.created_at, u.full_name AS reviewer_name
+    FROM reviews r
+    JOIN users u ON r.reviewer_id = u.id
+    WHERE r.reviewee_id = ?
+    ORDER BY r.created_at DESC
+");
+$stmt->execute([$user_id]);
+$reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +119,7 @@
 </head>
 
 <body>
+
     <header>
         <h1>MONOVENT</h1>
         <nav>
@@ -32,9 +141,9 @@
                 <img class="profile-pic" src="/Monovent/img/photo_profile_main.jpg" alt="Profile Picture">
             </div>
             <div class="user-name">
-                <h2 data-field="fullName">Sara Benali</h2>
-                <p style="color: #aaaaaa; font-size: 14px;">Full Stack Web Developer</p>
-                <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university">ENSIA
+                <h2 data-field="fullName"><?= htmlspecialchars($user['full_name']) ?></h2>
+                <p style="color: #aaaaaa; font-size: 14px;"><?= htmlspecialchars($user['qualifications']) ?></p>
+                <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university"><?= htmlspecialchars($user['university']) ?>
                 </p>
                 <button onclick="location.href='edit-profile.html'">Edit</button>
             </div>
@@ -55,10 +164,10 @@
                 </div>
 
                 <div class="details">
-                    <p data-field="availability">Full-time (40hr/h)</p>
-                    <p data-field="age">22</p>
-                    <p data-field="location">Sidi Abdellah, Zeralda</p>
-                    <p data-field="experience">3</p>
+                    <p data-field="availability"><?= htmlspecialchars($user['availability']) ?></p>
+                    <p data-field="age"><?= $age ?></p>
+                    <p data-field="location"><?= htmlspecialchars($user['location']) ?></p>
+                    <p data-field="experience"><?= htmlspecialchars($user['years_of_experience']) ?></p>
                 </div>
             </div>
 
@@ -111,10 +220,10 @@
                         <p> <img class="Gender-icon" src="/Monovent/img/icons/gender.svg"><strong>Gender:</strong></p>
                     </div>
                     <div class="titles-information-right">
-                        <p data-field="phone">0505 05 05 05</p>
-                        <p data-field="email">hello555@gmail.com</p>
-                        <p data-field="dob">15/09/2006</p>
-                        <p data-field="gender">Female</p>
+                        <p data-field="phone"><?= htmlspecialchars($user['phone']) ?></p>
+                        <p data-field="email"><?= htmlspecialchars($user['email']) ?></p>
+                        <p data-field="dob"><?= htmlspecialchars($user['date_of_birth']) ?></p>
+                        <p data-field="gender"><?= htmlspecialchars($user['gender']) ?></p>
                     </div>
                 </div>
 
@@ -124,28 +233,39 @@
             <!-- MIDDLE COLUMN (bigger) -->
             <div class="profile-column large">
                 <h3>About</h3>
-                <p data-field="about">Sarah Benali, a passionate Web Developer with over 3 years of experience
-                    building responsive and
-                    user-friendly websites. I specialize in HTML, CSS, JavaScript, and React, and I love turning ideas
-                    into elegant digital experiences.I've worked on projects ranging from personal portfolios to
-                    full-stack web applications. My goal is to create clean, accessible, and visually appealing
-                    interfaces that make the web a better place for everyone.
+                <p data-field="about"><?= nl2br(htmlspecialchars($user['about'])) ?>
                 </p>
                 <hr class="section-devider">
                 <h3>Skills</h3>
                 <div class="skills" data-field="skills">
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
-                    <span>Python</span><span>SQL</span><span>Node.js</span><span>UX/UI</span>
+                    <?php if (!empty($skills)): ?>
+                        <?php foreach ($skills as $skill): ?>
+                            <span><?= htmlspecialchars($skill) ?></span>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <span>No skills added</span>
+                    <?php endif; ?>
                 </div>
+
                 <hr class="section-devider">
                 <h3>Languages</h3>
                 <div class="lang">
 
                     <div class="languages-container" data-field="languages">
-                        <span class="language-item">🇩🇿 Arabic</span>
-                        <span class="language-item">🇬🇧 English</span>
-                        <span class="language-item">🇫🇷 French</span>
+                        <?php if (!empty($user_language_ids)): ?>
+                            <?php foreach ($user_language_ids as $lang_id): ?>
+                                <?php if (isset($all_languages[$lang_id])): ?>
+                                    <span class="language-item">
+                                        <?= $all_languages[$lang_id]['flag'] . ' ' . htmlspecialchars($all_languages[$lang_id]['name']) ?>
+                                    </span>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <span>No languages selected</span>
+                        <?php endif; ?>
                     </div>
+
+
                 </div>
             </div>
 
@@ -153,113 +273,80 @@
             <div class="profile-2column small">
                 <div>
                     <h3>Rating & Reviews</h3>
+
+                    <!-- Average rating and stars -->
                     <div class="rating-columns">
                         <div class="average-rating">
-                            <h2>4.9</h2>
+                            <h2>
+                                <?php
+                                if (!empty($reviews)) {
+                                    $avg = array_sum(array_column($reviews, 'rating')) / count($reviews);
+                                    echo number_format($avg, 1);
+                                } else {
+                                    $avg = 0;
+                                    echo "0.0";
+                                }
+                                ?>
+                            </h2>
                         </div>
                         <div class="rating-stars">
-                            <p style="margin-bottom: 2px;"><strong>★★★★★</strong></p>
-                            <p style="margin-top: 2px; font-size: 11px; color: #cccccc;">Based on 120 reviews</p>
+                            <p style="margin-bottom: 2px;"><strong>
+                                    <?php
+                                    $stars = round($avg);
+                                    echo str_repeat("★", $stars) . str_repeat("☆", 5 - $stars);
+                                    ?>
+                                </strong></p>
+                            <p style="margin-top: 2px; font-size: 11px; color: #cccccc;">
+                                Based on <?= count($reviews) ?> review<?= count($reviews) != 1 ? 's' : '' ?>
+                            </p>
                         </div>
                         <div class="review-btn-container">
                             <button class="review-btn">Write Review</button>
                         </div>
                     </div>
+
+                    <!-- Rating bars -->
                     <div class="rating-bars">
-                        <div class="bar">
-                            <span>5</span>
-                            <div class="bar-fill-background">
-                                <div class="bar-fill" data-width="78"></div>
-                            </div>
-                            <span>78%</span>
-                        </div>
-                        <div class="bar">
-                            <span>4</span>
-                            <div class="bar-fill-background">
-                                <div class="bar-fill" data-width="15"></div>
-                            </div>
-                            <span>15%</span>
-                        </div>
-                        <div class="bar">
-                            <span>3</span>
-                            <div class="bar-fill-background">
-                                <div class="bar-fill" data-width="5"></div>
-                            </div>
-                            <span>5%</span>
-                        </div>
-                        <div class="bar">
-                            <span>2</span>
-                            <div class="bar-fill-background">
-                                <div class="bar-fill" data-width="2"></div>
-                            </div>
-                            <span>2%</span>
-                        </div>
-                        <div class="bar">
-                            <span>1</span>
-                            <div class="bar-fill-background">
-                                <div class="bar-fill" data-width="0"></div>
-                            </div>
-                            <span>0%</span>
-                        </div>
+                        <?php
+                        // Count how many reviews for each star
+                        $stars_count = [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
+                        foreach ($reviews as $r) {
+                            $stars_count[$r['rating']]++;
+                        }
+                        $total = count($reviews) ?: 1; // avoid division by zero
+                        foreach ($stars_count as $s => $count) {
+                            $percent = round(($count / $total) * 100);
+                            echo '<div class="bar">
+                    <span>' . $s . '</span>
+                    <div class="bar-fill-background">
+                        <div class="bar-fill" data-width="' . $percent . '"></div>
                     </div>
-                </div>
+                    <span>' . $percent . '%</span>
+                  </div>';
+                        }
+                        ?>
+                    </div>
 
-                <!-- UNIQUE REVIEWS - NO DUPLICATES -->
-                <div class="review">
-                    <div class="review-header">
-                        <div class="reviewer-info">
-                            <p class="reviewer-name">Imad Imad</p>
-                            <p class="reviewer-title">UI/UX Designer</p>
+                    <!-- Individual reviews -->
+                    <?php foreach ($reviews as $rev): ?>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <p class="reviewer-name"><?= htmlspecialchars($rev['reviewer_name']) ?></p>
+                                </div>
+                                <span class="review-date"><?= date("M d, Y", strtotime($rev['created_at'])) ?></span>
+                            </div>
+                            <div class="review-rating">
+                                <?php for ($i = 0; $i < 5; $i++): ?>
+                                    <?= ($i < $rev['rating']) ? '★' : '☆' ?>
+                                <?php endfor; ?>
+                            </div>
+                            <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
                         </div>
-                        <span class="review-date">Nov 7, 2024</span>
-                    </div>
-                    <div class="review-rating">★★★★★</div>
-                    <p class="review-content">I really like her work, but there are some small issues that can be
-                        improved. The attention to detail is impressive and the communication was excellent throughout
-                        the project.</p>
-                </div>
-
-                <div class="review">
-                    <div class="review-header">
-                        <div class="reviewer-info">
-                            <p class="reviewer-name">Sarah Johnson</p>
-                            <p class="reviewer-title">Product Manager</p>
-                        </div>
-                        <span class="review-date">Nov 5, 2024</span>
-                    </div>
-                    <div class="review-rating">★★★★★</div>
-                    <p class="review-content">Exceptional work! Delivered ahead of schedule and exceeded all
-                        expectations. Will definitely work with again on future projects.</p>
-                </div>
-
-                <div class="review">
-                    <div class="review-header">
-                        <div class="reviewer-info">
-                            <p class="reviewer-name">Alex Chen</p>
-                            <p class="reviewer-title">Frontend Developer</p>
-                        </div>
-                        <span class="review-date">Nov 2, 2024</span>
-                    </div>
-                    <div class="review-rating">★★★★☆</div>
-                    <p class="review-content">Great collaboration and technical skills. The code was clean and
-                        well-documented. Minor delays but overall excellent quality.</p>
-                </div>
-
-                <div class="review">
-                    <div class="review-header">
-                        <div class="reviewer-info">
-                            <p class="reviewer-name">Maria Rodriguez</p>
-                            <p class="reviewer-title">Creative Director</p>
-                        </div>
-                        <span class="review-date">Oct 28, 2024</span>
-                    </div>
-                    <div class="review-rating">★★★★★</div>
-                    <p class="review-content">Outstanding creativity and problem-solving skills. Brought fresh ideas to
-                        the table and executed them flawlessly.</p>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
-
     </div>
 
     <!-- === EXPERIENCE TAB === -->
@@ -380,27 +467,25 @@
                     <div class="rating-text">Tap the stars to rate</div>
                 </div>
 
-                <div class="review-form">
-                    <textarea class="review-textarea"
-                        placeholder=" Tell us about your experience . . . . . What stood out ? Any suggestions for improvement?"
-                        rows="6"></textarea>
+                <form method="POST" class="review-form">
+                    <textarea name="comment" class="review-textarea" required></textarea>
+                    <input type="hidden" name="rating" id="ratingInput">
+
 
                     <div class="character-count">
                         <span class="current-chars">0</span>/500 characters
                     </div>
-                </div>
             </div>
 
             <div class="review-actions">
                 <button class="cancel-review">Cancel</button>
-                <button class="submit-review" disabled>Post Review</button>
+                <button type="submit" class="submit-review">Post Review</button>
             </div>
+            </form>
+
         </div>
     </div>
     <script>
-
-
-
         function showSuccessMessage() {
             // Create success notification
             const successMsg = document.createElement('div');
@@ -512,7 +597,7 @@
         }
 
         // Call this function when the page loads
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Check if languages data is completely broken
             const savedData = localStorage.getItem('profileData');
             if (savedData) {
@@ -598,29 +683,29 @@
             }
         }
 
-function updateHistoryDisplay(historyData) {
-    const historyContainer = document.getElementById('historyCardsContainer');
-    if (!historyContainer) return;
+        function updateHistoryDisplay(historyData) {
+            const historyContainer = document.getElementById('historyCardsContainer');
+            if (!historyContainer) return;
 
-    historyContainer.innerHTML = '';
+            historyContainer.innerHTML = '';
 
-    if (historyData.length === 0) {
-        historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
-        return;
-    }
+            if (historyData.length === 0) {
+                historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
+                return;
+            }
 
-    // SHOW ONLY FIRST 4 ITEMS in Experience tab
-    const itemsToShow = historyData.slice(0, 4);
+            // SHOW ONLY FIRST 4 ITEMS in Experience tab
+            const itemsToShow = historyData.slice(0, 4);
 
-    // Create cards for each history item (only first 4)
-    itemsToShow.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'card';
+            // Create cards for each history item (only first 4)
+            itemsToShow.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
 
-        // Use the actual image from the data (could be base64 or URL)
-        const imageSrc = item.image || `/Monovent/img/portofolio${(index % 4) + 1}.jpg`;
+                // Use the actual image from the data (could be base64 or URL)
+                const imageSrc = item.image || `/Monovent/img/portofolio${(index % 4) + 1}.jpg`;
 
-        card.innerHTML = `
+                card.innerHTML = `
             <div class="card-image">
                 <img src="${imageSrc}" alt="${item.title}" onerror="this.src='/Monovent/img/portofolio${(index % 4) + 1}.jpg'">
                 <button class="edit-card-btn" onclick="editHistoryItem('${item.id}')">✏️ Edit</button>
@@ -632,17 +717,16 @@ function updateHistoryDisplay(historyData) {
             </div>
         `;
 
-        historyContainer.appendChild(card);
-    });
-}
+                historyContainer.appendChild(card);
+            });
+        }
 
         function loadDefaultHistory() {
             const historyContainer = document.getElementById('historyCardsContainer');
             if (!historyContainer) return;
 
             // Default history items
-            const defaultHistory = [
-                {
+            const defaultHistory = [{
                     id: '0',
                     title: 'AT GDG - ENSIA',
                     date: '2025-09-23',
@@ -712,7 +796,7 @@ function updateHistoryDisplay(historyData) {
         }
 
         // Call this when the page loads
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             loadHistoryData();
 
             // Check if we need to show a success message
@@ -720,8 +804,8 @@ function updateHistoryDisplay(historyData) {
             if (urlParams.get('updated') === 'true' || urlParams.get('deleted') === 'true') {
                 showHistorySuccessMessage(
                     urlParams.get('updated') === 'true' ?
-                        'History item updated successfully!' :
-                        'History item deleted successfully!'
+                    'History item updated successfully!' :
+                    'History item deleted successfully!'
                 );
                 // Reload history data to reflect changes
                 loadHistoryData();
