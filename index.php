@@ -81,7 +81,7 @@
     <section id="aboutus">
         <div>
             <h1>ABOUT US</h1>
-            <p>We connect students, clubs, and universities with the services they need to bring their events to life. 
+            <p>We connect students, clubs, and universities with the services they need to bring their events to life.
                 Whether you’re organizing a competition, workshop, or academic gathering, our platform helps you find
                 the right talents—from designers and photographers to mentors and project collaborators</p>
         </div>

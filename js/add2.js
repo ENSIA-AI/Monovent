@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             existingRoles.forEach(card => card.remove());
             clearValidationClasses();
             addedRoles = [];
-            window.location.href = "../html/index.html";
+            window.location.href = "../index.php";
         }
     });
 
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clearValidationClasses();
 
             // Redirect to home page
-            window.location.href = "../html/index.html";
+            window.location.href = "../index.php";
         };
     };
 });
