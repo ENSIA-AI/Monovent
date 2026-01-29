@@ -2,6 +2,11 @@
 session_start();
 require_once "../phps/config/db.php"; // database connection
 
+if (!isset($_SESSION['user_id'])) {
+    // TEMPORARY for development only
+    $_SESSION['user_id'] = 1;
+}
+$user_id = $_SESSION['user_id'];
 // Determine which user profile to show
 if (isset($_GET['id'])) {
     // If ?id= is in URL, show that user's profile
@@ -102,8 +107,40 @@ $stmt = $pdo->prepare("
 $stmt->execute([$user_id]);
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-var_dump($_POST);
-exit;
+// Fetch latest 4 events the user joined
+$stmtPortfolio = $pdo->prepare("
+    SELECT e.* 
+    FROM events e
+    JOIN applications a ON e.id = a.event_id
+    WHERE a.user_id = ?
+    GROUP BY e.id
+    ORDER BY a.created_at DESC
+    LIMIT 4
+");
+$stmtPortfolio->execute([$user_id]);
+$recentPortfolio = $stmtPortfolio->fetchAll(PDO::FETCH_ASSOC);
+
+// Fetch latest 4 events the user added
+$stmtHistory = $pdo->prepare("
+    SELECT * 
+    FROM events
+    WHERE user_id = ?
+    ORDER BY created_at DESC
+    LIMIT 4
+");
+$stmtHistory->execute([$user_id]);
+$recentHistory = $stmtHistory->fetchAll(PDO::FETCH_ASSOC);
+
+
+$defaults = [
+    'github_url'    => 'https://github.com/',
+    'twit_url'      => 'https://x.com/',
+    'instagram_url' => 'https://www.instagram.com/',
+    'linkedin_url'  => 'https://www.linkedin.com/',
+    'fb_url'        => 'https://www.facebook.com/',
+    'pin_url'       => 'https://www.pinterest.com/',
+];
+
 
 ?>
 
@@ -174,29 +211,43 @@ exit;
             </div>
 
             <div class="socials">
-                <a href="https://github.com/" target="_blank" class="social-link github-link" data-field="github">
+
+                <a href="<?= htmlspecialchars($user['github_url'] ?: $defaults['github_url']) ?>"
+                  target="_blank" class="social-link github-link" data-field="github">
                     <img class="github-icon" src="/Monovent/img/icons/github.svg" alt="github">
                 </a>
-                <a href="https://x.com/" target="_blank" class="social-link twitter-link" data-field="twitter">
+
+                <a href="<?= htmlspecialchars($user['twit_url'] ?: $defaults['twit_url']) ?>"
+                    target="_blank" class="social-link twitter-link" data-field="twitter">
                     <img class="twitter-icon" src="/Monovent/img/icons/twitter.svg" alt="twitter">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank" class="social-link instagram-link"
-                    data-field="instagram">
+                   
+
+                <a href="<?= htmlspecialchars($user['instagram_url'] ?: $defaults['instagram_url']) ?>"
+                    target="_blank" class="social-link instagram-link" data-field="instagram">
                     <img class="instagram-icon" src="/Monovent/img/icons/instagram.svg" alt="instagram">
                 </a>
-                <a href="https://www.linkedin.com/" target="_blank" class="social-link linkedin-link"
-                    data-field="linkedin">
+
+                <a href="<?= htmlspecialchars($user['linkedin_url'] ?: $defaults['linkedin_url']) ?>"
+                    target="_blank" class="social-link linkedin-link" data-field="linkedin">
                     <img class="linkedin-icon" src="/Monovent/img/icons/linkedin.svg" alt="linkedin">
                 </a>
-                <a href="https://www.facebook.com/" target="_blank" class="social-link facebook-link"
-                    data-field="facebook">
-                    <img class="facebook-icon" src="/Monovent/img/icons/facebook.svg" alt="Facebook">
+
+                <a href="<?= htmlspecialchars($user['fb_url'] ?: $defaults['fb_url']) ?>"
+                    target="_blank" class="social-link facebook-link" data-field="facebook">
+                    <img class="facebook-icon" src="/Monovent/img/icons/facebook.svg" alt="facebook">
                 </a>
-                <a href="https://www.pinterest.com/" target="_blank" class="social-link pinterest-link"
+
+                <a href="<?= htmlspecialchars($user['pin_url'] ?: $defaults['pin_url']) ?>"
+                    target="_blank" class="social-link pinterest-link"
                     data-field="pinterest">
                     <img class="pinterest-icon" src="/Monovent/img/icons/pinterest.svg" alt="pinterest">
                 </a>
+
             </div>
+
+
+
         </div>
 
     </div>
@@ -358,69 +409,29 @@ exit;
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">Portfolio</h1>
-                    <a href="portfolio-full.html" class="see-all-link">See All</a>
+                    <a href="portfolio-full.php" class="see-all-link">See All</a>
                 </div>
 
                 <div class="cards-container">
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio1.jpg" alt="AF ETC - ENSIA">
-
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT ABC - NHSM</div>
-                            <div class="card-date">september 23,2025</div>
-                            <div class="card-text">
-                                building a program that help students in universities to do their mathematical homeworks
-                                ……
+                    <?php if (!empty($recentPortfolio)): ?>
+                        <?php foreach ($recentPortfolio as $index => $event): ?>
+                            <div class="card">
+                                <div class="card-image">
+                                    <img src="<?= htmlspecialchars($event['image_url'] ?: "/Monovent/img/portofolio" . (($index % 4) + 1) . ".jpg") ?>"
+                                        alt="<?= htmlspecialchars($event['name']) ?>">
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title"><?= htmlspecialchars($event['name']) ?></div>
+                                    <div class="card-date"><?= date("F j, Y", strtotime($event['date'])) ?></div>
+                                    <div class="card-text"><?= htmlspecialchars($event['description']) ?></div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio2.jpg" alt="AI GOG - ENSIA">
-
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT EBEC - ENSIA</div>
-                            <div class="card-date">october 07,2025</div>
-                            <div class="card-text">
-                                designing a website for managing events and searching for more informations
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio3.jpg" alt="AI ABC - NHSM">
-
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT GDG - ENSIA</div>
-                            <div class="card-date">november 19,2025</div>
-                            <div class="card-text">
-                                helping in the organisation of the event and designing the posters and the flyers
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-image">
-                            <img src="/Monovent/img/portofolio4.jpg" alt="AI ETC - ENSIA">
-
-                        </div>
-                        <div class="card-content">
-                            <div class="card-title">AT ETC - ENSIA</div>
-                            <div class="card-date">decomber 31,2025</div>
-                            <div class="card-text">
-                                building a c++ program that can calculate the sum , the product , the substraction of
-                                two complex
-                                numbers
-                            </div>
-                        </div>
-                    </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p style="text-align:center; color:#ccc;">No joined events yet.</p>
+                    <?php endif; ?>
                 </div>
+
 
             </div>
 
@@ -430,12 +441,32 @@ exit;
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">History</h1>
-                    <a href="history-full.html" class="see-all-link">See All</a>
+                    <a href="history-full.php" class="see-all-link">See All</a>
                 </div>
 
                 <div class="cards-container" id="historyCardsContainer">
-                    <!-- Cards will be dynamically loaded from JavaScript -->
+                    <?php if (!empty($recentHistory)): ?>
+                        <?php foreach ($recentHistory as $index => $event): ?>
+                            <div class="card">
+                                <div class="card-image">
+                                    <img src="<?= htmlspecialchars($event['image_url'] ?: "/Monovent/img/portofolio" . (($index % 4) + 1) . ".jpg") ?>"
+                                        alt="<?= htmlspecialchars($event['name']) ?>">
+                                    <?php if (isset($_SESSION['user_id']) && $event['user_id'] == $_SESSION['user_id']): ?>
+                                        <button class="edit-card-btn" onclick="window.location.href='edit-history.php?id=<?= $event['id'] ?>'">✏️ Edit</button>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title"><?= htmlspecialchars($event['name']) ?></div>
+                                    <div class="card-date"><?= date("F j, Y", strtotime($event['date'])) ?></div>
+                                    <div class="card-text"><?= htmlspecialchars($event['description']) ?></div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p style="text-align:center; color:#ccc;">No events added yet.</p>
+                    <?php endif; ?>
                 </div>
+
             </div>
 
 
@@ -469,7 +500,7 @@ exit;
                     <div class="rating-text">Tap the stars to rate</div>
                 </div>
 
-                <form method="POST" class="review-form" id="reviewForm">
+                <form method="POST" class="review-form" id="reviewForm" action="user_profile.php?id=<?= $user_id ?>">
                     <textarea name="comment" class="review-textarea" required></textarea>
                     <input type="hidden" name="rating" id="ratingInput">
 
@@ -483,8 +514,8 @@ exit;
 
             <div class="review-actions">
                 <button class="cancel-review">Cancel</button>
-                <button type="button" class="submit-review">
-                    Post Review</button>
+                <button type="submit" class="submit-review">Post Review</button>
+
             </div>
 
         </div>
@@ -566,39 +597,6 @@ exit;
     }
 `;
         document.head.appendChild(style);
-        // Load and display history data
-        function loadHistoryData() {
-            const savedHistory = localStorage.getItem('historyData');
-            if (savedHistory) {
-                try {
-                    const historyData = JSON.parse(savedHistory);
-                    updateHistoryDisplay(historyData);
-                    console.log('History data loaded:', historyData);
-                } catch (error) {
-                    console.error('Error loading history data:', error);
-                }
-            }
-        }
-
-
-
-        function formatHistoryDate(dateString) {
-            if (!dateString) return '';
-            try {
-                const date = new Date(dateString);
-                return date.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
-            } catch (e) {
-                return dateString;
-            }
-        }
-
-        function editHistoryItem(historyId) {
-            window.location.href = `edit-history.html?id=${historyId}&returnTo=experience`;
-        }
 
         // Call this function when the page loads
         document.addEventListener('DOMContentLoaded', function() {
@@ -638,166 +636,6 @@ exit;
             // Load history data
             loadHistoryData();
         });
-
-        function showHistorySuccessMessage(message) {
-            const successDiv = document.createElement('div');
-            successDiv.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: rgba(168, 230, 207, 0.9);
-        color: #333;
-        padding: 15px 20px;
-        border-radius: 8px;
-        z-index: 1000;
-        animation: slideInRight 0.5s ease-out;
-        font-weight: bold;
-        border: 2px solid #a8e6cf;
-    `;
-            successDiv.textContent = message;
-            document.body.appendChild(successDiv);
-
-            setTimeout(() => {
-                successDiv.remove();
-            }, 3000);
-
-            // Remove the URL parameter
-            window.history.replaceState({}, document.title, window.location.pathname + '?tab=experience');
-        }
-        // Function to load and display history data
-        function loadHistoryData() {
-            const savedHistory = localStorage.getItem('historyData');
-            const historyContainer = document.getElementById('historyCardsContainer');
-
-            if (!historyContainer) return;
-
-            if (savedHistory) {
-                try {
-                    const historyData = JSON.parse(savedHistory);
-                    updateHistoryDisplay(historyData);
-                    console.log('History data loaded:', historyData);
-                } catch (error) {
-                    console.error('Error loading history data:', error);
-                    // Load default data if there's an error
-                    loadDefaultHistory();
-                }
-            } else {
-                // Load default data if no saved data
-                loadDefaultHistory();
-            }
-        }
-
-        function updateHistoryDisplay(historyData) {
-            const historyContainer = document.getElementById('historyCardsContainer');
-            if (!historyContainer) return;
-
-            historyContainer.innerHTML = '';
-
-            if (historyData.length === 0) {
-                historyContainer.innerHTML = '<p style="text-align: center; color: #ccc; grid-column: 1 / -1;">No history items yet. Add your first project!</p>';
-                return;
-            }
-
-            // SHOW ONLY FIRST 4 ITEMS in Experience tab
-            const itemsToShow = historyData.slice(0, 4);
-
-            // Create cards for each history item (only first 4)
-            itemsToShow.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                // Use the actual image from the data (could be base64 or URL)
-                const imageSrc = item.image || `/Monovent/img/portofolio${(index % 4) + 1}.jpg`;
-
-                card.innerHTML = `
-            <div class="card-image">
-                <img src="${imageSrc}" alt="${item.title}" onerror="this.src='/Monovent/img/portofolio${(index % 4) + 1}.jpg'">
-                <button class="edit-card-btn" onclick="editHistoryItem('${item.id}')">✏️ Edit</button>
-            </div>
-            <div class="card-content">
-                <div class="card-title">${item.title}</div>
-                <div class="card-date">${formatHistoryDate(item.date)}</div>
-                <div class="card-text">${item.description}</div>
-            </div>
-        `;
-
-                historyContainer.appendChild(card);
-            });
-        }
-
-        function loadDefaultHistory() {
-            const historyContainer = document.getElementById('historyCardsContainer');
-            if (!historyContainer) return;
-
-            // Default history items
-            const defaultHistory = [{
-                    id: '0',
-                    title: 'AT GDG - ENSIA',
-                    date: '2025-09-23',
-                    description: 'building a c++ program that can calculate the sum , the product , the substraction of two complex numbers',
-                    image: '/Monovent/img/portofolio1.jpg',
-                    type: 'Web Development'
-                },
-                {
-                    id: '1',
-                    title: 'AT ETC - ENSIA',
-                    date: '2025-10-07',
-                    description: 'helping in the organisation of the event and designing the posters and the flyers',
-                    image: '/Monovent/img/portofolio2.jpg',
-                    type: 'Web Development'
-                },
-                {
-                    id: '2',
-                    title: 'AT ABC - NHSM',
-                    date: '2025-11-19',
-                    description: 'building a website that help students in universities to do their mathematical homeworks',
-                    image: '/Monovent/img/portofolio3.jpg',
-                    type: 'Web Development'
-                },
-                {
-                    id: '3',
-                    title: 'AT EBEC - ENSIA',
-                    date: '2025-12-31',
-                    description: 'designing a website for managing events and searching for more informations',
-                    image: '/Monovent/img/portofolio4.jpg',
-                    type: 'Web Development'
-                }
-            ];
-
-            updateHistoryDisplay(defaultHistory);
-        }
-
-        function formatHistoryDate(dateString) {
-            if (!dateString) return '';
-            try {
-                const date = new Date(dateString);
-                return date.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
-            } catch (e) {
-                return dateString;
-            }
-        }
-
-        function editHistoryItem(historyId) {
-            // Store the current history item in temporary storage for editing
-            const savedHistory = localStorage.getItem('historyData');
-            if (savedHistory) {
-                try {
-                    const historyData = JSON.parse(savedHistory);
-                    const itemToEdit = historyData.find(item => item.id === historyId);
-                    if (itemToEdit) {
-                        localStorage.setItem('currentHistoryEdit', JSON.stringify(itemToEdit));
-                    }
-                } catch (error) {
-                    console.error('Error preparing history item for editing:', error);
-                }
-            }
-
-            window.location.href = `edit-history.html?id=${historyId}&returnTo=experience`;
-        }
 
         // Call this when the page loads
         document.addEventListener('DOMContentLoaded', function() {
