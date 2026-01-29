@@ -1,153 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Edit History - Monovent</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/Monovent/css/edit-history.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/Monovent/css/style.css">
+    <link rel="stylesheet" href="/Monovent/css/style.css"> 
+     <link rel="stylesheet" href="/Monovent/css/edit-history.css"> 
 
+    <title>Modify Event</title>
 </head>
-
 <body>
-    <header>
-        <h1>MONOVENT</h1>
-        <nav>
-            <ul>
-                <li><a href="/Monovent/html/index.html#home">Home</a></li>
-                <li><a href="/Monovent/html/index.html#ourservices">Services</a></li>
-                <li><a href="/Monovent/html/index.html#exploreevent">Events</a></li>
-                <li><a href="/Monovent/html/index.html#aboutus">About</a></li>
-                <li><a href="/Monovent/html/index.html#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="container">
+        <form id="event-form">
+            <!-- EVENT HEADER AND MAIN CONTENT -->
+            <div id="event-content">
+                <!-- Title -->
+                <div id="event-title">
+                    <label for="event-name">Event Name:</label>
+                    <input type="text" id="event-name" name="event-name" >
+                </div>
 
-    <div class="edit-history-container">
-        <h1 class="page-title">Edit History Item</h1>
+                <!-- Event Image -->
+                <label for="event-image">Event Image:</label>
+                <input type="file" id="event-image" name="event-image" class="eventimage" accept="image/*">
+                
 
-        <div class="edit-history-form">
-            <!-- Image Upload Section -->
-            <div class="form-section animated-section">
-                <h3>Project Image</h3>
-                <div class="image-upload-container">
-                    <div class="image-preview">
-                        <img id="historyImagePreview" src="/Monovent/img/portofolio1.jpg" alt="History Image Preview">
-                        <div class="image-overlay">
-                            <i class="fas fa-camera"></i>
-                        </div>
-                    </div>
-                    <div class="image-actions">
-                        <button type="button" class="upload-image-btn" id="uploadImageBtn">
-                            <i class="fas fa-upload"></i>
-                            Upload New Image
-                        </button>
-                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
-                    </div>
+                <!-- Description -->
+                <label for="event-description">Description:</label>
+                <textarea id="event-description" name="event-description" ></textarea>
+
+                <!-- Meta Information (Date, Time, Location) -->
+                <div id="event-meta">
+                    <p>
+                        <label for="event-date">Date:</label>
+                        <input type="date" id="event-date" name="event-date" >
+                    </p>
+                    <p>
+                        <label for="event-time">Time:</label>
+                        <input type="time" id="event-time" name="event-time" >
+                    </p>
+                    <p>
+                        <label for="event-location">Location:</label>
+                        <input type="text" id="event-location" name="event-location" >
+                    </p>
                 </div>
             </div>
 
-            <!-- History Details Section -->
-            <div class="form-section animated-section">
-                <h3>History Details</h3>
-                <div class="form-grid">
-                    <div class="form-group full-width">
-                        <label>Project Title</label>
-                        <input type="text" class="form-input" id="historyTitle" placeholder="Enter project title"
-                            value="AI ETC - ENSIA">
-                    </div>
+            <!-- ROLES SECTION -->
+            <div class="roles-section">
+                <h2>Available Roles</h2>
+                <div id="roles-container">
+                    <!-- Role cards will be generated here by JavaScript -->
+                </div>
+                <button type="button" id="add-role-btn">Add Role</button>
+            </div>
 
-                    <div class="form-group">
-                        <label>Date</label>
-                        <div class="date-input-container">
-                            <input type="date" class="form-input" id="historyDate" value="2025-09-23">
-                            <i class="fas fa-calendar-alt date-icon"></i>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Project Type</label>
-                        <select class="form-input" id="historyType">
-                            <option>Web Development</option>
-                            <option>Mobile App</option>
-                            <option>UI/UX Design</option>
-                            <option>Data Analysis</option>
-                            <option>Machine Learning</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
+            <!-- CONTACT INFORMATION SECTION -->
+            <div class="contact-section">
+                <h2>Contact Information</h2>
+                <div id="info">
+                    <p>
+                        <label for="contact-email">Email:</label>
+                        <input type="email" id="contact-email" name="contact-email" >
+                    </p>
+                    <p>
+                        <label for="contact-phone">Phone:</label>
+                        <input type="tel" id="contact-phone" name="contact-phone" >
+                    </p>
+                    <p>
+                        <label for="contact-linkedin">LinkedIn:</label>
+                        <input type="url" id="contact-linkedin" name="contact-linkedin">
+                    </p>
+                    <p>
+                        <label for="contact-instagram">Instagram:</label>
+                        <input type="url" id="contact-instagram" name="contact-instagram">
+                    </p>
                 </div>
             </div>
 
-            <!-- Description Section -->
-            <div class="form-section animated-section">
-                <h3>Project Description</h3>
-                <textarea class="form-textarea" id="historyDescription" rows="6"
-                    placeholder="Describe your project...">building a website that help students in universities to do their homeuorits ……</textarea>
-                <div class="character-count">
-                    <span id="descriptionChars">0</span>/1000 characters
-                </div>
+            <!-- BUTTONS SECTION -->
+            <div class="button-section">
+                <button type="submit" class="btn btn-primary" id="save-btn">Save Changes</button>
+                <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="delete-btn">Delete Event</button>
             </div>
-
-            <!-- Skills Used Section -->
-            <div class="form-section animated-section">
-                <h3>Skills Used</h3>
-                <div class="skills-container">
-                    <span class="skill-tag">HTML <button class="remove-skill">×</button></span>
-                    <span class="skill-tag">CSS <button class="remove-skill">×</button></span>
-                    <span class="skill-tag">JavaScript <button class="remove-skill">×</button></span>
-                    <span class="skill-tag">React <button class="remove-skill">×</button></span>
-                    <div class="add-skill-container">
-                        <input type="text" class="skill-input" id="historySkillInput" placeholder="+ add skill used">
-                        <button class="add-skill-btn" id="addHistorySkillBtn">Add</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project Links Section -->
-            <div class="form-section animated-section">
-                <h3>Project Links</h3>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label><i class="fab fa-github"></i> GitHub Repository</label>
-                        <input type="url" class="form-input" id="githubLink"
-                            placeholder="https://github.com/username/project">
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-globe"></i> Live Demo</label>
-                        <input type="url" class="form-input" id="demoLink" placeholder="https://your-project.com">
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-file-pdf"></i> Documentation</label>
-                        <input type="url" class="form-input" id="docLink"
-                            placeholder="https://docs.google.com/document/...">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="action-buttons">
-                <button type="button" class="delete-btn-large" id="deleteBtn">
-                    <i class="fas fa-trash"></i>
-                    Delete
-                </button>
-                <button type="button" class="cancel-btn-large" id="cancelBtn">
-                    <i class="fas fa-times"></i>
-                    Cancel
-                </button>
-                <button type="button" class="save-btn-large" id="saveHistoryBtn">
-                    <i class="fas fa-check"></i>
-                    Save Changes
-                </button>
-            </div>
-        </div>
+        </form>
     </div>
 
     <script src="/Monovent/js/edit-history.js"></script>
-    <script src="/Monovent/js/mobile-menu.js"></script>
 </body>
-
 </html>
