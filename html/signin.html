@@ -3,84 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Create Account</title>
+  <title>my account</title>
   <link rel="stylesheet" href="/Monovent/css/signin.css" />
 </head>
 <body>
-  <div class="container">
-    <form id="createAccountForm" class="form-box">
-      <h2>Create account</h2>
-      <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
-
-      <div class="date-input">
-        <input type="date" name="dob" placeholder="Date of birth"  />
-        <span class="calendar-icon"></span>
+  <!-- ===== Main Container ===== -->
+  <div class="page-container">
+    
+    <!-- ===== Login Form Box ===== -->
+    <form id="loginForm" class="login-form">
+      
+      <!-- ===== Header Section ===== -->
+      <div class="form-header">
+        <h3 class="form-title">Welcome</h3>
       </div>
 
-      <input type="tel" name="phone" placeholder="Phone number" id="phone"  />
-      <input type="email" name="email" placeholder="E-mail" id="email"  />
-      <input type="text" name="university" placeholder="University" />
-      <input type="text" name="qualification" placeholder="Qualification" />
-      <input type="text" name="skills" placeholder="Skills" />
-
-      <div class="password-group">
-        <input type="password" name="password" placeholder="Password" id="password"  />
-        <input type="password" name="confirmPassword" placeholder="Confirm password"id="confirmPassword"  />
+      <!-- ===== Input Fields Section ===== -->
+      <div class="form-inputs">
+        <input type="text" name="email" class="input-field" placeholder="E-mail"/>
+        <input type="password" name="password" class="input-field" placeholder="Password"  />
       </div>
 
-      <label class="checkbox-label">
-        <input type="checkbox" name="terms"  />
-        I agree to the 
-        <a href="/Monovent/html/termsAndConditions.html" target="_blank">Terms and Conditions</a> and 
-        <a href="/Monovent/html/privacyPolicy.html" target="_blank">Privacy policy</a>
-      </label>
+      <!-- ===== Remember Me & Forgot Password ===== -->
+      <div class="form-options">
+        <label class="remember-me">
+          <input type="checkbox" name="remember"  />
+          Remember me
+        </label>
+        <a href="/Monovent/html/forgetpassword.html" class="forgot-password">Forgot password?</a>
+      </div>
 
-      <button type="submit" class="submit-btn" href="/Monovent/html/user_profil.html">Create account</button>
+      <!-- ===== Submit Button ===== -->
+      <button type="submit" class="btn-submit">Login</button>
 
-      <p class="login-text">
-        Already have an account? <a href="/Monovent/html/signup.html">Sign up</a>
+      <!-- ===== Divider (Or) ===== -->
+      <div class="divider">
+        <span class="divider-text">Or</span>
+      </div>
+
+      <!-- ===== Social Login (Google) ===== -->
+      <div class="social-login">
+        <img src="/Monovent/img/icons8-google-48.png" alt="Login with Google" id="googleLogin" />
+      </div>
+
+      <!-- ===== Sign Up Redirect ===== -->
+      <p class="redirect-text">
+        Don't have an account? <a href="/Monovent/html/signup.php" class="signup-link">Sign in</a>
       </p>
+
     </form>
+  </div> <!-- Close page-container here -->
+
+  <!-- ===== Tech-themed decorative animations ===== -->
+  <!-- MOVE THIS OUTSIDE the page-container -->
+  <div class="decoration">
+      <!-- Floating circles -->
+      <div class="shape circle-1 float-animation"></div>
+      <div class="shape circle-2 float-animation delay-1"></div>
+      <div class="shape circle-3 float-animation delay-2"></div>
+      
+      <!-- Tech cards with icons and text -->
+      <div class="tech-card card-1 float-animation">
+          <span class="tech-icon">💻</span>
+          <div class="tech-text">Tech Event</div>
+      </div>
+      
+      <div class="tech-card card-2 bounce-animation">
+          <span class="tech-icon">🚀</span>
+          <div class="tech-text">Innovation</div>
+      </div>
+      
+      <div class="tech-card card-3 pulse-animation">
+          <span class="tech-icon">🔬</span>
+          <div class="tech-text">DNA Lab</div>
+      </div>
+      
+      <div class="tech-card card-4 float-animation delay-1">
+          <span class="tech-icon">⚡</span>
+          <div class="tech-text">Dev Summit</div>
+      </div>
+      
+      <!-- Miniature icons -->
+      <div class="mini-icon icon-1 rotate-animation">🔍</div>
+      <div class="mini-icon icon-2 bounce-animation">💡</div>
+      <div class="mini-icon icon-3 pulse-animation">📱</div>
+      <div class="mini-icon icon-4 float-animation">🌐</div>
+      
+      <!-- Floating text bubbles -->
+      <div class="text-bubble bubble-1 fade-animation">Coding</div>
+      <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
+      <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
   </div>
-   <!-- Tech-themed decorative animations for the right side -->
-    <div class="decoration">
-        <!-- Floating circles -->
-        <div class="shape circle-1 float-animation"></div>
-        <div class="shape circle-2 float-animation delay-1"></div>
-        <div class="shape circle-3 float-animation delay-2"></div>
-        
-        <!-- Tech cards with icons and text -->
-        <div class="tech-card card-1 float-animation">
-            <span class="tech-icon">💻</span>
-            <div class="tech-text">Tech Event</div>
-        </div>
-        
-        <div class="tech-card card-2 bounce-animation">
-            <span class="tech-icon">🚀</span>
-            <div class="tech-text">Innovation</div>
-        </div>
-        
-        <div class="tech-card card-3 pulse-animation">
-            <span class="tech-icon">🔬</span>
-            <div class="tech-text">DNA Lab</div>
-        </div>
-        
-        <div class="tech-card card-4 float-animation delay-1">
-            <span class="tech-icon">⚡</span>
-            <div class="tech-text">Dev Summit</div>
-        </div>
-        
-        <!-- Miniature icons -->
-        <div class="mini-icon icon-1 rotate-animation">🔍</div>
-        <div class="mini-icon icon-2 bounce-animation">💡</div>
-        <div class="mini-icon icon-3 pulse-animation">📱</div>
-        <div class="mini-icon icon-4 float-animation">🌐</div>
-        
-        <!-- Floating text bubbles -->
-        <div class="text-bubble bubble-1 fade-animation">Coding</div>
-        <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
-        <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
-    </div>
-  <script src="/Monovent/js/script.js"></script>
+<script src="/Monovent/js/signin.js"></script>
 </body>
 </html>

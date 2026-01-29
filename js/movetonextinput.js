@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (Math.random() > 0.3) {
                 showMessage('Verification successful! Redirecting...', 'success');
-                setTimeout(() => window.location.href = '../html/index.html', 2000);
+                setTimeout(() => window.location.href = '../index.php', 2000);
             } else {
                 showMessage('Invalid verification code. Please try again.');
                 clearForm();

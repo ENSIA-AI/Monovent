@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (isValid) {
             // If form is valid, redirect to verification page
-            window.location.href = '../html/index.html';
+            window.location.href = '../index.php';
         }
     });
     function validateForm() {
