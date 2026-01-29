@@ -4,15 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const cancelBtn = document.querySelector('#cancel-join');
 
     // Get event ID from URL to know which event we're joining
-    const urlParams = new URLSearchParams(window.location.search);
-    const eventId = urlParams.get('eventId');
-
+    //const urlParams = new URLSearchParams(window.location.search);
+    //const eventId = urlParams.get('eventId');
+/*
     if (!eventId) {
         alert('No event specified. Returning to home.');
         window.location.href = '../index.php';
         return;
     }
+*/
 
+    /*
     function loadEventData(eventId) {
         // Get events from localStorage
         const events = JSON.parse(localStorage.getItem('events')) || [];
@@ -30,7 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // get roles checkboxes
         populateRolesCheckboxes(event.roles || []);          // 2nd function
     }
-
+*/
+    /*
     function populateRolesCheckboxes(roles) {
         const rolesContainer = document.querySelector('#AvailableRoles');
 
@@ -74,8 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-
+*/
+/*
     function checkInput(eventId) {
         // Get form data
         const formData = {
@@ -170,8 +173,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     }
-
-
+*/
+/*
     function getSelectedRoles() {
         const selectedCheckboxes = document.querySelectorAll('input[name="selectedRoles"]:checked');
         const selectedRoles = Array.from(selectedCheckboxes).map(checkbox => {
@@ -187,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         return selectedRoles;
     }
-
+*/
     function clearValidationClasses() {
         const allInputs = document.querySelectorAll("input, textarea, #AvailableRoles, #attendance");
         allInputs.forEach(input => {
@@ -195,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
+/*
     function saveApplication(applicationData) {
         // Get existing applications or initialize empty array
         let existingApplications = JSON.parse(localStorage.getItem('eventApplications')) || [];
@@ -211,22 +214,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     loadEventData(eventId);     // 1st function
-
+*/
 
     // Cancel button
     cancelBtn.addEventListener("click", () => {
         if (confirm("Are you sure you want to cancel? All entered data will be lost.")) {
             joinForm.reset();
             // Redirect back to event details page
-            window.location.href = `../html/details.html?eventId=${eventId}`;
+
+            //window.location.href = `../html/details.html?eventId=${eventId}`;
+            window.history.back();
         }
     });
 
-
+/*
     // Form submission
     joinForm.addEventListener("submit", (e) => {
         e.preventDefault();
         checkInput(eventId);    //3rd function
     });
-
+*/
 });

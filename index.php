@@ -9,7 +9,20 @@
 </head>
 
 <body>
-    
+<?php if (!empty($_SESSION['success'])): ?>
+    <div style="color: green; text-align: center; margin: 10px;">
+        <?= htmlspecialchars($_SESSION['success']) ?>
+    </div>
+    <?php unset($_SESSION['success']); ?>
+<?php endif; ?>
+<?php if (!empty($_SESSION['errors'])): ?>
+    <div style="color: red; text-align: center; margin: 10px;">
+        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
+    </div>
+    <?php unset($_SESSION['errors']); ?>
+<?php endif; ?>
+
+
     <header>
         <h1>MONOVENT</h1>
         <nav>
@@ -63,10 +76,26 @@
         <div class="eventlist">
             <div>
                 <h1>EXPLORE EVENTS</h1>
-                <a href="/Monovent/html/add.html">Add your event</a>
+                <a href="/addevent.php" >Add your event</a>
             </div>
-<!--
-            IT WILL BE ADDED BY JS
+
+            
+        <?php
+        require_once 'config/db.php';
+        $stmt = $pdo->query("SELECT id, name, date, description, image_url FROM events ORDER BY date DESC");
+        while ($event = $stmt->fetch()):
+        ?>
+            <div class="eventcard">
+                <img src="<?= htmlspecialchars($event['image_url']) ?>" alt="Event image">
+                <h3><?= htmlspecialchars($event['name']) ?></h3>
+                <h3><?= htmlspecialchars($event['date']) ?></h3>
+                <p><?= htmlspecialchars(substr($event['description'], 0, 100)) ?>...</p>
+                <a href="eventdetails.php?event_id=<?= $event['id'] ?>">see details</a>
+            </div>
+        <?php endwhile; ?>
+
+            <!--
+            IT WILL BE ADDED 
             <div class="eventcard">
                 <img src="/image/page1/eventimage.jpeg">
                 <h3>event title</h3>
@@ -111,6 +140,6 @@
     </footer>
 </body>
 
-<script src="/Monovent/js/home2.js"></script>
-
+<!-- <script src="/Monovent/js/home2.js"></script>
+        -->
 </html>
