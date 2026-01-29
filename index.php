@@ -19,7 +19,7 @@
                 <li><a href="#exploreevent">Events</a></li>
                 <li><a href="#aboutus">About</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/Monovent/html/user_profile.php">profile</a></li>
             </ul>
         </nav>
     </header>

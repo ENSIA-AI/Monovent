@@ -1,5 +1,5 @@
 <?php
-session_start(); // start session to get logged-in user info
+session_start();
 require_once "../phps/config/db.php"; // database connection
 
 // Determine which user profile to show
@@ -13,7 +13,7 @@ if (isset($_GET['id'])) {
     // No user specified and not logged in, redirect or show error
     die("No user specified.");
 }
-// ================== HANDLE REVIEW SUBMISSION ==================
+// HANDLE REVIEW SUBMISSION 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['comment'])) {
 
     // reviewer: allow self-review OR logged-in user
@@ -102,6 +102,8 @@ $stmt = $pdo->prepare("
 $stmt->execute([$user_id]);
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+var_dump($_POST);
+exit;
 
 ?>
 
@@ -129,7 +131,7 @@ $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/htdocs/Monovent/html/user_profile.php">profile</a></li>
             </ul>
         </nav>
     </header>
@@ -467,7 +469,7 @@ $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <div class="rating-text">Tap the stars to rate</div>
                 </div>
 
-                <form method="POST" class="review-form">
+                <form method="POST" class="review-form" id="reviewForm">
                     <textarea name="comment" class="review-textarea" required></textarea>
                     <input type="hidden" name="rating" id="ratingInput">
 
@@ -475,13 +477,15 @@ $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <div class="character-count">
                         <span class="current-chars">0</span>/500 characters
                     </div>
+                </form>
+
             </div>
 
             <div class="review-actions">
                 <button class="cancel-review">Cancel</button>
-                <button type="submit" class="submit-review">Post Review</button>
+                <button type="button" class="submit-review">
+                    Post Review</button>
             </div>
-            </form>
 
         </div>
     </div>
