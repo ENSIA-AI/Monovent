@@ -1,5 +1,6 @@
 <?php
 require_once 'config/db.php';
+session_start();
 
 // Validate event_id from URL
 if (!isset($_GET['event_id']) || !is_numeric($_GET['event_id'])) {
