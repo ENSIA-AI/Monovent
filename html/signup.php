@@ -38,7 +38,7 @@
       <button type="submit" class="submit-btn" >Create account</button>
 
       <p class="login-text">
-        Already have an account? <a href="/Monovent/html/signin.html">Sign up</a>
+        Already have an account? <a href="/Monovent/html/signin.html">Sign in</a>
       </p>
     </form>
   </div>
