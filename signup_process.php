@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     $verification_code = rand(100000, 999999);
-     echo "Verification code: " . $verification_code;   //mb3d yangL3
+     //echo "Verification code: " . $verification_code;   //mb3d yangL3
 
     $_SESSION['signup_data'] = [
         'full_name' => $full_name,
@@ -41,14 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $message = "Your verification code is: $verification_code";
     $headers = "From: no-reply@monovent.com";
 
-    if (mail($to, $subject, $message, $headers)) {
+    // if (mail($to, $subject, $message, $headers)) {
         
-        header("Location: verificationCode.php");
-        exit();
-    } else {
-        echo "Failed to send verification email!";
-    }
-     // header("Location: verificationCode.php");
-    // exit();
+    //     header("Location: verificationCode.php");
+    //     exit();
+    // } else {
+    //     echo "Failed to send verification email!";
+    // }
+      header("Location: verificationCode.php");
+     exit();
 }
 ?>
