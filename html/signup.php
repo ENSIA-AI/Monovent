@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="container">
-    <form id="createAccountForm" class="form-box" action="https://httpbin.org/post" method="POST">
+    <form id="createAccountForm" class="form-box" action="signup_process.php" method="POST">
       <h2>Create account</h2>
       <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
 
