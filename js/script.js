@@ -1,18 +1,17 @@
-
 console.log('signup.js loaded');
 
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('createAccountForm');
     
-   form.addEventListener('submit', function(e) {
-    clearErrors();
-    const isValid = validateForm();
+    form.addEventListener('submit', function(e) {
+        clearErrors();
+        const isValid = validateForm();
 
-    if (!isValid) {
-        e.preventDefault(); // stop ONLY if invalid
-    }
-    // if valid → form submits naturally to PHP
-});
+        if (!isValid) {
+            e.preventDefault(); // stop ONLY if invalid
+        }
+        // if valid → form submits naturally to PHP
+    });
 
     function validateForm() {
         let isValid = true;
@@ -35,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             const birthDate = new Date(dob.value);
             const today = new Date();
-            const age = today.getFullYear() - birthDate.getFullYear();
+            let age = today.getFullYear() - birthDate.getFullYear();
             const monthDiff = today.getMonth() - birthDate.getMonth();
             
             // Adjust age if birthday hasn't occurred this year
@@ -51,17 +50,15 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Validate Phone Number
         const phone = document.querySelector('input[name="phone"]');
+        const phoneRegex = /^(05|06|07)\d{8}$/;
 
-  // Regex for: starts with 05 or 06 or 07 + 8 digits → total = 10 digits
-   const phoneRegex = /^(05|06|07)\d{8}$/;
-
-    if (!phone.value.trim()) {
-    showError(phone, 'Phone number is required');
-    isValid = false;
-    } else if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
-    showError(phone, 'Phone must start with 05, 06 or 07 and contain exactly 10 digits');
-    isValid = false;
-}
+        if (!phone.value.trim()) {
+            showError(phone, 'Phone number is required');
+            isValid = false;
+        } else if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+            showError(phone, 'Phone must start with 05, 06 or 07 and contain exactly 10 digits');
+            isValid = false;
+        }
 
         
         // Validate Email
@@ -132,8 +129,12 @@ document.addEventListener('DOMContentLoaded', function() {
         input.style.borderColor = '#ff6b6b';
         input.style.background = 'rgba(255, 107, 107, 0.1)';
         
-        // Insert error message after the input
-        input.parentNode.insertBefore(error, input.nextSibling);
+        // Insert error message after the input - handle checkboxes differently
+        if (input.type === 'checkbox') {
+            input.parentNode.parentNode.insertBefore(error, input.parentNode.nextSibling);
+        } else {
+            input.parentNode.insertBefore(error, input.nextSibling);
+        }
         
         // Add event listener to remove error when user starts typing
         input.addEventListener('input', function() {
@@ -159,23 +160,26 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Real-time validation for password confirmation
+    // ✅ MOVED INSIDE DOMContentLoaded - NOW IT WORKS!
     const password = document.getElementById('password');
     const confirmPassword = document.getElementById('confirmPassword');
     
-    confirmPassword.addEventListener('input', function() {
-        const existingError = this.nextSibling;
-        
-        if (password.value !== confirmPassword.value && confirmPassword.value) {
-            if (!existingError || existingError.className !== 'error-message') {
-                showError(confirmPassword, 'Passwords do not match');
+    if (confirmPassword) {  // Safety check
+        confirmPassword.addEventListener('input', function() {
+            const existingError = this.nextSibling;
+            
+            if (password.value !== confirmPassword.value && confirmPassword.value) {
+                if (!existingError || existingError.className !== 'error-message') {
+                    showError(confirmPassword, 'Passwords do not match');
+                }
+            } else if (existingError && existingError.className === 'error-message' && 
+                       existingError.textContent === 'Passwords do not match') {
+                existingError.remove();
+                this.style.borderColor = 'rgba(255, 255, 255, 0.6)';
+                this.style.background = 'rgba(255, 255, 255, 0.15)';
             }
-        } else if (existingError && existingError.className === 'error-message' && 
-                   existingError.textContent === 'Passwords do not match') {
-            existingError.remove();
-            this.style.borderColor = 'rgba(255, 255, 255, 0.6)';
-            this.style.background = 'rgba(255, 255, 255, 0.15)';
-        }
-    });
+        });
+    }
     
     // Add fadeIn animation if not already in your CSS
     if (!document.querySelector('style[data-validation-animation]')) {
