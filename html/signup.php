@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="container">
-    <form id="createAccountForm" class="form-box" action="signup_process.php" method="POST">
+    <form id="createAccountForm" class="form-box" action="https://httpbin.org/post" method="POST">
       <h2>Create account</h2>
       <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
 
@@ -81,6 +81,6 @@
         <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
         <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
     </div>
-   <!-- <script src="/Monovent/js/script.js"></script> -->
+    <script src="/Monovent/js/script.js"></script>
 </body>
 </html>
