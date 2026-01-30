@@ -1,6 +1,5 @@
 <?php
-var_dump($_POST);
-exit;
+
 
 session_start();
 require 'db.php';
@@ -52,3 +51,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
      // header("Location: verificationCode.php");
     // exit();
 }
+?>
