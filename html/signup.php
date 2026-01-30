@@ -81,6 +81,6 @@
         <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
         <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
     </div>
-  <script src="/Monovent/js/script.js"></script>
+   <!-- <script src="/Monovent/js/script.js"></script> -->
 </body>
 </html>
