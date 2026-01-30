@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Validate Password
         const password = document.querySelector('input[name="password"]');
-        const confirmPassword = document.querySelector('input[name="confirmPassword"]');
+        const confirmPassword = document.querySelector('input[name="password_confirm"]');
         
         if (!password.value) {
             showError(password, 'Password is required');
