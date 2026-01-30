@@ -2,14 +2,14 @@
 session_start();
 require 'db.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $full_name = $_POST['full_name'];
+    $full_name = $_POST['fullname'];
     $email = $_POST['email'];
     $password = $_POST['password']; 
     $phone = $_POST['phone'];
     $university = $_POST['university'];
     $qualifications = $_POST['qualifications'];
     $date_of_birth = $_POST['date_of_birth'];
-    $gender = $_POST['gender'];
+    $gender = null;
     $skills = $_POST['skills'];
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
     $stmt->execute([$email]);
