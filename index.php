@@ -41,7 +41,7 @@
         <h3>Empowering Student Events & Collaboration</h3>
         <p>From campus activities to creative services — connect, contribute, and collaborate.</p>
         <h3> Start your journey!</h3>
-        <a href="/Monovent/html/signin.html">sign in</a>
+        <a href="/Monovent/html/signin.php">sign in</a>
         <a href="/Monovent/html/signup.php">sign up</a>
     </section>
 
