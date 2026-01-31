@@ -18,6 +18,17 @@ document.addEventListener('DOMContentLoaded', function () {
             this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
         });
     });
+    const deleteBtn = document.getElementById("deleteAccountBtn");
+
+    deleteBtn.addEventListener("click", () => {
+        const confirmed = confirm("Are you sure you want to delete your account? This action cannot be undone.");
+        if (confirmed) {
+            // Redirect to delete handler or call your delete function
+            alert("Account deleted!"); // Replace with actual delete logic
+            // window.location.href = "/Monovent/delete_account.php"; 
+        }
+    });
+
 });
 
 function initProfilePictureUpload() {
@@ -1189,3 +1200,24 @@ availabilitySelect.addEventListener('change', function () {
     this.size = 1;
 });
 
+
+
+// Close modal when clicking outside
+modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+        modal.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            modal.remove();
+        }, 300);
+    }
+});
+
+// Escape key to close modal
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal) {
+        modal.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            modal.remove();
+        }, 300);
+    }
+});

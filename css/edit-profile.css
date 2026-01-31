@@ -720,7 +720,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .cancel-btn-large,
-.upload-btn-large {
+.upload-btn-large,
+.delete-account-btn {
     padding: 15px 50px;
     border: none;
     border-radius: 8px;
@@ -758,6 +759,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     background: linear-gradient(45deg, #88d8b0, #a8e6cf);
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(136, 216, 176, 0.3);
+}
+.delete-account-btn {
+    padding: 15px 30px !important;
+    background: rgba(255, 107, 107, 0.1) !important;
+    border: 1px solid rgba(255, 107, 107, 0.3) !important;
+    border-radius: 8px !important;
+    color: #ff6b6b !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 140px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+}
+.delete-account-btn:hover {
+    background: rgba(255, 107, 107, 0.2) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3) !important;
 }
 
 /* Responsive Design */
@@ -1042,5 +1065,35 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     .form-textarea:focus {
         border-color: #a8e6cf;
         box-shadow: 0 0 0 2px rgba(168, 230, 207, 0.2);
+    }
+
+}
+.action-buttons-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+.action-buttons-left-group,
+.action-buttons-right-group {
+    display: flex;
+    gap: 15px;
+}
+.action-buttons-right-group{
+margin-left: 395px;
+}
+
+/* Keep responsive support */
+@media (max-width: 768px) {
+    .action-buttons-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .action-buttons-left-group,
+    .action-buttons-right-group {
+        justify-content: center;
+        width: 100%;
     }
 }

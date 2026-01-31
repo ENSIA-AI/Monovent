@@ -213,7 +213,7 @@ $defaults = [
             <div class="socials">
 
                 <a href="<?= htmlspecialchars($user['github_url'] ?: $defaults['github_url']) ?>"
-                  target="_blank" class="social-link github-link" data-field="github">
+                    target="_blank" class="social-link github-link" data-field="github">
                     <img class="github-icon" src="/Monovent/img/icons/github.svg" alt="github">
                 </a>
 
@@ -221,7 +221,7 @@ $defaults = [
                     target="_blank" class="social-link twitter-link" data-field="twitter">
                     <img class="twitter-icon" src="/Monovent/img/icons/twitter.svg" alt="twitter">
                 </a>
-                   
+
 
                 <a href="<?= htmlspecialchars($user['instagram_url'] ?: $defaults['instagram_url']) ?>"
                     target="_blank" class="social-link instagram-link" data-field="instagram">
@@ -395,6 +395,8 @@ $defaults = [
                                 <?php endfor; ?>
                             </div>
                             <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
+                            <button class="edit-review-btn">Edit</button>
+                            <button class="delete-review-btn">Delete</button>
                         </div>
                     <?php endforeach; ?>
                 </div>
