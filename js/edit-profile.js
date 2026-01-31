@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
             this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
         });
     });
+   
+
 });
 
 function initProfilePictureUpload() {
@@ -87,111 +89,6 @@ function showPhotoUploadSuccess() {
     }, 3000);
 }
 
-function loadSavedProfileData() {
-    const savedData = localStorage.getItem('profileData');
-    const savedPicture = localStorage.getItem('profilePicture');
-
-    // Load profile picture
-    if (savedPicture) {
-        const profileImg = document.querySelector('.profile-photo-preview img');
-        profileImg.src = savedPicture;
-    }
-
-    if (savedData) {
-        try {
-            const profileData = JSON.parse(savedData);
-
-            // Populate form fields with saved data
-            if (profileData.fullName) document.querySelector('input[data-field="fullName"]').value = profileData.fullName;
-            if (profileData.phone) document.querySelector('input[data-field="phone"]').value = profileData.phone;
-            if (profileData.email) document.querySelector('input[data-field="email"]').value = profileData.email;
-            if (profileData.dob) document.querySelector('input[data-field="dob"]').value = profileData.dob;
-            if (profileData.age) document.querySelector('input[data-field="age"]').value = profileData.age;
-            if (profileData.location) document.querySelector('input[data-field="location"]').value = profileData.location;
-            if (profileData.experience) document.querySelector('input[data-field="experience"]').value = profileData.experience;
-            if (profileData.about) document.querySelector('textarea[data-field="about"]').value = profileData.about;
-            if (profileData.university) document.querySelector('input[data-field="university"]').value = profileData.university;
-            if (profileData.qualifications) document.querySelector('input[data-field="qualifications"]').value = profileData.qualifications;
-            // Set availability
-            if (profileData.availability) {
-                const availabilitySelect = document.querySelector('.availability-select');
-                availabilitySelect.value = profileData.availability;
-            }
-
-            // Set gender
-            if (profileData.gender) {
-                document.querySelectorAll('.gender-option').forEach(option => {
-                    option.classList.remove('active');
-                    if (option.getAttribute('data-value') === profileData.gender) {
-                        option.classList.add('active');
-                    }
-                });
-            }
-
-            // Load skills
-            if (profileData.skills && profileData.skills.length > 0) {
-                const skillsContainer = document.querySelector('.skills-container');
-                document.querySelectorAll('.skill-tag').forEach(tag => tag.remove());
-
-                profileData.skills.forEach(skill => {
-                    if (skill && skill.trim() !== '') {
-                        const newSkill = document.createElement('span');
-                        newSkill.className = 'skill-tag';
-                        newSkill.innerHTML = `${skill} <button class="remove-skill">×</button>`;
-                        skillsContainer.insertBefore(newSkill, document.querySelector('.add-skill-container'));
-
-                        // Add remove functionality
-                        newSkill.querySelector('.remove-skill').addEventListener('click', function () {
-                            newSkill.style.animation = 'fadeOut 0.3s ease-out';
-                            setTimeout(() => {
-                                newSkill.remove();
-                            }, 300);
-                        });
-                    }
-                });
-            }
-
-            // Load languages
-            // Load languages
-            if (profileData.languages && profileData.languages.length > 0) {
-                const selectedLanguages = document.querySelector('.selected-languages');
-                // Clear existing languages
-                selectedLanguages.innerHTML = '';
-
-                profileData.languages.forEach(lang => {
-                    // Handle both string and object formats
-                    const languageName = typeof lang === 'object' ? lang.name : lang;
-
-                    const newLanguage = document.createElement('span');
-                    newLanguage.className = 'language-tag';
-                    // REMOVED FLAG - just show language name
-                    newLanguage.innerHTML = `${languageName} <button class="remove-language">×</button>`;
-                    selectedLanguages.appendChild(newLanguage);
-
-                    // Add remove functionality
-                    newLanguage.querySelector('.remove-language').addEventListener('click', function () {
-                        newLanguage.style.animation = 'fadeOut 0.3s ease-out';
-                        setTimeout(() => {
-                            newLanguage.remove();
-                        }, 300);
-                    });
-                });
-            }
-
-            // Load social media links
-            if (profileData.github) document.querySelector('input[data-field="github"]').value = profileData.github;
-            if (profileData.twitter) document.querySelector('input[data-field="twitter"]').value = profileData.twitter;
-            if (profileData.instagram) document.querySelector('input[data-field="instagram"]').value = profileData.instagram;
-            if (profileData.linkedin) document.querySelector('input[data-field="linkedin"]').value = profileData.linkedin;
-            if (profileData.facebook) document.querySelector('input[data-field="facebook"]').value = profileData.facebook;
-            if (profileData.pinterest) document.querySelector('input[data-field="pinterest"]').value = profileData.pinterest;
-
-            console.log('Loaded saved profile data');
-        } catch (error) {
-            console.error('Error loading saved profile data:', error);
-        }
-    }
-}
 
 function initAnimations() {
     const formGroups = document.querySelectorAll('.form-group');
@@ -831,7 +728,7 @@ function saveProfileData() {
     }
 
     const formData = collectFormData();
-    localStorage.setItem('profileData', JSON.stringify(formData));
+    // localStorage.setItem('profileData', JSON.stringify(formData));
     console.log('Profile data saved:', formData);
 
     // CRITICAL FIX: Always save the current profile picture
@@ -879,30 +776,59 @@ function initFormInteractions() {
     if (uploadBtn) {
         uploadBtn.addEventListener('click', function (e) {
             e.preventDefault();
-            console.log('Save button clicked');
 
-            if (saveProfileData()) {
-                // Add loading animation
-                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
-                this.style.background = 'rgba(255, 255, 255, 0.3)';
-
-                // Simulate API call
-                setTimeout(() => {
-                    this.innerHTML = '<i class="fas fa-check"></i> Saved!';
-                    this.style.background = 'linear-gradient(45deg, #a8e6cf, #88d8b0)';
-
-                    // DOUBLE CHECK: Verify everything is saved before redirecting
-                    const savedData = localStorage.getItem('profileData');
-                    const savedPicture = localStorage.getItem('profilePicture');
-                    console.log('Before redirect - Data saved:', savedData ? 'YES' : 'NO');
-                    console.log('Before redirect - Picture saved:', savedPicture ? 'YES' : 'NO');
-
-                    setTimeout(() => {
-                        window.location.href = 'user_profile.html?updated=true';
-                    }, 1000);
-                }, 2000);
+            if (!validateForm()) {
+                showNotification('Please fix the errors before saving', 'error');
+                return;
             }
+
+            const formElement = document.getElementById('editProfileForm');
+            const formData = new FormData(formElement);
+
+            // Add dynamic data
+            const gender = document.querySelector('.gender-option.active')?.dataset.value;
+            formData.append('gender', gender);
+
+            // Skills
+            document.querySelectorAll('.skill-tag').forEach(tag => {
+                formData.append('skills[]', tag.textContent.replace('×', '').trim());
+            });
+
+            // Languages
+            document.querySelectorAll('.language-tag').forEach(tag => {
+                formData.append('languages[]', tag.textContent.replace('×', '').trim());
+            });
+
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            fetch('/Monovent/update-profile.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(res => res.json())
+                .then(data => {
+                    uploadBtn.disabled = false;
+
+                    if (data.status === 'success') {
+                        uploadBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+                        showNotification('Profile updated successfully', 'success');
+
+                        setTimeout(() => {
+                            window.location.href = 'user_profile.php';
+                        }, 800);
+                    } else {
+                        uploadBtn.innerHTML = 'Save Changes';
+                        showNotification(data.message || 'Update failed', 'error');
+                    }
+                })
+                .catch(() => {
+                    uploadBtn.disabled = false;
+                    uploadBtn.innerHTML = 'Save Changes';
+                    showNotification('Server error. Try again.', 'error');
+                });
         });
+
     }
 
     if (cancelBtn) {
@@ -1189,3 +1115,24 @@ availabilitySelect.addEventListener('change', function () {
     this.size = 1;
 });
 
+
+
+// Close modal when clicking outside
+modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+        modal.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            modal.remove();
+        }, 300);
+    }
+});
+
+// Escape key to close modal
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal) {
+        modal.style.animation = 'fadeOut 0.3s ease-out';
+        setTimeout(() => {
+            modal.remove();
+        }, 300);
+    }
+});

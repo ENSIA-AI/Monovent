@@ -1,4 +1,6 @@
-document.addEventListener('DOMContentLoaded', function() {
+let editingReviewId = null;
+
+document.addEventListener('DOMContentLoaded', function () {
     const reviewModal = document.getElementById('reviewModal');
     const writeReviewBtn = document.querySelector('.review-btn');
     const closeModalBtn = document.querySelector('.close-modal');
@@ -7,16 +9,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const reviewTextarea = document.querySelector('.review-textarea');
     const submitReviewBtn = document.querySelector('.submit-review');
     const characterCount = document.querySelector('.current-chars');
-    
+    const ratingInput = document.getElementById('ratingInput'); // ✅ FIX
+
     let currentRating = 0;
-    writeReviewBtn.addEventListener('click', function(e) {
+
+    writeReviewBtn.addEventListener('click', function (e) {
         e.preventDefault();
         document.body.classList.add('modal-open');
         reviewModal.style.display = 'flex';
         setTimeout(() => reviewModal.classList.add('active'), 10);
     });
 
-    // Close modal with body scroll unlock
     function closeModal() {
         document.body.classList.remove('modal-open');
         reviewModal.classList.remove('active');
@@ -26,15 +29,15 @@ document.addEventListener('DOMContentLoaded', function() {
     closeModalBtn.addEventListener('click', closeModal);
     cancelReviewBtn.addEventListener('click', closeModal);
 
-    // Close modal when clicking outside
-    reviewModal.addEventListener('click', function(e) {
+    reviewModal.addEventListener('click', function (e) {
         if (e.target === reviewModal) closeModal();
     });
 
-    // Star rating
+    // ⭐ STAR RATING (FIXED)
     stars.forEach(star => {
         star.addEventListener('click', () => {
             currentRating = parseInt(star.dataset.rating);
+            ratingInput.value = currentRating; // ✅ FIX: value sent to backend
             updateStars();
             if (currentRating === 5) celebrate();
         });
@@ -44,12 +47,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    document.querySelector('.rating-stars-input').addEventListener('mouseleave', updateStars);
+    document.querySelector('.rating-stars-input')
+        .addEventListener('mouseleave', updateStars);
 
     function updateStars() {
         stars.forEach(s => {
             const rating = parseInt(s.dataset.rating);
             s.classList.toggle('active', rating <= currentRating);
+            s.style.color = rating <= currentRating ? '#FFD700' : 'rgba(255,255,255,0.2)';
         });
         checkForm();
     }
@@ -67,17 +72,14 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => emoji.textContent = '✨', 1500);
     }
 
-    // Text area functionality
-    reviewTextarea.addEventListener('input', function() {
+    reviewTextarea.addEventListener('input', function () {
         const length = this.value.length;
         characterCount.textContent = length;
-        
         characterCount.classList.toggle('warning', length > 450);
-        
+
         if (length > 500) {
             this.value = this.value.substring(0, 500);
         }
-        
         checkForm();
     });
 
@@ -87,36 +89,76 @@ document.addEventListener('DOMContentLoaded', function() {
         submitReviewBtn.disabled = !(hasText && hasRating);
     }
 
-    // Submit review
-    submitReviewBtn.addEventListener('click', function() {
-        if (submitReviewBtn.disabled) return;
-        
-        submitReviewBtn.disabled = true;
-        submitReviewBtn.textContent = '🌟 Publishing...';
-        
-        setTimeout(() => {
-            document.querySelector('.review-modal-scroll').innerHTML = `
-                <div class="review-success">
-                    <div class="success-animation">🎉</div>
-                    <h3>Amazing! Review Posted</h3>
-                    <p>Your feedback helps others discover great talent</p>
-                </div>
-            `;
-            
-            document.querySelector('.review-actions').innerHTML = `
-                <button class="cancel-review" style="background:linear-gradient(135deg,#FFD700,#FFA500);color:#4B0082;font-weight:800;padding:16px 50px;">
-                    Awesome!
-                </button>
-            `;
-            
-            document.querySelector('.cancel-review').addEventListener('click', closeModal);
-        }, 2000);
-    });
+   submitReviewBtn.addEventListener('click', function () {
 
-    // Escape key to close
+    const rating = parseInt(ratingInput.value);
+    const comment = reviewTextarea.value.trim();
+
+    if (!rating || !comment) return;
+
+    const isEdit = editingReviewId !== null;
+
+    const url = isEdit
+        ? '/Monovent/edit-review.php'
+        : '/Monovent/add-review.php';
+
+    const body = isEdit
+        ? `id=${editingReviewId}&rating=${rating}&comment=${encodeURIComponent(comment)}`
+        : `reviewee_id=${profileUserId}&rating=${rating}&comment=${encodeURIComponent(comment)}`;
+
+    submitReviewBtn.disabled = true;
+    submitReviewBtn.textContent = 'Saving...';
+
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (!data.success) {
+            alert(data.message || 'Error');
+            submitReviewBtn.disabled = false;
+            return;
+        }
+
+        // Update review card
+        const reviewDiv = document.querySelector(
+            `.review[data-review-id="${editingReviewId}"]`
+        );
+
+        if (reviewDiv) {
+            reviewDiv.querySelector('.review-content').textContent = comment;
+            reviewDiv.querySelector('.review-rating').innerHTML =
+                '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        }
+
+        // Update average
+        document.querySelector('.average-rating h2').textContent =
+            data.average.toFixed(1);
+
+        document.querySelector('.rating-stars strong').textContent =
+            '★'.repeat(Math.round(data.average)) +
+            '☆'.repeat(5 - Math.round(data.average));
+
+        editingReviewId = null;
+        submitReviewBtn.textContent = 'Post Review';
+        submitReviewBtn.disabled = false;
+        closeModal();
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Network error');
+        submitReviewBtn.disabled = false;
+    });
+});
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && reviewModal.classList.contains('active')) {
             closeModal();
         }
     });
 });
+
+
