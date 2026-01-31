@@ -4,28 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Create Account</title>
-  <link rel="stylesheet" href="/Monovent/css/signin.css" />
+  <link rel="stylesheet" href="/Monovent/css/signup.css" />
 </head>
 <body>
   <div class="container">
-    <form id="createAccountForm" class="form-box">
+    <form id="loginForm" class="form-box" action="/Monovent/signup_process.php" method="POST">
       <h2>Create account</h2>
       <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
 
       <div class="date-input">
-        <input type="date" name="dob" placeholder="Date of birth"  />
+        <input type="date" name="date_of_birth" placeholder="Date of birth"  />
         <span class="calendar-icon"></span>
       </div>
 
       <input type="tel" name="phone" placeholder="Phone number" id="phone"  />
       <input type="email" name="email" placeholder="E-mail" id="email"  />
       <input type="text" name="university" placeholder="University" />
-      <input type="text" name="qualification" placeholder="Qualification" />
-      <input type="text" name="skills" placeholder="Skills" />
-
+      <input type="text" name="qualifications" placeholder="Qualification" />
+      
       <div class="password-group">
         <input type="password" name="password" placeholder="Password" id="password"  />
-        <input type="password" name="confirmPassword" placeholder="Confirm password"id="confirmPassword"  />
+        <input type="password" name="password_confirm" placeholder="Confirm password"id="confirmPassword"  />
       </div>
 
       <label class="checkbox-label">
@@ -35,10 +34,10 @@
         <a href="/Monovent/html/privacyPolicy.html" target="_blank">Privacy policy</a>
       </label>
 
-      <button type="submit" class="submit-btn" href="/Monovent/html/user_profil.html">Create account</button>
+      <button type="submit" class="submit-btn" >Create account</button>
 
       <p class="login-text">
-        Already have an account? <a href="/Monovent/html/signup.html">Sign up</a>
+        Already have an account? <a href="/Monovent/html/signin.html">Sign in</a>
       </p>
     </form>
   </div>
@@ -81,6 +80,6 @@
         <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
         <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
     </div>
-  <script src="/Monovent/js/script.js"></script>
+    <!-- <script src="/Monovent/js/signup.js"></script> -->
 </body>
 </html>

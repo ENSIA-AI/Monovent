@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>my account</title>
-  <link rel="stylesheet" href="/Monovent/css/signup.css" />
+  <link rel="stylesheet" href="/Monovent/css/signin.css" />
 </head>
 <body>
   <!-- ===== Main Container ===== -->
   <div class="page-container">
     
     <!-- ===== Login Form Box ===== -->
-    <form id="loginForm" class="login-form">
+    <form id="loginForm"   action="../signin_process.php"
+  method="POST" class="login-form">
       
       <!-- ===== Header Section ===== -->
       <div class="form-header">
@@ -48,7 +49,7 @@
 
       <!-- ===== Sign Up Redirect ===== -->
       <p class="redirect-text">
-        Don't have an account? <a href="/Monovent/html/signin.html" class="signup-link">Sign in</a>
+        Don't have an account? <a href="/Monovent/html/signup.php" class="signup-link">Sign up</a>
       </p>
 
     </form>
@@ -94,6 +95,6 @@
       <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
       <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
   </div>
-<script src="/Monovent/js/signup.js"></script>
+<script src="../js/signin.js"></script>
 </body>
 </html>
