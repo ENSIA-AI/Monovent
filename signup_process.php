@@ -1,0 +1,54 @@
+<?php
+
+
+session_start();
+require 'db.php';
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $full_name = $_POST['fullname'];
+    $email = $_POST['email'];
+    $password = $_POST['password']; 
+    $phone = $_POST['phone'];
+    $university = $_POST['university'];
+    $qualifications = $_POST['qualifications'];
+    $date_of_birth = $_POST['date_of_birth'];
+    $gender = null;
+    $skills = $_POST['skills'];
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+
+    if ($stmt->rowCount() > 0) {
+        echo "This email is already registered!";
+        exit();
+    }
+
+    $verification_code = rand(100000, 999999);
+     //echo "Verification code: " . $verification_code;   //mb3d yangL3
+
+    $_SESSION['signup_data'] = [
+        'full_name' => $full_name,
+        'email' => $email,
+        'password' => $password, 
+        'phone' => $phone,
+        'university' => $university,
+        'qualifications' => $qualifications,
+        'date_of_birth' => $date_of_birth,
+        'gender' => $gender,
+        'skills' => $skills,
+        'verification_code' => $verification_code
+    ];
+    $to = $email;
+    $subject = "Your Verification Code";
+    $message = "Your verification code is: $verification_code";
+    $headers = "From: no-reply@monovent.com";
+
+    // if (mail($to, $subject, $message, $headers)) {
+        
+    //     header("Location: verificationCode.php");
+    //     exit();
+    // } else {
+    //     echo "Failed to send verification email!";
+    // }
+      header("Location: verificationCode.php");
+     exit();
+}
+?>

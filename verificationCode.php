@@ -12,14 +12,14 @@
     <p class="subtitle">Check your email!</p>
     <p class="instruction">Enter the 6-digit code sent to your email</p>
 
-    <form class="code-form">
+    <form class="code-form" action="verify_process.php" method="POST">
       <div class="code-inputs">
-        <input type="text" maxlength="1" class="code-box"  />
-        <input type="text" maxlength="1" class="code-box"  />
-        <input type="text" maxlength="1" class="code-box"  />
-        <input type="text" maxlength="1" class="code-box"  />
-        <input type="text" maxlength="1" class="code-box"  />
-        <input type="text" maxlength="1" class="code-box"  />
+        <input type="text" maxlength="1" class="code-box" name="digit1"  />
+        <input type="text" maxlength="1" class="code-box"  name="digit2" />
+        <input type="text" maxlength="1" class="code-box" name="digit3" />
+        <input type="text" maxlength="1" class="code-box" name="digit4" />
+        <input type="text" maxlength="1" class="code-box"  name="digit5" />
+        <input type="text" maxlength="1" class="code-box"   name="digit6" />
       </div>
 
       <button type="submit" class="btn-verify">Confirm verification</button>

@@ -1,22 +1,19 @@
 
+console.log('signup.js loaded');
+
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('createAccountForm');
     
-    form.addEventListener('submit', function(e) {
-        e.preventDefault(); // Prevent form submission
-        
-        // Clear previous errors
-        clearErrors();
-        
-        // Validate all fields
-        const isValid = validateForm();
-        
-        if (isValid) {
-            // If form is valid, redirect to verification page
-            window.location.href = '../html/verificationCode.html';
-        }
-    });
-    
+   form.addEventListener('submit', function(e) {
+    clearErrors();
+    const isValid = validateForm();
+
+    if (!isValid) {
+        e.preventDefault(); // stop ONLY if invalid
+    }
+    // if valid → form submits naturally to PHP
+});
+
     function validateForm() {
         let isValid = true;
         
@@ -31,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Validate Date of Birth
-        const dob = document.querySelector('input[name="dob"]');
+        const dob = document.querySelector('input[name="date_of_birth"]');
         if (!dob.value) {
             showError(dob, 'Date of birth is required');
             isValid = false;
@@ -80,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Validate Password
         const password = document.querySelector('input[name="password"]');
-        const confirmPassword = document.querySelector('input[name="confirmPassword"]');
+        const confirmPassword = document.querySelector('input[name="password_confirm"]');
         
         if (!password.value) {
             showError(password, 'Password is required');
@@ -163,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Real-time validation for password confirmation
     const password = document.getElementById('password');
-    const confirmPassword = document.getElementById('confirmPassword"]');
+    const confirmPassword = document.getElementById('confirmPassword');
     
     confirmPassword.addEventListener('input', function() {
         const existingError = this.nextSibling;

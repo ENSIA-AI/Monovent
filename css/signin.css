@@ -1,5 +1,6 @@
-  @import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-/* Reset defaults */
+ @import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* === Reset Defaults === */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,51 +9,63 @@
 }
 
 body, html {
-  height: auto;
-  background: linear-gradient(to bottom, #d9b3d9, #6699cc);
+  height: 100%;
+  /*background: linear-gradient(to bottom, #d9b3d9, #6699cc);*/
+  background:black ;
   display: flex;
-  justify-content: space-between; /* Changed from justify-self: left */
+  justify-content: space-between;
   align-items: center;
-  /* 🖼 Background image setup */
-  background-image: url("../img/backgroundmonovent4.jpg"); /* change to your image path */
+  padding: 0 80px;                 /* horizontal breathing space */
+  gap: 50px;  
+   background-image: url("../img/backgroundmonovent4.jpg"); /* change to your image path */
   background-size: cover;       /* scales image to cover the screen */
   background-position: center;  /* keeps image centered */
   background-repeat: no-repeat; /* no tiling */
-  background-attachment: fixed; 
-  /* optional: makes it stay fixed while scrolling */
+  background-attachment: fixed; /* optional: makes it stay fixed while scrolling */
 
   /* optional gradient overlay */
   background-blend-mode: overlay;
-  background-color: rgba(0, 0, 0, 0.3); /* dark transparent overlay */
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
-.container {
+/* === Main Container === */
+.page-container {
   padding: 20px;
-  margin-left: 100px; /* Keep form on the left */
   width: 100%;
-  max-width: 380px;
-  border: none;
-  background: #fff2f235;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 15px;
-  margin-top: 100px; /* Remove top margin */
-  margin-bottom: 100px; /* Remove bottom margin */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
 }
 
-h2 {
+/* === Form Styles === */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.form-header {
+  margin-bottom: 20px;
+  margin-top: 3px;
+}
+
+.form-title {
   color: #fff;
   text-align: center;
-  margin-bottom: 30px;
-  margin-top: 15px;
-  font-weight: 600;
-  font-size: 1.5rem;
+  font-weight: 700;
+  font-size: 1.8rem;
   letter-spacing: 1px;
 }
 
-input[type="text"],
-input[type="date"],
-input[type="tel"],
-input[type="email"],
-input[type="password"] {
+/* === Input Fields === */
+.form-inputs {
+  width: 100%;
+}
+
+.input-field  {
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 12px;
@@ -62,175 +75,134 @@ input[type="password"] {
   font-size: 1rem;
   color: #ffffff;
   outline: none;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease;
 }
 
-input::placeholder {
+.input-field::placeholder {
   color: #ffffff;
 }
 
-input:focus {
+.input-field:focus {
   border-color: #39aaff;
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* Date input with icon */
-.date-input {
-  position: relative;
-  width: 100%;
-  margin-bottom: 12px;
-}
-
-.date-input input[type="date"] {
-  width: 100%;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  padding-right: 30px;
-  color: #fff;
-}
-
-.date-input .calendar-icon {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  font-size: 1.2rem;
-  color: #ddd;
-}
-
-/* Password inputs side by side */
-.password-group {
+/* === Options (Remember me + Forgot password) === */
+.form-options {
   display: flex;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.password-group input {
-  flex: 1;
-}
-
-/* Checkbox */
-.checkbox-label {
-  color: #eee;
-  font-size: 0.85rem;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
   margin-bottom: 15px;
+  font-size: 0.85rem;
+  color: #eee;
+}
+
+.remember-me {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.checkbox-label input {
+.remember-me input {
   width: 15px;
   height: 15px;
 }
 
-.checkbox-label a {
-  color: #39aaff;
-  text-decoration: underline;
+.forgot-password {
+  color: #ffffff;
+  text-decoration: none;
 }
 
-.checkbox-label a:hover {
+.forgot-password:hover {
+  text-decoration: underline;
   color: #1d6fb8;
 }
 
-/* Button */
-.submit-btn {
+/* === Submit Button === */
+.btn-submit {
   width: 100%;
   padding: 12px;
   border: none;
   border-radius: 15px;
-  background:  #8a63d278;
+  background: #8a63d278;
   color: white;
   font-weight: 600;
   cursor: pointer;
   font-size: 1.1rem;
-  box-shadow: 0 5px 15px rgba(28, 35, 46, 0.5);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.submit-btn:hover {
+.btn-submit:hover {
    background: #8a63d2a9;
   box-shadow: 0 6px 20px rgba(18, 18, 18, 0.8);
   transform: scale(1.03);
 }
 
-/* Login text */
-.login-text {
+/* === Divider (Or) === */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  margin-top: 20px;
+  
+  color: #fff;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  margin: 0 10px;
+}
+
+.divider-text {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/* === Google Login === */
+.social-login {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;;
+  margin-bottom: 15px;
+}
+
+.google-icon {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.google-icon:hover {
+  transform: scale(1.1);
+}
+
+/* === Redirect to Sign Up === */
+.redirect-text {
   text-align: center;
-  margin-top: 18px;
-  font-size: 0.8rem;
+  margin-top: 10px;
+  font-size: 0.9rem;
   color: #eee;
 }
 
-.login-text a {
-  color: #39aaff;
+.redirect-text a {
+  color: #ffffff;
   text-decoration: underline;
 }
 
-.login-text a:hover {
+.redirect-text a:hover {
   color: #1d6fb8;
 }
 /* Responsive design for screens narrower than 600px (mobile) */
-/* @media (max-width: 600px) {
-  body {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-attachment: scroll;
-  }
-
-  .container {
-    margin: 0 auto;
-    width: 90%;
-    max-width: 350px;
-    margin-left: 0;
-    margin-top: 0;
-  }
-
-  .password-group {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .decoration {
-    display: none;
-  }
-
-  h2 {
-    font-size: 1.3rem;
-    margin-top: 10px;
-  }
-
-  .submit-btn {
-    font-size: 1rem;
-  }
-
-  .login-text {
-    font-size: 0.75rem;
-  }
-} */
-
-/* Responsive design for screens wider than 600px (desktop/tablet) */
-/* @media (min-width: 600px) {
-  body {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .container {
-    max-width: 380px;
-    margin-left: 100px;
-  }
-
-  .decoration {
-    display: block;
-  }
-} */
- @media (max-width: 600px) {
+@media (max-width: 600px) {
   body {
     padding: 20px;
     flex-direction: column;
@@ -238,10 +210,9 @@ input:focus {
     gap: 0;
   }
 
-  .container {
+  .page-container {
     max-width: 100%;
     width: 90%;
-    margin-right: 100px;
   }
 
   .decoration {
@@ -249,6 +220,7 @@ input:focus {
   }
 }
 
+/* Responsive design for screens wider than 600px (desktop/tablet) - no changes needed as base styles work */
 
 
 /* Simple animations */
@@ -404,6 +376,6 @@ input:focus {
 }
 
 /* MODIFIED: Text bubble positions for center-right */
- .bubble-1 { top: 20%; right: 70%; } 
+.bubble-1 { top: 20%; right: 70%; }
 .bubble-2 { top: 55%; right: 60%; }
 .bubble-3 { top: 85%; right: 55%; } 

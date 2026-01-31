@@ -1,4 +1,4 @@
-
+/* 
 .edit-history-container {
     max-width: 800px;
     margin: 0 auto;
@@ -14,7 +14,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Form Section Styles */
+/* Form Section Styles 
 .form-section {
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
@@ -33,7 +33,7 @@
     font-weight: 600;
 }
 
-/* Form Grid */
+/* Form Grid 
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -48,7 +48,7 @@
     grid-column: 1 / -1;
 }
 
-/* Form Labels */
+/* Form Labels 
 .form-group label {
     display: block;
     color: rgba(255, 255, 255, 0.9);
@@ -61,8 +61,7 @@
     margin-right: 8px;
     width: 16px;
 }
-
-/* Form Inputs */
+/* Form Inputs 
 .form-input {
     width: 100%;
     padding: 12px 16px;
@@ -86,7 +85,7 @@
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* Date Input Container */
+/* Date Input Container 
 .date-input-container {
     position: relative;
 }
@@ -104,7 +103,7 @@
     pointer-events: none;
 }
 
-/* Textarea */
+/* Textarea 
 .form-textarea {
     width: 100%;
     padding: 12px 16px;
@@ -131,7 +130,7 @@
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* Select Input */
+/* Select Input 
 .form-input[type="select"],
 select.form-input {
     appearance: none;
@@ -141,7 +140,7 @@ select.form-input {
     padding-right: 40px;
 }
 
-/* Image Upload Styles */
+/* Image Upload Styles 
 .image-upload-container {
     text-align: center;
 }
@@ -206,7 +205,7 @@ select.form-input {
     transform: translateY(-2px);
 }
 
-/* Skills Container */
+/* Skills Container 
 .skills-container {
     display: flex;
     flex-wrap: wrap;
@@ -296,7 +295,7 @@ select.form-input {
     transform: translateY(-1px);
 }
 
-/* Character Count */
+/* Character Count 
 .character-count {
     text-align: right;
     font-size: 12px;
@@ -304,7 +303,7 @@ select.form-input {
     margin-top: 0.5rem;
 }
 
-/* Action Buttons */
+/* Action Buttons 
 .action-buttons {
     display: flex;
     gap: 1rem;
@@ -375,7 +374,7 @@ select.form-input {
     transform: translateY(-2px);
 }
 
-/* Animations */
+/* Animations 
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -409,14 +408,14 @@ select.form-input {
     75% { transform: translateX(5px); }
 }
 
-/* Make required fields more obvious */
+/* Make required fields more obvious 
 .form-input[required] + label::after,
 .form-textarea[required] + label::after {
     content: " *";
     color: #ff6b6b;
 }
 
-/* Card styles for history items in experience tab */
+/* Card styles for history items in experience tab 
 .card-skills {
     margin-top: 10px;
     font-size: 12px;
@@ -440,10 +439,10 @@ select.form-input {
     text-decoration: underline;
 }
 
-/* Mobile Devices (600px and below) */
+/* Mobile Devices (600px and below) 
 @media (max-width: 600px) {
 
-    /* Main Container */
+    /* Main Container 
     .edit-history-container {
         padding: 10px;
         margin: 5px;
@@ -460,7 +459,7 @@ select.form-input {
         margin-bottom: 0.5rem;
     }
 
-    /* Form Sections */
+    /* Form Sections 
     .form-section {
         margin-bottom: 1.5rem;
         padding-bottom: 1.5rem;
@@ -471,7 +470,7 @@ select.form-input {
         margin-bottom: 1rem;
     }
 
-    /* Image Section */
+    /* Image Section 
     .image-preview {
         width: 150px;
         height: 120px;
@@ -485,7 +484,7 @@ select.form-input {
         font-size: 14px;
     }
 
-    /* Form Elements */
+    /* Form Elements 
     .form-input, .form-textarea, .form-select {
         padding: 12px 14px;
         font-size: 16px;
@@ -496,7 +495,7 @@ select.form-input {
         min-height: 120px;
     }
 
-    /* Skills Section */
+    /* Skills Section
     .skills-container {
         justify-content: center;
         gap: 6px;
@@ -526,7 +525,7 @@ select.form-input {
         min-height: 44px;
     }
 
-    /* Action Buttons */
+    /* Action Buttons 
     .action-buttons {
         margin-top: 1.5rem;
         padding-top: 1.5rem;
@@ -543,12 +542,12 @@ select.form-input {
         font-size: 16px;
     }
 
-    /* Character Count */
+    /* Character Count 
     .character-count {
         font-size: 12px;
     }
 
-    /* Form Grid */
+    Form Grid 
     .form-grid {
         grid-template-columns: 1fr;
         gap: 15px;
@@ -568,4 +567,208 @@ select.form-input {
     padding: 8px 12px;
     background: #2a2a2a;
     color: white;
+} */
+    /* ====== Container ====== */
+.container {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 2rem;
+}
+
+/* ====== Form ====== */
+#event-form {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ====== Labels ====== */
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ====== Inputs & Textarea ====== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #a8e6cf;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ====== Event Title ====== */
+#event-title {
+    margin-bottom: 1.5rem;
+}
+
+/* ====== Event Image ====== */
+.eventimage {
+    display: block;
+    max-width: 220px;
+    margin: 1rem 0;
+    border-radius: 12px;
+}
+
+#event-image {
+    margin-bottom: 1rem;
+}
+
+/* ====== Description ====== */
+#event-description {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ====== Meta Info ====== */
+#event-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ====== Sections ====== */
+.roles-section,
+.contact-section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.roles-section h2,
+.contact-section h2 {
+    color: #a8e6cf;
+    margin-bottom: 1.5rem;
+}
+
+/* ====== Roles ====== */
+#roles-container .role-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* ====== Buttons ====== */
+.button-section {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #a8e6cf, #88d8b0);
+    border: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn-danger {
+    background: rgba(255, 107, 107, 0.2);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: #ff6b6b;
+    margin-left: auto;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+/* ===== Add Role Button ===== */
+#add-role-btn {
+    background: rgba(168, 230, 207, 0.25);
+    color: #a8e6cf;
+    border: 1px solid rgba(168, 230, 207, 0.4);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+#add-role-btn:hover {
+    background: rgba(168, 230, 207, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(168, 230, 207, 0.25);
+}
+
+/* ===== File Input Styling ===== */
+input[type="file"] {
+    width: 100%;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+/* Style the "Choose file" button */
+input[type="file"]::file-selector-button {
+    background: rgba(168, 230, 207, 0.25);
+    color: #a8e6cf;
+    border: 1px solid rgba(168, 230, 207, 0.4);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-right: 12px;
+}
+
+/* Hover effect */
+input[type="file"]::file-selector-button:hover {
+    background: rgba(168, 230, 207, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ====== Mobile ====== */
+@media (max-width: 600px) {
+    #event-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .button-section {
+        flex-direction: column;
+    }
+
+    .btn-danger {
+        margin-left: 0;
+    }
 }
