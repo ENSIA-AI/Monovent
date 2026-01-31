@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="container">
-    <form id="loginForm" class="form-box" action="../signup_process.php" method="POST">
+    <form id="loginForm" class="form-box" action="/Monovent/signup_process.php" method="POST">
       <h2>Create account</h2>
       <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
 
@@ -21,8 +21,7 @@
       <input type="email" name="email" placeholder="E-mail" id="email"  />
       <input type="text" name="university" placeholder="University" />
       <input type="text" name="qualifications" placeholder="Qualification" />
-      <input type="text" name="skills" placeholder="Skills" />
-
+      
       <div class="password-group">
         <input type="password" name="password" placeholder="Password" id="password"  />
         <input type="password" name="password_confirm" placeholder="Confirm password"id="confirmPassword"  />
@@ -81,6 +80,6 @@
         <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
         <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
     </div>
-    <script src="/Monovent/js/signup.js"></script>
+    <!-- <script src="/Monovent/js/signup.js"></script> -->
 </body>
 </html>

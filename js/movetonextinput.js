@@ -6,8 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let countdown = 60;
 
     // ===== Helper functions =====
-    const isFormComplete = () => Array.from(codeInputs).every(i => i.value.length === 1);
-    const isFormValid = () => Array.from(codeInputs).every(i => /^\d$/.test(i.value));
+    //const isFormComplete = () => Array.from(codeInputs).every(i => i.value.length === 1);
+    //const isFormValid = () => Array.from(codeInputs).every(i => /^\d$/.test(i.value));
 
     function showMessage(message, type = 'error') {
         const existing = form.querySelector('.error-message, .success-message');
@@ -25,11 +25,6 @@ document.addEventListener('DOMContentLoaded', function() {
             codeInputs.forEach(i => i.style.animation = 'shake 0.5s ease-in-out');
             setTimeout(() => codeInputs.forEach(i => i.style.animation = ''), 500);
         }
-    }
-
-    function clearForm() {
-        codeInputs.forEach(i => i.value = '');
-        codeInputs[0].focus();
     }
 
     // ===== Input navigation & paste =====

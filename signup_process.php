@@ -8,13 +8,19 @@ require_once __DIR__ . '/config/db.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $full_name = $_POST['fullname'];
     $email = $_POST['email'];
-   $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
     $phone = $_POST['phone'];
     $university = $_POST['university'];
     $qualifications = $_POST['qualifications'];
     $date_of_birth = $_POST['date_of_birth'];
     $gender = null;
-    $skills = $_POST['skills'];
+   
+    // WE NEED TO VALIDATE USER INPUT //////////////////
+    ////////////////////////////////////////////////////
+
+
+
+    // VERIFY IF THE EMAIL IS ALREADY USED 
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
     $stmt->execute([$email]);
 
@@ -23,39 +29,43 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit();
     }
 
-    $verification_code = rand(100000, 999999);
-     //echo "Verification code: " . $verification_code;   //mb3d yangL3
 
-    $_SESSION['signup_data'] = [
-        'full_name' => $full_name,
-        'email' => $email,
-        'password' => $password, 
-        'phone' => $phone,
-        'university' => $university,
-        'qualifications' => $qualifications,
-        'date_of_birth' => $date_of_birth,
-        'gender' => $gender,
-        'skills' => $skills,
-        'verification_code' => $verification_code
-    ];
-    // After line: $_SESSION['signup_data'] = [...];
-echo "<div style='background:yellow;padding:20px;margin:20px;position:fixed;top:0;left:0;z-index:9999;'>";
-echo "<h3>TEST MODE - Your verification code:</h3>";
-echo "<h1 style='color:red;'>" . $verification_code . "</h1>";
-echo "</div>";
-    $to = $email;
-    $subject = "Your Verification Code";
-    $message = "Your verification code is: $verification_code";
-    $headers = "From: no-reply@monovent.com";
+    
+try{
+    $stmt1 = $pdo->prepare("
+        INSERT INTO users (
+        full_name, email, password_hash, phone, university, qualifications, date_of_birth, created_at )
+        VALUES (?, ?, ?, ?, ?, ?, ?,  NOW()) ");
 
-    // if (mail($to, $subject, $message, $headers)) {
-        
-    //     header("Location: verificationCode.php");
-    //     exit();
-    // } else {
-    //     echo "Failed to send verification email!";
-    // }
-      header("Location: verificationCode.php");
-     exit();
+    $stmt1->execute([
+        $full_name,
+        $email,
+        $password,
+        $phone,
+        $university,
+         $qualifications,
+          $date_of_birth,
+    ]);
+    
+    $user_id = $pdo->lastInsertId();
+
+
+    // save login info
+    $_SESSION['user_id'] = $user_id;
+    $_SESSION['user_email'] = $email;
+    $_SESSION['user_name'] = $full_name;
+    $_SESSION['is_logged_in'] = true;
+
+    $_SESSION['success'] = "account  created successfully!";
+    header("Location: /Monovent/index.php");
+    exit();
+
+} catch (Exception $e){
+    error_log("account  creation failed: " . $e->getMessage());
+    $_SESSION['errors'] = ["Failed to save account. Please try again."];
+    header("Location: " . ($_SERVER['HTTP_REFERER'] ?? '/Monovent/signup_process.php'));
+    exit();
+}
+
 }
 ?>

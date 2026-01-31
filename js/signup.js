@@ -192,38 +192,38 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Google Login Popup (optional feature)
-try {
-    document.getElementById("googleLogin").addEventListener("click", () => {
-        const popup = document.createElement("div");
-        popup.id = "google-popup";
-        popup.style = `
-            position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
-            background:white; padding:20px; border-radius:8px;
-            width:250px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.3);
-            z-index: 1000;
-        `;
+// try {
+//     document.getElementById("googleLogin").addEventListener("click", () => {
+//         const popup = document.createElement("div");
+//         popup.id = "google-popup";
+//         popup.style = `
+//             position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+//             background:white; padding:20px; border-radius:8px;
+//             width:250px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.3);
+//             z-index: 1000;
+//         `;
 
-        popup.innerHTML = `
-            <h3>Sign in with Google</h3>
-            <div id="g-account" style="padding:10px; border:1px solid #ddd; margin:20px 0; cursor:pointer;">
-                zahra@gmail.com
-            </div>
-            <button id="g-cancel" style="padding:8px 16px; background:#f0f0f0; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
-        `;
+//         popup.innerHTML = `
+//             <h3>Sign in with Google</h3>
+//             <div id="g-account" style="padding:10px; border:1px solid #ddd; margin:20px 0; cursor:pointer;">
+//                 zahra@gmail.com
+//             </div>
+//             <button id="g-cancel" style="padding:8px 16px; background:#f0f0f0; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
+//         `;
 
-        document.body.appendChild(popup);
+//         document.body.appendChild(popup);
 
-        // Login click
-        document.getElementById("g-account").onclick = () => {
-            popup.remove();
-            document.querySelector(".form-box").innerHTML =
-                "<p style='color:green;text-align:center;font-size:1.2em;margin-top:50px;'>✓ Login Successful!</p>";
-        };
+//         // Login click
+//         document.getElementById("g-account").onclick = () => {
+//             popup.remove();
+//             document.querySelector(".form-box").innerHTML =
+//                 "<p style='color:green;text-align:center;font-size:1.2em;margin-top:50px;'>✓ Login Successful!</p>";
+//         };
 
-        // Cancel click
-        document.getElementById("g-cancel").onclick = () => popup.remove();
-    });
-} catch (e) {
-    // Google login button doesn't exist, that's okay
-    console.log('Google login button not found - skipping');
-}
+//         // Cancel click
+//         document.getElementById("g-cancel").onclick = () => popup.remove();
+//     });
+// } catch (e) {
+//     // Google login button doesn't exist, that's okay
+//     console.log('Google login button not found - skipping');
+// }
