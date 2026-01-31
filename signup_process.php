@@ -8,7 +8,7 @@ require_once __DIR__ . '/config/db.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $full_name = $_POST['fullname'];
     $email = $_POST['email'];
-    $password = $_POST['password']; 
+   $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
     $phone = $_POST['phone'];
     $university = $_POST['university'];
     $qualifications = $_POST['qualifications'];
