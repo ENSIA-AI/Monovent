@@ -38,6 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         'skills' => $skills,
         'verification_code' => $verification_code
     ];
+    // After line: $_SESSION['signup_data'] = [...];
+echo "<div style='background:yellow;padding:20px;margin:20px;position:fixed;top:0;left:0;z-index:9999;'>";
+echo "<h3>TEST MODE - Your verification code:</h3>";
+echo "<h1 style='color:red;'>" . $verification_code . "</h1>";
+echo "</div>";
     $to = $email;
     $subject = "Your Verification Code";
     $message = "Your verification code is: $verification_code";
