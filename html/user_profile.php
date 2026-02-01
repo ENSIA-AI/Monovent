@@ -2,10 +2,10 @@
 session_start();
 require_once "../config/db.php"; // database connection
 
-if (!isset($_SESSION['user_id'])) {
+/*if (!isset($_SESSION['user_id'])) {
     // TEMPORARY for development only
     $_SESSION['user_id'] = 1;
-}
+}*/
 $user_id = $_SESSION['user_id'];
 // Determine which user profile to show
 if (isset($_GET['id'])) {
