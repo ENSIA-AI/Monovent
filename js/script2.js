@@ -124,3 +124,134 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+
+    // DELETE review
+    document.querySelectorAll('.delete-review-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const reviewDiv = this.closest('.review');
+            const reviewId = reviewDiv.getAttribute('data-review-id');
+
+            const confirmed = confirm("Are you sure you want to delete this review? This action cannot be undone.");
+            if (!confirmed) return;
+
+            fetch('/Monovent/delete-review.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `id=${reviewId}`
+            })
+            .then(res => res.text())
+            .then(response => {
+                if (response === 'success') {
+                    reviewDiv.remove(); // Remove review from page
+                    alert('Review deleted successfully!');
+                } else {
+                    alert('Failed to delete review. Try again.');
+                }
+            });
+        });
+    });
+
+    // EDIT review (inline editing)
+    document.querySelectorAll('.edit-review-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const reviewDiv = this.closest('.review');
+            const reviewId = reviewDiv.getAttribute('data-review-id');
+            const reviewTextP = reviewDiv.querySelector('.review-text');
+
+            // Replace <p> with <textarea> for editing
+            const oldText = reviewTextP.textContent;
+            const textarea = document.createElement('textarea');
+            textarea.className = 'review-textarea';
+            textarea.value = oldText;
+            reviewDiv.insertBefore(textarea, reviewTextP);
+            reviewTextP.style.display = 'none';
+
+            // Change button to "Save"
+            this.textContent = 'Save';
+            this.style.backgroundColor = '#88d8b0';
+            this.style.color = '#2d5016';
+
+            // Save edited review
+            this.addEventListener('click', function saveHandler() {
+                const newText = textarea.value.trim();
+                if (newText === '') {
+                    alert('Review cannot be empty!');
+                    return;
+                }
+
+                fetch('/Monovent/edit-review.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `id=${reviewId}&text=${encodeURIComponent(newText)}`
+                })
+                .then(res => res.text())
+                .then(response => {
+                    if (response === 'success') {
+                        reviewTextP.textContent = newText;
+                        reviewTextP.style.display = 'block';
+                        textarea.remove();
+
+                        // Reset button
+                        button.textContent = 'Edit';
+                        button.style.backgroundColor = '#a8e6cf';
+                        button.style.color = '#2d5016';
+                        button.removeEventListener('click', saveHandler);
+                        alert('Review updated successfully!');
+                    } else {
+                        alert('Failed to update review. Try again.');
+                    }
+                });
+            }, { once: true }); // ensure handler runs only once
+        });
+    });
+
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const submitBtn = document.getElementById('submitReviewBtn');
+    if (!submitBtn) return;
+
+    submitBtn.addEventListener('click', function () {
+
+        const rating = document.getElementById('ratingInput').value;
+        const comment = document.querySelector('.review-textarea').value.trim();
+
+        if (!rating || !comment) {
+            alert('Please add rating and comment');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Posting...';
+
+        fetch('/Monovent/add-review.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body:
+                `reviewee_id=${profileUserId}` +
+                `&rating=${rating}` +
+                `&comment=${encodeURIComponent(comment)}`
+        })
+        .then(res => res.text())
+        .then(response => {
+            if (response === 'success') {
+                alert('Review added successfully!');
+                location.reload();
+            } else if (response === 'already_reviewed') {
+                alert('You already reviewed this user.');
+            } else if (response === 'not_logged_in') {
+                alert('Please login first.');
+            } else {
+                alert('Error adding review.');
+            }
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Post Review';
+        });
+    });
+});

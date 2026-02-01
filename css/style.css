@@ -1305,3 +1305,45 @@ hr,
 
 
 }
+.review-actions {
+    margin-top: 8px;
+}
+
+.edit-review-btn,
+.delete-review-btn {
+    padding: 6px 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.edit-review-btn {
+    background-color: #a8e6cf;
+    color: #2d5016;
+}
+
+.edit-review-btn:hover {
+    background-color: #88d8b0;
+}
+
+.delete-review-btn {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.delete-review-btn:hover {
+    background-color: #ff4c4c;
+}
+
+.review-textarea {
+    width: 100%;
+    font-size: 14px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 5px;
+}

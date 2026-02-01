@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "../phps/config/db.php"; // database connection
+require_once "../config/db.php"; // database connection
 
 if (!isset($_SESSION['user_id'])) {
     // TEMPORARY for development only
@@ -19,7 +19,7 @@ if (isset($_GET['id'])) {
     die("No user specified.");
 }
 // HANDLE REVIEW SUBMISSION 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['comment'])) {
+/*if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['comment'])) {
 
     // reviewer: allow self-review OR logged-in user
     $reviewer_id = $_SESSION['user_id'] ?? $user_id;
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['com
         exit;
     }
 }
-
+*/
 
 // Fetch user info from database
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
@@ -98,7 +98,8 @@ foreach ($languages as $langName) {
 
 // Fetch reviews for this user
 $stmt = $pdo->prepare("
-    SELECT r.rating, r.comment, r.created_at, u.full_name AS reviewer_name
+SELECT r.id, r.reviewer_id, r.rating, r.comment, r.created_at,
+       u.full_name AS reviewer_name
     FROM reviews r
     JOIN users u ON r.reviewer_id = u.id
     WHERE r.reviewee_id = ?
@@ -382,7 +383,7 @@ $defaults = [
 
                     <!-- Individual reviews -->
                     <?php foreach ($reviews as $rev): ?>
-                        <div class="review">
+                        <div class="review" data-review-id="<?= $rev['id'] ?>">
                             <div class="review-header">
                                 <div class="reviewer-info">
                                     <p class="reviewer-name"><?= htmlspecialchars($rev['reviewer_name']) ?></p>
@@ -395,8 +396,11 @@ $defaults = [
                                 <?php endfor; ?>
                             </div>
                             <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
-                            <button class="edit-review-btn">Edit</button>
-                            <button class="delete-review-btn">Delete</button>
+                            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $rev['reviewer_id']): ?>
+                                <button class="edit-review-btn">Edit</button>
+                                <button class="delete-review-btn">Delete</button>
+                            <?php endif; ?>
+
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -502,9 +506,10 @@ $defaults = [
                     <div class="rating-text">Tap the stars to rate</div>
                 </div>
 
-                <form method="POST" class="review-form" id="reviewForm" action="user_profile.php?id=<?= $user_id ?>">
+                <form method="POST" class="review-form" id="reviewForm" action="/Monovent/add-review.php">
                     <textarea name="comment" class="review-textarea" required></textarea>
                     <input type="hidden" name="rating" id="ratingInput">
+                    <input type="hidden" name="reviewee_id" value="<?= $user_id ?>">
 
 
                     <div class="character-count">
@@ -516,7 +521,7 @@ $defaults = [
 
             <div class="review-actions">
                 <button class="cancel-review">Cancel</button>
-                <button type="submit" class="submit-review">Post Review</button>
+                <button type="button" class="submit-review">Post Review</button>
 
             </div>
 
@@ -681,6 +686,10 @@ $defaults = [
             // Remove the URL parameter
             window.history.replaceState({}, document.title, window.location.pathname + '?tab=experience');
         }
+    </script>
+
+    <script>
+        const profileUserId = <?= (int)$user_id ?>;
     </script>
     <script src="/Monovent/js/review-modal.js"></script>
     <script src="/Monovent/js/script2.js"></script>
