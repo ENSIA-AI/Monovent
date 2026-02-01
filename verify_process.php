@@ -1,20 +1,30 @@
 <?php
 session_start();
-require 'db.php';
+require_once __DIR__ . '/config/db.php';
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-     $input_code = $_POST['digit1'] . $_POST['digit2'] . $_POST['digit3'] . $_POST['digit4'] . $_POST['digit5'] . $_POST['digit6'];
-     if (!isset($_SESSION['signup_data'])) {
-        die("No signup data found. Please start the sign up process again.");
+    // Combine the 6 digits into one code
+    $input_code = $_POST['digit1'] . $_POST['digit2'] . $_POST['digit3'] . $_POST['digit4'] . $_POST['digit5'] . $_POST['digit6'];
+    
+    // Check if signup data exists in session
+    if (!isset($_SESSION['signup_data'])) {
+        die("No signup data found. Please start the signup process again.");
     }
+    
     $signup_data = $_SESSION['signup_data'];
-      if ($input_code == $signup_data['verification_code']) {
+    
+    // Verify the code
+    if ($input_code == $signup_data['verification_code']) {
+        // Hash the password
+        $password_hash = password_hash($signup_data['password'], PASSWORD_DEFAULT);
         
- $password_hash = password_hash($signup_data['password'], PASSWORD_DEFAULT);
-      $stmt = $pdo->prepare("
+        // Insert user into database
+        $stmt = $pdo->prepare("
             INSERT INTO users 
             (full_name, email, password_hash, phone, university, qualifications, date_of_birth, gender, skills)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
+        
         $stmt->execute([
             $signup_data['full_name'],
             $signup_data['email'],
@@ -26,14 +36,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $signup_data['gender'],
             $signup_data['skills']
         ]);
+        
+        // Set session variables
         $_SESSION['user_id'] = $pdo->lastInsertId();
         $_SESSION['full_name'] = $signup_data['full_name'];
-         unset($_SESSION['signup_data']);
-
-        header("Location: user_profile.php"); // إعادة التوجيه لصفحة المستخدم
+        
+        // Clear signup data
+        unset($_SESSION['signup_data']);
+        
+        // Redirect to user profile
+        header("Location: html/user_profile.html");
         exit();
     } else {
-        echo "Incorrect verification code!";
-          }
+        // Invalid code - redirect back with error
+        $_SESSION['verification_error'] = "Invalid verification code!";
+        header("Location: html/verificationCode.php");
+        exit();
+    }
 }
 ?>
