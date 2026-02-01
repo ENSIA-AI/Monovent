@@ -52,45 +52,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    try {
-        $pdo->beginTransaction();
+try {
+    $pdo->beginTransaction();
 
-        foreach ($selected_roles as $role_id) {
-            $role_id = (int)$role_id;
-            // Verify role belongs to this event
-            $stmt = $pdo->prepare("
-                SELECT 1 FROM event_roles 
-                WHERE event_id = ? AND role_id = ?
-            ");
-            $stmt->execute([$event_id, $role_id]);
-            if (!$stmt->fetch()) continue;
+    foreach ($selected_roles as $role_id) {
+        $role_id = (int)$role_id;
+        $stmt = $pdo->prepare("SELECT 1 FROM event_roles WHERE event_id = ? AND role_id = ?");
+        $stmt->execute([$event_id, $role_id]);
+        if (!$stmt->fetch()) continue;
 
-            // Insert application
-            $stmt = $pdo->prepare("
-                INSERT INTO applications (
-                    user_id, event_id, role_id,
-                    experience_description, motivation,
-                    attendance, comments, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
-            ");
-            $stmt->execute([
-                $user_id, $event_id, $role_id,
-                $experience, $motivation,
-                $attendance, $comment
-            ]);
-        }
+        // Insert application
+        $stmt = $pdo->prepare("
+            INSERT INTO applications (
+                user_id, event_id, role_id,
+                experience_description, motivation,
+                attendance, comments, status, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', NOW())
+        ");
+        $stmt->execute([
+            $user_id, $event_id, $role_id,
+            $experience, $motivation,
+            $attendance, $comment
+        ]);
+        $application_id = $pdo->lastInsertId();
 
-        $pdo->commit();
-        $_SESSION['success'] = "Application submitted!";
-        header("Location: index.php");
-        exit();
+        // Notify event creator
+        $stmt = $pdo->prepare("
+            SELECT full_name FROM users WHERE id = ?
+        ");
+        $stmt->execute([$user_id]);
+        $applicant_name = $stmt->fetchColumn() ?: 'A user';
 
-    } catch (Exception $e) {
-        $pdo->rollback();
-        $_SESSION['error'] = "Submission failed. Please try again.";
-        header("Location: joinevent.php?event_id=$event_id");
-        exit();
+        $stmt = $pdo->prepare("
+            INSERT INTO notifications (user_id, related_user_id, type, related_id, message)
+            VALUES (?, ?, 'application', ?, ?)
+        ");
+        $event_creator_id = $event['user_id'];
+        $message = "{$applicant_name} applied to your event \"{$event['name']}\".";
+        $stmt->execute([$event_creator_id, $user_id, $application_id, $message]);
     }
+
+    $pdo->commit();
+    $_SESSION['success'] = "Application submitted!";
+    header("Location: index.php");
+    exit();
+
+} catch (Exception $e) {
+    $pdo->rollback();
+    $_SESSION['error'] = "Submission failed. Please try again.";
+    header("Location: joinevent.php?event_id=$event_id");
+    exit();
 }
 ?>
 
@@ -115,7 +126,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.php">profile</a></li>
+                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="notifications.php">Notifications</a></li>
             </ul>
         </nav>
     </header>
