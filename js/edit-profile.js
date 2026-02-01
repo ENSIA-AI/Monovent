@@ -18,16 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
             this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
         });
     });
-    const deleteBtn = document.getElementById("deleteAccountBtn");
-
-    deleteBtn.addEventListener("click", () => {
-        const confirmed = confirm("Are you sure you want to delete your account? This action cannot be undone.");
-        if (confirmed) {
-            // Redirect to delete handler or call your delete function
-            alert("Account deleted!"); // Replace with actual delete logic
-            // window.location.href = "/Monovent/delete_account.php"; 
-        }
-    });
+   
 
 });
 
@@ -842,7 +833,7 @@ function saveProfileData() {
     }
 
     const formData = collectFormData();
-    localStorage.setItem('profileData', JSON.stringify(formData));
+    // localStorage.setItem('profileData', JSON.stringify(formData));
     console.log('Profile data saved:', formData);
 
     // CRITICAL FIX: Always save the current profile picture
@@ -890,30 +881,59 @@ function initFormInteractions() {
     if (uploadBtn) {
         uploadBtn.addEventListener('click', function (e) {
             e.preventDefault();
-            console.log('Save button clicked');
 
-            if (saveProfileData()) {
-                // Add loading animation
-                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
-                this.style.background = 'rgba(255, 255, 255, 0.3)';
-
-                // Simulate API call
-                setTimeout(() => {
-                    this.innerHTML = '<i class="fas fa-check"></i> Saved!';
-                    this.style.background = 'linear-gradient(45deg, #a8e6cf, #88d8b0)';
-
-                    // DOUBLE CHECK: Verify everything is saved before redirecting
-                    const savedData = localStorage.getItem('profileData');
-                    const savedPicture = localStorage.getItem('profilePicture');
-                    console.log('Before redirect - Data saved:', savedData ? 'YES' : 'NO');
-                    console.log('Before redirect - Picture saved:', savedPicture ? 'YES' : 'NO');
-
-                    setTimeout(() => {
-                        window.location.href = 'user_profile.html?updated=true';
-                    }, 1000);
-                }, 2000);
+            if (!validateForm()) {
+                showNotification('Please fix the errors before saving', 'error');
+                return;
             }
+
+            const formElement = document.getElementById('editProfileForm');
+            const formData = new FormData(formElement);
+
+            // Add dynamic data
+            const gender = document.querySelector('.gender-option.active')?.dataset.value;
+            formData.append('gender', gender);
+
+            // Skills
+            document.querySelectorAll('.skill-tag').forEach(tag => {
+                formData.append('skills[]', tag.textContent.replace('×', '').trim());
+            });
+
+            // Languages
+            document.querySelectorAll('.language-tag').forEach(tag => {
+                formData.append('languages[]', tag.textContent.replace('×', '').trim());
+            });
+
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            fetch('/Monovent/update-profile.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(res => res.json())
+                .then(data => {
+                    uploadBtn.disabled = false;
+
+                    if (data.status === 'success') {
+                        uploadBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+                        showNotification('Profile updated successfully', 'success');
+
+                        setTimeout(() => {
+                            window.location.href = 'user_profile.php';
+                        }, 800);
+                    } else {
+                        uploadBtn.innerHTML = 'Save Changes';
+                        showNotification(data.message || 'Update failed', 'error');
+                    }
+                })
+                .catch(() => {
+                    uploadBtn.disabled = false;
+                    uploadBtn.innerHTML = 'Save Changes';
+                    showNotification('Server error. Try again.', 'error');
+                });
         });
+
     }
 
     if (cancelBtn) {

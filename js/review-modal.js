@@ -1,3 +1,5 @@
+let editingReviewId = null;
+
 document.addEventListener('DOMContentLoaded', function () {
     const reviewModal = document.getElementById('reviewModal');
     const writeReviewBtn = document.querySelector('.review-btn');
@@ -87,28 +89,70 @@ document.addEventListener('DOMContentLoaded', function () {
         submitReviewBtn.disabled = !(hasText && hasRating);
     }
 
-    submitReviewBtn.addEventListener('click', function () {
+   submitReviewBtn.addEventListener('click', function () {
 
-    const rating = document.getElementById('ratingInput').value;
-    const comment = document.querySelector('.review-textarea').value.trim();
+    const rating = parseInt(ratingInput.value);
+    const comment = reviewTextarea.value.trim();
 
-    if (!rating) {
-        alert('Please select a rating ⭐');
-        return;
-    }
+    if (!rating || !comment) return;
 
-    if (!comment) {
-        alert('Please write a comment ✍️');
-        return;
-    }
+    const isEdit = editingReviewId !== null;
+
+    const url = isEdit
+        ? '/Monovent/edit-review.php'
+        : '/Monovent/add-review.php';
+
+    const body = isEdit
+        ? `id=${editingReviewId}&rating=${rating}&comment=${encodeURIComponent(comment)}`
+        : `reviewee_id=${profileUserId}&rating=${rating}&comment=${encodeURIComponent(comment)}`;
 
     submitReviewBtn.disabled = true;
-    submitReviewBtn.textContent = '🌟 Publishing...';
+    submitReviewBtn.textContent = 'Saving...';
 
-    document.getElementById('reviewForm').submit();
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (!data.success) {
+            alert(data.message || 'Error');
+            submitReviewBtn.disabled = false;
+            return;
+        }
+
+        // Update review card
+        const reviewDiv = document.querySelector(
+            `.review[data-review-id="${editingReviewId}"]`
+        );
+
+        if (reviewDiv) {
+            reviewDiv.querySelector('.review-content').textContent = comment;
+            reviewDiv.querySelector('.review-rating').innerHTML =
+                '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        }
+
+        // Update average
+        document.querySelector('.average-rating h2').textContent =
+            data.average.toFixed(1);
+
+        document.querySelector('.rating-stars strong').textContent =
+            '★'.repeat(Math.round(data.average)) +
+            '☆'.repeat(5 - Math.round(data.average));
+
+        editingReviewId = null;
+        submitReviewBtn.textContent = 'Post Review';
+        submitReviewBtn.disabled = false;
+        closeModal();
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Network error');
+        submitReviewBtn.disabled = false;
+    });
 });
-
-
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && reviewModal.classList.contains('active')) {

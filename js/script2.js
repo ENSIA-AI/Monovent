@@ -153,11 +153,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // EDIT review (inline editing)
-    document.querySelectorAll('.edit-review-btn').forEach(button => {
+
+
+   /* document.querySelectorAll('.edit-review-btn').forEach(button => {
         button.addEventListener('click', function () {
             const reviewDiv = this.closest('.review');
             const reviewId = reviewDiv.getAttribute('data-review-id');
-            const reviewTextP = reviewDiv.querySelector('.review-text');
+            const reviewTextP = reviewDiv.querySelector('.review-content');
 
             // Replace <p> with <textarea> for editing
             const oldText = reviewTextP.textContent;
@@ -204,13 +206,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             }, { once: true }); // ensure handler runs only once
         });
-    });
+    }); */
 
 });
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    const submitBtn = document.getElementById('submitReviewBtn');
+   /* const submitBtn = document.getElementById('submitReviewBtn');
     if (!submitBtn) return;
 
     submitBtn.addEventListener('click', function () {
@@ -253,5 +255,35 @@ document.addEventListener('DOMContentLoaded', function () {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Post Review';
         });
+    });*/
+});
+document.querySelectorAll('.edit-review-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+
+        editingReviewId = btn.dataset.reviewId;
+
+        // Fill comment
+        const textarea = document.querySelector('.review-textarea');
+        textarea.value = btn.dataset.comment;
+
+        // Fill rating
+        const rating = Number(btn.dataset.rating);
+        document.getElementById('ratingInput').value = rating;
+
+        // Update stars
+        document.querySelectorAll('.star').forEach(star => {
+            star.classList.toggle('active', Number(star.dataset.rating) <= rating);
+            star.style.color =
+                Number(star.dataset.rating) <= rating ? '#FFD700' : 'rgba(255,255,255,0.2)';
+        });
+
+        // Change modal title
+        document.querySelector('.review-modal-header h2').textContent = 'Edit Your Review';
+
+        // Open modal
+        document.body.classList.add('modal-open');
+        const modal = document.getElementById('reviewModal');
+        modal.style.display = 'flex';
+        setTimeout(() => modal.classList.add('active'), 10);
     });
 });

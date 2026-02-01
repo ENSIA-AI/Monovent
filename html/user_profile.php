@@ -185,7 +185,7 @@ $defaults = [
                 <p style="color: #aaaaaa; font-size: 14px;"><?= htmlspecialchars($user['qualifications']) ?></p>
                 <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university"><?= htmlspecialchars($user['university']) ?>
                 </p>
-                <button onclick="location.href='edit-profile.html'">Edit</button>
+                <button onclick="location.href='/Monovent/html/edit-profile.php'">Edit</button>
             </div>
 
         </div>
@@ -397,7 +397,12 @@ $defaults = [
                             </div>
                             <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
                             <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $rev['reviewer_id']): ?>
-                                <button class="edit-review-btn">Edit</button>
+                                <button class="edit-review-btn"
+                                    data-review-id="<?= $rev['id'] ?>"
+                                    data-rating="<?= $rev['rating'] ?>"
+                                    data-comment="<?= htmlspecialchars($rev['comment'], ENT_QUOTES) ?>">
+                                    Edit
+                                </button>
                                 <button class="delete-review-btn">Delete</button>
                             <?php endif; ?>
 

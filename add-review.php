@@ -53,3 +53,10 @@ if ($success) {
     header("Location: /Monovent/html/user_profile.php?id=$reviewee_id&review=error");
     exit;
 }
+echo json_encode([
+    'success' => true,
+    'average' => $newAverage,
+    'review_id' => $reviewId ?? null
+]);
+exit;
+header('Content-Type: application/json');
