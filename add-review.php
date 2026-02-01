@@ -46,4 +46,10 @@ $success = $stmt->execute([
     $comment
 ]);
 
-echo $success ? 'success' : 'error';
+if ($success) {
+    header("Location: /Monovent/html/user_profile.php?id=$reviewee_id&review=success");
+    exit;
+} else {
+    header("Location: /Monovent/html/user_profile.php?id=$reviewee_id&review=error");
+    exit;
+}
