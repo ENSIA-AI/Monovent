@@ -72,7 +72,9 @@ if (!empty($user['date_of_birth'])) {
                     <div class="profile-photo-section animated-section">
                         <h3>Profile photo</h3>
                         <div class="profile-photo-preview" id="profilePhotoPreview">
-                            <img id="profileImage" src="/Monovent/img/photo_profile_main.jpg" alt="Profile Photo">
+                            <img id="profileImage"
+                                src="<?= htmlspecialchars($user['profile_photo'] ?? '/Monovent/img/photo_profile_main.jpg') ?>"
+                                alt="Profile Photo">
                             <div class="photo-overlay">
                                 <i class="fas fa-camera"></i>
                             </div>
