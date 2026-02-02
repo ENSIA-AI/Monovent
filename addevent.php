@@ -3,7 +3,7 @@ require_once '../config/db.php';
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: /Monovent/html/signin.php");
     exit();
 }
 $user_id = $_SESSION['user_id'];

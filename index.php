@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -77,7 +80,7 @@
         <div class="eventlist">
             <div>
                 <h1>EXPLORE EVENTS</h1>
-                <a href="/addevent.php" >Add your event</a>
+                <a href="/Monovent/addevent.php" >Add your event</a>
             </div>
 
             

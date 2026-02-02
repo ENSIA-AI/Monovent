@@ -63,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
         typeInput.name = 'roles[][type]';
         typeInput.value = selectedType.value;
         typeInput.className = 'role-hidden';
-…
         form.appendChild(nameInput);
         form.appendChild(descInput);
         form.appendChild(typeInput);
