@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Monovent/css/style.css"> 
+    <link rel="stylesheet" href="/Monovent/css/edit-history.css"> 
+    <title>Modify Event</title>
+</head>
+<body>
+    <header>
+        <h1>MONOVENT</h1>
+        <nav>
+            <ul>
+                <li><a href="/Monovent/index.php#home">Home</a></li>
+                <li><a href="/Monovent/index.php#ourservices">Services</a></li>
+                <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
+                <li><a href="/Monovent/index.php#aboutus">About</a></li>
+                <li><a href="/Monovent/index.php#contact">Contact</a></li>
+                <li><a href="/Monovent/html/user_profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <form id="event-form" action="/Monovent/php/edit-event.php" method="POST" enctype="multipart/form-data">
+            <!-- Event Name -->
+            <div>
+                <label for="event-name">Event Name:</label>
+                <input type="text" id="event-name" name="event_name" required>
+            </div>
+
+            <!-- Event Image -->
+            <div>
+                <label for="event-image">Event Image:</label>
+                <input type="file" id="event-image" name="event_image" accept="image/*">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="event-description">Description:</label>
+                <textarea id="event-description" name="event_description" required></textarea>
+            </div>
+
+            <!-- Date, Time, Location -->
+            <div>
+                <label for="event-date">Date:</label>
+                <input type="date" id="event-date" name="event_date" required>
+
+                <label for="event-time">Time:</label>
+                <input type="time" id="event-time" name="event_time" required>
+
+                <label for="event-location">Location:</label>
+                <input type="text" id="event-location" name="event_location" required>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <label for="contact-email">Email:</label>
+                <input type="email" id="contact-email" name="contact_email" required>
+
+                <label for="contact-phone">Phone:</label>
+                <input type="tel" id="contact-phone" name="contact_phone" required>
+
+                <label for="contact-linkedin">LinkedIn:</label>
+                <input type="url" id="contact-linkedin" name="contact_linkedin">
+
+                <label for="contact-instagram">Instagram:</label>
+                <input type="url" id="contact-instagram" name="contact_instagram">
+            </div>
+
+            <div>
+                <button type="submit" name="save" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='/Monovent/index.php';">Cancel</button>
+                <button type="submit" name="delete" class="btn btn-danger">Delete Event</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/Monovent/js/edit-history.js"></script>
+</body>
+</html>

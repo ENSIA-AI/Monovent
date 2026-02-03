@@ -1,97 +1,92 @@
 <?php
-require_once "../config/db.php";
+// edit-event.php
+require_once "../config/db.php"; // make sure this connects $pdo
 
-/* ========= GET EVENT ========= */
-if (!isset($_GET['id'])) {
-    die("Event ID missing");
+// Function to sanitize input
+function clean($data) {
+    return htmlspecialchars(trim($data));
 }
 
-$event_id = (int) $_GET['id'];
-
-$stmt = $pdo->prepare("SELECT * FROM events WHERE id = ?");
-$stmt->execute([$event_id]);
-$event = $stmt->fetch();
-
-if (!$event) {
-    die("Event not found");
+// Handle Delete
+if (isset($_POST['delete'])) {
+    $event_id = (int) ($_POST['event_id'] ?? 0);
+    if ($event_id > 0) {
+        $stmt = $pdo->prepare("DELETE FROM events WHERE id = ?");
+        if ($stmt->execute([$event_id])) {
+            header("Location: /Monovent/index.php?msg=deleted");
+            exit;
+        } else {
+            die("Error deleting event.");
+        }
+    }
 }
 
-$rolesStmt = $pdo->prepare("SELECT * FROM roles WHERE event_id = ?");
-$rolesStmt->execute([$event_id]);
-$roles = $rolesStmt->fetchAll();
+// Handle Save / Update
+if (isset($_POST['save'])) {
 
-/* ========= UPDATE EVENT ========= */
-$errors = [];
+    // Validate inputs
+    $name = clean($_POST['event_name'] ?? '');
+    $description = clean($_POST['event_description'] ?? '');
+    $date = $_POST['event_date'] ?? '';
+    $time = $_POST['event_time'] ?? '';
+    $location = clean($_POST['event_location'] ?? '');
+    $email = clean($_POST['contact_email'] ?? '');
+    $phone = clean($_POST['contact_phone'] ?? '');
+    $linkedin = clean($_POST['contact_linkedin'] ?? '');
+    $instagram = clean($_POST['contact_instagram'] ?? '');
+    $event_id = (int) ($_POST['event_id'] ?? 0);
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $errors = [];
 
-    function clean($v) {
-        return htmlspecialchars(trim($v));
+    if (empty($name)) $errors[] = "Event name is required.";
+    if (empty($description)) $errors[] = "Description is required.";
+    if (empty($date)) $errors[] = "Date is required.";
+    if (empty($time)) $errors[] = "Time is required.";
+    if (empty($location)) $errors[] = "Location is required.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email.";
+    if (empty($phone)) $errors[] = "Phone is required.";
+
+    // Handle image upload
+    $image_path = null;
+    if (isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK) {
+        $ext = pathinfo($_FILES['event_image']['name'], PATHINFO_EXTENSION);
+        $allowed = ['jpg', 'jpeg', 'png', 'gif'];
+        if (!in_array(strtolower($ext), $allowed)) {
+            $errors[] = "Invalid image type. Only JPG, PNG, GIF allowed.";
+        } else {
+            $image_name = uniqid('event_') . "." . $ext;
+            $destination = "../uploads/events/" . $image_name;
+            if (!move_uploaded_file($_FILES['event_image']['tmp_name'], $destination)) {
+                $errors[] = "Failed to upload image.";
+            } else {
+                $image_path = "uploads/events/" . $image_name;
+            }
+        }
     }
 
-    $name        = clean($_POST["Eventname"]);
-    $desc        = clean($_POST["Eventdiscription"]);
-    $time        = $_POST["Eventtime"];
-    $date        = $_POST["Eventdate"];
-    $location    = clean($_POST["Eventlocation"]);
-    $email       = clean($_POST["email"]);
-    $phone       = clean($_POST["phone"]);
-    $linkedin    = clean($_POST["linkedin"]);
-    $instagram   = clean($_POST["Instagram"]);
-
-    /* ===== VALIDATION (PHP ONLY) ===== */
-    if (strlen($name) < 3) $errors[] = "Event name too short";
-    if (strlen($desc) < 10) $errors[] = "Description too short";
-    if ($date < date("Y-m-d")) $errors[] = "Invalid date";
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email";
-    if (!preg_match("/^0[5-7][0-9]{8}$/", $phone)) $errors[] = "Invalid phone";
-
-    if (empty($_POST["roles"]["name"])) {
-        $errors[] = "At least one role required";
-    }
-
-    if (empty($errors)) {
-
-        /* ===== IMAGE ===== */
-        $imageName = $event["image"];
-        if (!empty($_FILES["eventimage"]["name"])) {
-            $imageName = time() . "_" . $_FILES["eventimage"]["name"];
-            move_uploaded_file(
-                $_FILES["eventimage"]["tmp_name"],
-                "../uploads/" . $imageName
-            );
-        }
-
-        /* ===== UPDATE EVENT ===== */
-        $stmt = $pdo->prepare("
-            UPDATE events SET
-            name=?, description=?, event_time=?, event_date=?,
-            location=?, image=?, email=?, phone=?, linkedin=?, instagram=?
-            WHERE id=?
-        ");
-
-        $stmt->execute([
-            $name, $desc, $time, $date,
-            $location, $imageName,
-            $email, $phone, $linkedin, $instagram,
-            $event_id
-        ]);
-
-        /* ===== UPDATE ROLES ===== */
-        $pdo->prepare("DELETE FROM roles WHERE event_id=?")->execute([$event_id]);
-
-        foreach ($_POST["roles"]["name"] as $i => $rname) {
-            $rdesc = $_POST["roles"]["description"][$i];
-            $rtype = $_POST["roles"]["type"][$i];
-
-            $pdo->prepare("
-                INSERT INTO roles(event_id, role_name, role_description, role_type)
-                VALUES (?, ?, ?, ?)
-            ")->execute([$event_id, clean($rname), clean($rdesc), $rtype]);
-        }
-
-        header("Location: events.php?updated=1");
+    if (!empty($errors)) {
+        foreach ($errors as $e) echo "<p style='color:red;'>$e</p>";
         exit;
     }
+
+    // Update event in DB
+    $sql = "UPDATE events SET name=?, description=?, date=?, time=?, location=?, contact_email=?, contact_phone=?, contact_linkedin=?, contact_instagram=?";
+
+    $params = [$name, $description, $date, $time, $location, $email, $phone, $linkedin, $instagram];
+
+    if ($image_path) {
+        $sql .= ", image=?";
+        $params[] = $image_path;
+    }
+
+    $sql .= " WHERE id=?";
+    $params[] = $event_id;
+
+    $stmt = $pdo->prepare($sql);
+    if ($stmt->execute($params)) {
+        header("Location: /Monovent/index.php?msg=updated");
+        exit;
+    } else {
+        die("Error updating event.");
+    }
 }
-?>
