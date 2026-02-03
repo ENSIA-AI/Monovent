@@ -1,5 +1,5 @@
 <?php
-require_once '../config/db.php';
+require_once 'config/db.php';  // ✅ NOT '../config/db.php'
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -10,6 +10,9 @@ $user_id = $_SESSION['user_id'];
 
 $errors = [];
 $image_path_for_db = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // validation + database insert
 
 $Eventname = trim($_POST['Eventname']);
 $Eventdisc = trim($_POST['Eventdiscription']);
@@ -24,21 +27,57 @@ $Instagram = trim($_POST['Instagram']);
 if(empty($Eventname) ||empty($Eventdisc) ||empty($Eventtime) ||empty($Eventdate) ||empty($Eventlocation) ||empty($email) ||empty($phone) ||empty($linkedin) ||empty($Instagram)){
     $errors[] = "you need to fill all the required information"; 
 }
+//if (strtotime($Eventdate) < strtotime(date('Y-m-d'))) {
+//    $errors[] = "Date cannot be in the past.";
+//}
+if (!empty($Eventdate) && strtotime($Eventdate) < strtotime(date('Y-m-d'))) {
+    $errors[] = "Date cannot be in the past.";
+}
+//if (!preg_match('/^0[5-7][0-9]{8}$/', $phone)) {
+//    $errors[] = "Invalid phone number.";
+//}
+if (!empty($phone) && !preg_match('/^0[5-7][0-9]{8}$/', $phone)) {
+    $errors[] = "Invalid phone number.";
+}
 
+
+//////////
+//if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+//    echo '<pre>';
+//    var_dump($_POST['roles']);
+//    exit;
+//}
+
+/////////////////////////
+
+
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $addedroles = $_POST['roles'] ?? [];
 if (empty($addedroles) || !is_array($addedroles)) {
     $errors[] = "At least one role is required.";
 } else {
+    /*
+foreach ($addedroles as $role) {
+    var_dump($role);
+}
+exit;
+*/
+
+
     foreach ($addedroles as $role) {
         $name = trim($role['name'] ?? '');
         $desc = trim($role['description'] ?? '');
-        $type = $role['type'] ?? '';
+        $type = $role['role-type'] ?? '';
 
-        if (empty($name) || empty($desc) || !in_array($type, ['paid', 'volunteer'])) {
+        if (empty($name) || empty($desc) || !in_array($type, ['Paid', 'Volunteer'])) {
             $errors[] = "Each role must have a valid name, description, and type.";
             break;
         }
     }
+
+}
 }
 
 $image = $_FILES['eventimage'] ?? null;
@@ -55,9 +94,9 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
     $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
     if (!in_array($file_type, $allowed_types)) {
         $errors[] = "Only JPG, PNG, or GIF images allowed.";
-    }
-    elseif ($file_size > 5 * 1024 * 1024) {
-        $errors[] = "Image must be less than 5MB.";
+    //}
+    //elseif ($file_size > 5 * 1024 * 1024) {
+    //    $errors[] = "Image must be less than 5MB.";
     } else {
         $upload_dir = '../uploads/';
         if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
@@ -75,7 +114,7 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
 
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+    header("Location: addevent.php");
     exit();
 }
 
@@ -107,19 +146,18 @@ try{
         INSERT INTO roles (name, description, type, created_at)
         VALUES (?, ?, ?, NOW())
         ");
-        $stmt->execute([$role['name'], $role['description'], $role['type']]);
+        $stmt->execute([$role['name'], $role['description'], $role['role-type']]);
         $role_id = $pdo->lastInsertId();
 
         // Link role to event
         $stmt = $pdo->prepare("
             INSERT INTO event_roles (event_id, role_id, created_at)
-            VALUES (?, ?, NOW())
-…       ");
+            VALUES (?, ?, NOW())     ");
         $stmt->execute([$event_id, $role_id]);
     }
 
     $_SESSION['success'] = "Event created successfully!";
-    header("Location: ../index.php");
+    header("Location: index.php");
     exit();
 
 } catch (Exception $e){
@@ -128,5 +166,154 @@ try{
     header("Location: " . ($_SERVER['HTTP_REFERER'] ?? '../addevent.php'));
     exit();
 }
+}
 
 ?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event</title>
+    <link rel="stylesheet" href="/Monovent/css/add.css">
+</head>
+
+<body>
+
+
+
+    <header>
+        <h1>MONOVENT</h1>
+        <nav>
+            <ul>
+                <li><a href="/Monovent/index.php#home">Home</a></li>
+                <li><a href="/Monovent/index.php#ourservices">Services</a></li>
+                <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
+                <li><a href="/Monovent/index.php#aboutus">About</a></li>
+                <li><a href="/Monovent/index.php#contact">Contact</a></li>
+                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="notifications.php">Notifications</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="addevent">
+        <h1>Add your event</h1>
+        <form id="addeventform" method="post" enctype="multipart/form-data">
+            <div>
+                <label for="Eventname">Event name</label>
+                <input type="text" id="Eventname" name="Eventname" maxlength="50">
+            </div>
+            <div>
+                <label for="Eventdiscription">Event discription</label>
+                <textarea id="Eventdiscription" name="Eventdiscription" ></textarea>
+            </div>
+            <div>
+                <label for="Eventtime">Event time</label>
+                <input type="time" id="Eventtime" name="Eventtime">
+            </div>
+            <div>
+                <label for="Eventdate">Event date</label>
+                <input type="date" id="Eventdate" name="Eventdate">
+            </div>
+            <div>
+                <label for="Eventlocation">Event location</label>
+                <input type="url" id="Eventlocation" name="Eventlocation">
+            </div>
+            <div>
+                <label for="addrole-btn">Add roles</label>
+                <button type="button" id="addrole-btn" name="addrole-btn">+</button>
+                <div id="addrole" name="addrole">
+                    <p>Roles</p>
+                    <!--
+                    <div class="role-card" data-id="newRole.id">
+                    <p>Role Name</p>
+                    <button type="button" class="remove-role">x</button>
+                    </div>
+                    -->
+                </div>
+            </div>
+            <div>
+                <label for="eventimage">Event image</label>
+                <input type="file" id="eventimage" name="eventimage" accept="image/*">
+            </div>
+            <div>
+                <label for="email">email</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div>
+                <label for="phone">phone</label>
+                <input type="text" id="phone" name="phone">
+            </div>
+            <div>
+                <label for="linkedin">linkedin</label>
+                <input type="url" id="linkedin" name="linkedin">
+            </div>
+            <div>
+                <label for="Instagram">Instagram</label>
+                <input type="url" id="Instagram" name="Instagram">
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="submit" id="submit-main" name="submit-main">Submit</button>
+                <button type="button" id="cancel-main" name="cancel-main" class="cancel">Cancel</button>
+                <small></small>
+            </div>
+        </form>
+    </section>
+
+
+    <!-- it  appears when the user click on + button -->
+
+    <div id="addrole-popup" name="addrole-popup" class="rolebox-popup">
+        <h2>Add role</h2>
+
+        <div class="rolecontent">
+            
+            <label>role name</label>
+            <input type="text" id="rolename" name="name">
+
+            <label>role description</label>
+            <textarea id="roledescription" name="description"></textarea>
+
+            <div class="paiment">
+                <label>
+                    <input type="radio" name="role-type" value="Paid">
+                    Paid
+                </label>
+
+                <label>
+                    <input type="radio" name="role-type" value="Volunteer">
+                    Volunteer
+                </label>
+            </div>
+
+            <div class="popup-buttons">
+                <button type="button" id="saverole" name="saverole" class="submit">add</button>
+                <button type="button" id="cancelrole" name="cancelrole" class="cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+<?php if (!empty($_SESSION['errors'])): ?>
+    <div style="color: red; text-align: center; margin: 10px;">
+        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
+    </div>
+    <?php unset($_SESSION['errors']); ?>
+<?php endif; ?>
+
+
+
+    <footer>
+        <p>&copy; 2025 Monovent. All rights reserved.</p>
+    </footer>
+    <script src="/Monovent/js/add2.js"></script>
+</body>
+
+
+</html>
