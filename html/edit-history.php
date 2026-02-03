@@ -23,6 +23,7 @@ if ($event_id) {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/Monovent/css/style.css">
+    <link rel="stylesheet" href="/Monovent/css/edit-history.css">
     <title>Edit Event</title>
 </head>
 <body>
