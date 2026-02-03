@@ -23,7 +23,7 @@ if ($event_id) {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/Monovent/css/style.css">
-    <link rel="stylesheet" href="/Monovent/css/edit-history.css">
+     <link rel="stylesheet" href="/Monovent/css/edit-history.css">
     <title>Edit Event</title>
 </head>
 <body>
@@ -39,7 +39,7 @@ if ($event_id) {
     </ul>
 <?php endif; ?>
 
-<form action="/Monovent/php/edit-event.php" method="POST" enctype="multipart/form-data">
+<form action="/Monovent/html/edit-history.php" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($event_id); ?>">
 
     <p>
