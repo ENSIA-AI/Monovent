@@ -145,7 +145,6 @@ $defaults = [
 
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -204,10 +203,11 @@ $defaults = [
                 </div>
 
                 <div class="details">
-                    <p data-field="availability"><?= htmlspecialchars($user['availability']) ?></p>
-                    <p data-field="age"><?= $age ?></p>
-                    <p data-field="location"><?= htmlspecialchars($user['location']) ?></p>
-                    <p data-field="experience"><?= htmlspecialchars($user['years_of_experience']) ?></p>
+                    <p data-field="availability"><?= htmlspecialchars($user['availability'] ?? '-') ?></p>
+                    <p data-field="age"><?= $age ?? '-' ?> </p>
+                    <p data-field="location"><?= htmlspecialchars($user['location'] ?? '-') ?></p>
+                    <p data-field="experience"><?= htmlspecialchars($user['years_of_experience'] ?? '-') ?></p>
+
                 </div>
             </div>
 
