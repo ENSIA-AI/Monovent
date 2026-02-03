@@ -20,12 +20,13 @@ $about = $_POST['about'] ?? null;
 $university = $_POST['university'] ?? null;
 $qualifications = $_POST['qualifications'] ?? null;
 
-$github = $_POST['github_url'] ?? null;
-$twitter = $_POST['twit_url'] ?? null;
-$instagram = $_POST['instagram_url'] ?? null;
-$linkedin = $_POST['linkedin_url'] ?? null;
-$facebook = $_POST['fb_url'] ?? null;
-$pinterest = $_POST['pin_url'] ?? null;
+$github = $_POST['github'] ?? null;
+$twitter = $_POST['twitter'] ?? null;
+$instagram = $_POST['instagram'] ?? null;
+$linkedin = $_POST['linkedin'] ?? null;
+$facebook = $_POST['facebook'] ?? null;
+$pinterest = $_POST['pinterest'] ?? null;
+
 /* IMAGE UPLOAD */
 $profilePicturePath = null;
 

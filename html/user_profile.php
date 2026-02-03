@@ -144,10 +144,6 @@ $defaults = [
 
 
 ?>
-<?php
-var_dump($user['availability'], $age, $user['location'], $user['years_of_experience']);
-?>
-
 
 <!DOCTYPE html>
 <html lang="en">
