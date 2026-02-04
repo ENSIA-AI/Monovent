@@ -3,7 +3,7 @@ require_once 'config/db.php';
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: signup.html");
+    header("Location: signup.php");
     exit();
 }
 $user_id = $_SESSION['user_id'];
