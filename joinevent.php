@@ -28,7 +28,7 @@ $roles = $stmt->fetchAll();
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!isset($_SESSION['user_id'])) {
-        header("Location: login.php");
+        header("Location: /Monovent/html/signin.php");
         exit();
     }
     $user_id = $_SESSION['user_id'];
@@ -51,6 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: joinevent.php?event_id=$event_id");
         exit();
     }
+
+
 
 try {
     $pdo->beginTransaction();
@@ -94,7 +96,7 @@ try {
 
     $pdo->commit();
     $_SESSION['success'] = "Application submitted!";
-    header("Location: index.php");
+    header("Location: /Monovent/index.php#exploreevent");
     exit();
 
 } catch (Exception $e) {
@@ -102,6 +104,7 @@ try {
     $_SESSION['error'] = "Submission failed. Please try again.";
     header("Location: joinevent.php?event_id=$event_id");
     exit();
+}
 }
 ?>
 
@@ -134,20 +137,7 @@ try {
 
     <section id="joinevent">
         <h1>Join Event</h1>
-        <?php if (!empty($_SESSION['error'])): ?>
-        <div style="color: red; margin-bottom: 15px;">
-        <?= htmlspecialchars($_SESSION['error']) ?>
-        </div>
-    
-        <?php unset($_SESSION['error']); ?>
-        <?php endif; ?>
 
-        <?php if (!empty($_SESSION['success'])): ?>
-        <div style="color: green; margin-bottom: 15px;">
-        <?= htmlspecialchars($_SESSION['success']) ?>
-        </div>
-        <?php unset($_SESSION['success']); ?>
-        <?php endif; ?>
 
 
         <form id="joineventform" name="joineveventform" method="post" action="">
@@ -180,7 +170,6 @@ try {
                     <?php endif; ?>
 
                 <!--
-                ADDED BY JS
                 <label>
                     <input type="checkbox" name="role" value="" id="">
                 </label>
@@ -215,6 +204,21 @@ try {
 
         </form>
     </section>
+
+            <?php if (!empty($_SESSION['error'])): ?>
+        <div style="color: red; margin-bottom: 15px;">
+        <?= htmlspecialchars($_SESSION['error']) ?>
+        </div>
+    
+        <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+
+        <?php if (!empty($_SESSION['success'])): ?>
+        <div style="color: green; margin-bottom: 15px;">
+        <?= htmlspecialchars($_SESSION['success']) ?>
+        </div>
+        <?php unset($_SESSION['success']); ?>
+        <?php endif; ?>
 
 
     <footer>

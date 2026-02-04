@@ -34,7 +34,7 @@ forgotForm2.addEventListener("submit", function(e) {
         } else if (passwordInput.value.length < 6) {
             showError(passwordInput, "Password must be at least 6 characters.");
         } else {
-            window.location.href = 'verificationCode.html';
+            window.location.href = '/Monovent/html/reset_password.php';
         }
     });
 
