@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'config/pdo.php';
+require 'config/db.php';
 
 if (!isset($_SESSION['user_id'])) {
     echo json_encode(['status' => 'error']);
@@ -8,6 +8,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $userId = $_SESSION['user_id'];
+header('Content-Type: application/json');
 
 $fullName = $_POST['full_name'] ?? null;
 $phone = $_POST['phone'] ?? null;
@@ -70,7 +71,7 @@ $params = [
 ];
 
 if ($profilePicturePath) {
-    $sql .= ", profile_picture=?";
+    $sql .= ", profile_photo=?";
     $params[] = $profilePicturePath;
 }
 
@@ -81,3 +82,19 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 
 echo json_encode(['status' => 'success']);
+
+if(isset($_POST['skills'])){
+    $skills = json_decode($_POST['skills'], true);
+    $pdo->prepare("DELETE FROM user_skills WHERE user_id=?")->execute([$userId]);
+    foreach($skills as $skill_id){
+        $pdo->prepare("INSERT INTO user_skills(user_id, skill_id) VALUES(?,?)")->execute([$userId, $skill_id]);
+    }
+}
+
+if(isset($_POST['languages'])){
+    $languages = json_decode($_POST['languages'], true);
+    $pdo->prepare("DELETE FROM user_languages WHERE user_id=?")->execute([$userId]);
+    foreach($languages as $lang_id){
+        $pdo->prepare("INSERT INTO user_languages(user_id, language_id) VALUES(?,?)")->execute([$userId, $lang_id]);
+    }
+}

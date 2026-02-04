@@ -25,6 +25,159 @@ $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $stmt->execute([$userId]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
+// Handle form submission
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Collect POST data
+    $fullName = trim($_POST['full_name'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $dob = trim($_POST['date_of_birth'] ?? '');
+    $gender = $_POST['gender'] ?? '';
+    $availability = $_POST['availability'] ?? '';
+    $age = trim($_POST['age'] ?? '');
+    $location = trim($_POST['location'] ?? '');
+    $experience = trim($_POST['years_of_experience'] ?? '');
+    $about = trim($_POST['about'] ?? '');
+    $skills = $_POST['skills'] ?? [];
+    $university = trim($_POST['university'] ?? '');
+    $qualifications = trim($_POST['qualifications'] ?? '');
+    $github = trim($_POST['github'] ?? '');
+    $twitter = trim($_POST['twitter'] ?? '');
+    $instagram = trim($_POST['instagram'] ?? '');
+    $linkedin = trim($_POST['linkedin'] ?? '');
+    $facebook = trim($_POST['facebook'] ?? '');
+    $pinterest = trim($_POST['pinterest'] ?? '');
+    $languages = $_POST['languages'] ?? [];
+
+    // ======================
+    // Validations
+    // ======================
+
+    // Full Name
+    if (empty($fullName)) $errors[] = "Full name is required";
+
+    // Phone
+    if (empty($phone)) {
+        $errors[] = "Phone number is required";
+    } elseif (!preg_match('/^(05|06|07)\d{8}$/', $phone)) {
+        $errors[] = "Phone number must start with 05, 06, or 07 and contain exactly 10 digits";
+    }
+
+    // Email
+    if (empty($email)) {
+        $errors[] = "Email is required";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Invalid email address";
+    }
+
+    // Age
+    if (!is_numeric($age) || $age < 16 || $age > 120) {
+        $errors[] = "Age must be a number between 16 and 120";
+    }
+
+    // Date of Birth
+    if (!empty($dob)) {
+        $dobDate = DateTime::createFromFormat('Y-m-d', $dob);
+        $today = new DateTime();
+        $minDate = (new DateTime())->modify('-120 years');
+        $maxDate = (new DateTime())->modify('-16 years');
+
+        if (!$dobDate) {
+            $errors[] = "Invalid date of birth format";
+        } elseif ($dobDate > $today) {
+            $errors[] = "Date of birth cannot be in the future";
+        } elseif ($dobDate < $minDate) {
+            $errors[] = "Date of birth seems too far in the past";
+        } elseif ($dobDate > $maxDate) {
+            $errors[] = "You must be at least 16 years old";
+        }
+    }
+
+    // Experience
+    if (!empty($experience) && (!is_numeric($experience) || $experience < 0 || $experience > 60)) {
+        $errors[] = "Years experience must be a number between 0 and 60";
+    }
+
+    // URLs
+    $urlFields = [
+        'GitHub' => $github,
+        'Twitter' => $twitter,
+        'Instagram' => $instagram,
+        'LinkedIn' => $linkedin,
+        'Facebook' => $facebook,
+        'Pinterest' => $pinterest
+    ];
+    foreach ($urlFields as $name => $url) {
+        if (!empty($url) && !filter_var($url, FILTER_VALIDATE_URL)) {
+            $errors[] = "$name URL is invalid";
+        }
+    }
+
+    // If no errors, update database
+    if (empty($errors)) {
+        try {
+            // Update users table
+            $stmt = $pdo->prepare("
+                UPDATE users SET
+                    full_name = ?, phone = ?, email = ?, date_of_birth = ?, gender = ?,
+                    availability = ?, age = ?, location = ?, experience = ?, about = ?,
+                    university = ?, qualifications = ?, github = ?, twitter = ?, instagram = ?,
+                    linkedin = ?, facebook = ?, pinterest = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([
+                $fullName,
+                $phone,
+                $email,
+                $dob,
+                $gender,
+                $availability,
+                $age,
+                $location,
+                $experience,
+                $about,
+                $university,
+                $qualifications,
+                $github,
+                $twitter,
+                $instagram,
+                $linkedin,
+                $facebook,
+                $pinterest,
+                $userId
+            ]);
+
+            // Update skills
+            $pdo->prepare("DELETE FROM user_skills WHERE user_id = ?")->execute([$userId]);
+            $skillInsert = $pdo->prepare("INSERT INTO user_skills (user_id, skill_id) VALUES (?, ?)");
+            foreach ($skills as $skillId) {
+                $skillInsert->execute([$userId, $skillId]);
+            }
+
+            // Update languages
+            $pdo->prepare("DELETE FROM user_languages WHERE user_id = ?")->execute([$userId]);
+            $langInsert = $pdo->prepare("INSERT INTO user_languages (user_id, language_id) VALUES (?, ?)");
+            foreach ($languages as $langId) {
+                $langInsert->execute([$userId, $langId]);
+            }
+
+            // Return success for AJAX
+            echo json_encode(['status' => 'success', 'message' => 'Profile updated successfully']);
+            exit;
+        } catch (PDOException $e) {
+            echo json_encode(['status' => 'error', 'message' => 'Database error: ' . $e->getMessage()]);
+            exit;
+        }
+    } else {
+        // Return errors for AJAX
+        echo json_encode(['status' => 'error', 'message' => implode(', ', $errors)]);
+        exit;
+    }
+}
+
+
 // Calculate age if date of birth exists
 $age = null;
 if (!empty($user['date_of_birth'])) {
@@ -32,7 +185,46 @@ if (!empty($user['date_of_birth'])) {
     $today = new DateTime();
     $age = $today->diff($dob)->y;
 }
+// Fetch user skills
+$skillsStmt = $pdo->prepare("
+    SELECT s.id, s.name 
+    FROM skills s
+    JOIN user_skills us ON us.skill_id = s.id
+    WHERE us.user_id = ?
+");
+$skillsStmt->execute([$userId]);
+$userSkills = $skillsStmt->fetchAll(PDO::FETCH_ASSOC);
 
+$all_languages = [
+    1 => ['name' => 'English', 'flag' => '🇬🇧'],
+    2 => ['name' => 'French',  'flag' => '🇫🇷'],
+    3 => ['name' => 'Arabic',  'flag' => '🇩🇿'],
+    4 => ['name' => 'Spanish', 'flag' => '🇪🇸'],
+    5 => ['name' => 'German',  'flag' => '🇩🇪'],
+    6 => ['name' => 'Italian', 'flag' => '🇮🇹'],
+    7 => ['name' => 'Portuguese', 'flag' => '🇵🇹'],
+    8 => ['name' => 'Chinese', 'flag' => '🇨🇳'],
+    9 => ['name' => 'Japanese', 'flag' => '🇯🇵'],
+    10 => ['name' => 'Russian', 'flag' => '🇷🇺']
+];
+// Fetch languages
+$stmt = $pdo->prepare("
+    SELECT l.name 
+    FROM languages l
+    JOIN user_languages ul ON l.id = ul.language_id
+    WHERE ul.user_id = ?
+");
+$stmt->execute([$userId]);
+$languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+$user_language_ids = [];
+foreach ($languages as $langName) {
+    foreach ($all_languages as $id => $lang) {
+        if ($lang['name'] === $langName) {
+            $user_language_ids[] = $id;
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -64,7 +256,10 @@ if (!empty($user['date_of_birth'])) {
 
     <div class="edit-profile-container">
         <h1 class="page-title">Edit Profile</h1>
-        <form id="editProfileForm" enctype="multipart/form-data">
+        <form id="editProfileForm"
+            method="POST"
+            action="../update-profile.php"
+            enctype="multipart/form-data">
             <div class="edit-profile-grid">
                 <!-- LEFT COLUMN - Profile Photo + General Information -->
                 <div class="left-column">
@@ -109,8 +304,7 @@ if (!empty($user['date_of_birth'])) {
                                 <input type="number"
                                     id="ageInput"
                                     class="form-input"
-                                    value="<?= $age ?>"
-                                    readonly>
+                                    value="<?= $age ?>">
                             </div>
                             <div class="form-group">
                                 <label>Location</label>
@@ -167,13 +361,13 @@ if (!empty($user['date_of_birth'])) {
                             <div class="form-group">
                                 <label>Gender</label>
                                 <div class="gender-selection">
-                                    <div class="gender-option" data-value="male">
+                                    <div class="gender-option" data-value="Male">
                                         <div class="gender-icon">
                                             <i class="fas fa-mars"></i>
                                         </div>
                                         <span>Male</span>
                                     </div>
-                                    <div class="gender-option active" data-value="female">
+                                    <div class="gender-option active" data-value="Female">
                                         <div class="gender-icon">
                                             <i class="fas fa-venus"></i>
                                         </div>
@@ -181,6 +375,7 @@ if (!empty($user['date_of_birth'])) {
                                     </div>
                                 </div>
                             </div>
+                            <input type="hidden" name="gender" id="genderInput">
                         </div>
                     </div>
 
@@ -194,89 +389,87 @@ if (!empty($user['date_of_birth'])) {
                     <div class="form-section no-border animated-section">
                         <h2>Skills</h2>
                         <div class="skills-container">
-                            <span class="skill-tag">UI <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">android <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">iOS <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Python <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Sketch <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">JavaScript <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">C# <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Illustrator <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Linux <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Databases <button class="remove-skill">×</button></span>
+                            <?php foreach ($userSkills as $skill): ?>
+                                <span class="skill-tag" data-id="<?= $skill['id'] ?>">
+                                    <?= htmlspecialchars($skill['name']) ?>
+                                    <button class="remove-skill">×</button>
+                                </span>
+                            <?php endforeach; ?>
+
                             <div class="add-skill-container">
                                 <input type="text" class="skill-input" placeholder="+ add new skill">
-                                <button class="add-skill-btn">Add</button>
+                                <button type="button" class="add-skill-btn">Add</button>
                             </div>
+
+                            <!-- Hidden inputs for form submission -->
+                            <div id="hidden-skills-inputs"></div>
                         </div>
                     </div>
+
 
                     <!-- Languages Section with Enhanced Dropdown -->
                     <div class="form-section no-border animated-section">
                         <h2>Languages</h2>
                         <div class="languages-container">
                             <div class="selected-languages">
-                                <span class="language-tag">
-                                    <span class="language-flag">🇸🇦</span> Arabic
-                                    <button class="remove-language">×</button>
-                                </span>
-                                <span class="language-tag">
-                                    <span class="language-flag">🇺🇸</span> English
-                                    <button class="remove-language">×</button>
-                                </span>
-                                <span class="language-tag">
-                                    <span class="language-flag">🇫🇷</span> French
-                                    <button class="remove-language">×</button>
-                                </span>
+                                <?php foreach ($user_language_ids as $lang_id): ?>
+                                    <span class="language-tag" data-id="<?= $lang_id ?>">
+                                        <span class="language-flag"><?= $all_languages[$lang_id]['flag'] ?></span>
+                                        <?= htmlspecialchars($all_languages[$lang_id]['name']) ?>
+                                        <button type="button" class="remove-language">×</button>
+                                        <input type="hidden" name="languages[]" value="<?= $lang_id ?>">
+                                    </span>
+                                <?php endforeach; ?>
                             </div>
+
                             <div class="add-language-container">
                                 <div class="language-search-container">
                                     <input type="text" class="language-search-input" placeholder="Search languages...">
                                     <i class="fas fa-search search-icon"></i>
                                 </div>
                                 <div class="language-dropdown">
-                                    <div class="language-option" data-value="arabic">
+                                    <div class="language-option" data-id="3">
                                         <span class="language-flag">🇸🇦</span>
                                         <span class="language-name">Arabic</span>
                                     </div>
-                                    <div class="language-option" data-value="english">
+                                    <div class="language-option" data-id="1">
                                         <span class="language-flag">🇺🇸</span>
                                         <span class="language-name">English</span>
                                     </div>
-                                    <div class="language-option" data-value="french">
+                                    <div class="language-option" data-id="2">
                                         <span class="language-flag">🇫🇷</span>
                                         <span class="language-name">French</span>
                                     </div>
-                                    <div class="language-option" data-value="spanish">
+                                    <div class="language-option" data-id="4">
                                         <span class="language-flag">🇪🇸</span>
                                         <span class="language-name">Spanish</span>
                                     </div>
-                                    <div class="language-option" data-value="german">
+                                    <div class="language-option" data-id="5">
                                         <span class="language-flag">🇩🇪</span>
                                         <span class="language-name">German</span>
                                     </div>
-                                    <div class="language-option" data-value="chinese">
+                                    <div class="language-option" data-id="8">
                                         <span class="language-flag">🇨🇳</span>
                                         <span class="language-name">Chinese</span>
                                     </div>
-                                    <div class="language-option" data-value="japanese">
+                                    <div class="language-option" data-id="9">
                                         <span class="language-flag">🇯🇵</span>
                                         <span class="language-name">Japanese</span>
                                     </div>
-                                    <div class="language-option" data-value="russian">
+                                    <div class="language-option" data-id="10">
                                         <span class="language-flag">🇷🇺</span>
                                         <span class="language-name">Russian</span>
                                     </div>
-                                    <div class="language-option" data-value="italian">
+                                    <div class="language-option" data-id="6">
                                         <span class="language-flag">🇮🇹</span>
                                         <span class="language-name">Italian</span>
                                     </div>
-                                    <div class="language-option" data-value="portuguese">
+                                    <div class="language-option" data-id="7">
                                         <span class="language-flag">🇵🇹</span>
                                         <span class="language-name">Portuguese</span>
                                     </div>
                                 </div>
-                                <button class="add-language-btn">
+                                <button type="button" class="add-language-btn">
                                     <i class="fas fa-plus"></i>
                                     Add Language
                                 </button>

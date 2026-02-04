@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'config/pdo.php';
+require 'config/db.php';
 
 if (!isset($_SESSION['user_id'])) {
     echo json_encode(['status' => 'error']);
