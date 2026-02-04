@@ -98,17 +98,40 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
     //elseif ($file_size > 5 * 1024 * 1024) {
     //    $errors[] = "Image must be less than 5MB.";
     } else {
-        $upload_dir = '../uploads/';
+            // ✅ ABSOLUTE filesystem path (inside htdocs)
+        $upload_dir = $_SERVER['DOCUMENT_ROOT'] . '/Monovent/img/';
+
+        if (!is_dir($upload_dir)) {
+        mkdir($upload_dir, 0777, true);
+        }
+
+        $new_filename = uniqid() . '_' . basename($filename);
+
+        // filesystem destination
+        $destination = $upload_dir . $new_filename;
+
+        if (move_uploaded_file($tmp_path, $destination)) {
+        // ✅ URL path saved to database
+        $image_path_for_db = '/Monovent/img/' . $new_filename;
+        } else {
+        $errors[] = "Failed to save image.";
+        }
+
+
+
+    /*
+        $upload_dir = '/Monovent/img/';
         if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
         
         $new_filename = uniqid() . '_' . basename($filename);
         $destination = $upload_dir . $new_filename;
 
         if (move_uploaded_file($tmp_path, $destination)) {
-            $image_path_for_db = 'uploads/' . $new_filename;
+            $image_path_for_db = '/Monovent/img/' . $new_filename;
         } else {
             $errors[] = "Failed to save image.";
         }
+            */
     }
 }
 

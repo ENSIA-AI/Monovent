@@ -55,7 +55,7 @@ $roles = $stmt->fetchAll();
             <div id="event-title">
                 <h1><?= htmlspecialchars($event['name']) ?></h1>
             </div>
-            <img class="eventimage" id="event-image" src="/Monovent/<?= htmlspecialchars($event['image_url']) ?>" alt="Event Image">
+            <img class="eventimage" id="event-image" src="<?= htmlspecialchars($event['image_url']) ?>" alt="Event Image">
             <p id="event-description"><?= htmlspecialchars($event['description']) ?></p>
 
             <div id="event-meta">

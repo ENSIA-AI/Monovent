@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reset Password - Monovent</title>
-  <link rel="stylesheet" href="reset_password.css" />
+  <link rel="stylesheet" href="/Monovent/css/reset_password.css" />
 </head>
 <body>
   <!-- ===== Decorative Background Elements ===== -->
@@ -45,7 +45,7 @@
   <!-- ===== Main Container ===== -->
   <div class="page-container">
     <!-- ===== Reset Password Form ===== -->
-    <form id="resetPasswordForm" class="resetPassword-form">
+    <form id="resetPasswordForm" class="resetPassword-form" method="POST" action="reset_password_process.php">
       
       <!-- ===== Header Section ===== -->
       <div class="form-header">

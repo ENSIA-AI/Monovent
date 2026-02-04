@@ -33,6 +33,46 @@ if (!empty($user['date_of_birth'])) {
     $age = $today->diff($dob)->y;
 }
 
+// Fetch user skills
+$skillsStmt = $pdo->prepare("
+    SELECT s.id, s.name 
+    FROM skills s
+    JOIN user_skills us ON us.skill_id = s.id
+    WHERE us.user_id = ?
+");
+$skillsStmt->execute([$userId]);
+$userSkills = $skillsStmt->fetchAll(PDO::FETCH_ASSOC);
+
+$all_languages = [
+    1 => ['name' => 'English', 'flag' => '🇬🇧'],
+    2 => ['name' => 'French',  'flag' => '🇫🇷'],
+    3 => ['name' => 'Arabic',  'flag' => '🇩🇿'],
+    4 => ['name' => 'Spanish', 'flag' => '🇪🇸'],
+    5 => ['name' => 'German',  'flag' => '🇩🇪'],
+    6 => ['name' => 'Italian', 'flag' => '🇮🇹'],
+    7 => ['name' => 'Portuguese', 'flag' => '🇵🇹'],
+    8 => ['name' => 'Chinese', 'flag' => '🇨🇳'],
+    9 => ['name' => 'Japanese', 'flag' => '🇯🇵'],
+    10 => ['name' => 'Russian', 'flag' => '🇷🇺']
+];
+// Fetch languages
+$stmt = $pdo->prepare("
+    SELECT l.name 
+    FROM languages l
+    JOIN user_languages ul ON l.id = ul.language_id
+    WHERE ul.user_id = ?
+");
+$stmt->execute([$userId]);
+$languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+$user_language_ids = [];
+foreach ($languages as $langName) {
+    foreach ($all_languages as $id => $lang) {
+        if ($lang['name'] === $langName) {
+            $user_language_ids[] = $id;
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -58,13 +98,15 @@ if (!empty($user['date_of_birth'])) {
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
                 <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/Monovent/notifications.php">Notifications</a></li>
+
             </ul>
         </nav>
     </header>
 
     <div class="edit-profile-container">
         <h1 class="page-title">Edit Profile</h1>
-        <form id="editProfileForm" enctype="multipart/form-data">
+        <form id="editProfileForm" method="POST" enctype="multipart/form-data">
             <div class="edit-profile-grid">
                 <!-- LEFT COLUMN - Profile Photo + General Information -->
                 <div class="left-column">
@@ -72,8 +114,9 @@ if (!empty($user['date_of_birth'])) {
                     <div class="profile-photo-section animated-section">
                         <h3>Profile photo</h3>
                         <div class="profile-photo-preview" id="profilePhotoPreview">
+                            <!-- Line ~40 in edit-profile.php -->
                             <img id="profileImage"
-                                src="<?= htmlspecialchars($user['profile_photo'] ?? '/Monovent/img/photo_profile_main.jpg') ?>"
+                                src="<?= htmlspecialchars('/Monovent/' . ($user['profile_photo'] ?? 'img/photo_profile_main.jpg')) ?>"
                                 alt="Profile Photo">
                             <div class="photo-overlay">
                                 <i class="fas fa-camera"></i>
@@ -96,11 +139,12 @@ if (!empty($user['date_of_birth'])) {
                                 <label>Availability</label>
                                 <div class="availability-container">
                                     <select class="form-input availability-select" name="availability">
-                                        <option>Full-time (40hr/wk)</option>
-                                        <option>Part-time (20hr/wk)</option>
-                                        <option>Freelance</option>
-                                        <option>Contract</option>
-                                        <option>Not available</option>
+                                        <option value="" <?= empty($user['availability']) ? 'selected' : '' ?>>-- Select Availability --</option>
+                                        <option value="full-time" <?= ($user['availability'] ?? '') == 'full-time' ? 'selected' : '' ?>>Full-time </option>
+                                        <option value="part-time" <?= ($user['availability'] ?? '') == 'part-time' ? 'selected' : '' ?>>Part-time</option>
+                                        <option value="Freelance" <?= ($user['availability'] ?? '') == 'Freelance' ? 'selected' : '' ?>>Freelance</option>
+                                        <option value="Contract" <?= ($user['availability'] ?? '') == 'Contract' ? 'selected' : '' ?>>Contract</option>
+                                        <option value="Not available" <?= ($user['availability'] ?? '') == 'Not available' ? 'selected' : '' ?>>Not available</option>
                                     </select>
                                 </div>
                             </div>
@@ -109,8 +153,7 @@ if (!empty($user['date_of_birth'])) {
                                 <input type="number"
                                     id="ageInput"
                                     class="form-input"
-                                    value="<?= $age ?>"
-                                    readonly>
+                                    value="<?= $age ?>">
                             </div>
                             <div class="form-group">
                                 <label>Location</label>
@@ -118,7 +161,10 @@ if (!empty($user['date_of_birth'])) {
                             </div>
                             <div class="form-group">
                                 <label>Years experience</label>
-                                <input type="number" value="<?= htmlspecialchars($user['years_of_experience'] ?? '') ?>" class="form-input" name="years_of_experience">
+                                <input type="number"
+                                    value="<?= htmlspecialchars($user['years_of_experience'] ?? '') ?>"
+                                    class="form-input"
+                                    name="years_of_experience">
                             </div>
                         </div>
                     </div>
@@ -167,13 +213,13 @@ if (!empty($user['date_of_birth'])) {
                             <div class="form-group">
                                 <label>Gender</label>
                                 <div class="gender-selection">
-                                    <div class="gender-option" data-value="male">
+                                    <div class="gender-option" data-value="Male">
                                         <div class="gender-icon">
                                             <i class="fas fa-mars"></i>
                                         </div>
                                         <span>Male</span>
                                     </div>
-                                    <div class="gender-option active" data-value="female">
+                                    <div class="gender-option active" data-value="Female">
                                         <div class="gender-icon">
                                             <i class="fas fa-venus"></i>
                                         </div>
@@ -181,6 +227,7 @@ if (!empty($user['date_of_birth'])) {
                                     </div>
                                 </div>
                             </div>
+                            <input type="hidden" name="gender" id="genderInput">
                         </div>
                     </div>
 
@@ -194,89 +241,87 @@ if (!empty($user['date_of_birth'])) {
                     <div class="form-section no-border animated-section">
                         <h2>Skills</h2>
                         <div class="skills-container">
-                            <span class="skill-tag">UI <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">android <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">iOS <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Python <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Sketch <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">JavaScript <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">C# <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Illustrator <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Linux <button class="remove-skill">×</button></span>
-                            <span class="skill-tag">Databases <button class="remove-skill">×</button></span>
+                            <?php foreach ($userSkills as $skill): ?>
+                                <span class="skill-tag" data-id="<?= $skill['id'] ?>">
+                                    <?= htmlspecialchars($skill['name']) ?>
+                                    <button class="remove-skill">×</button>
+                                </span>
+                            <?php endforeach; ?>
+
                             <div class="add-skill-container">
                                 <input type="text" class="skill-input" placeholder="+ add new skill">
-                                <button class="add-skill-btn">Add</button>
+                                <button type="button" class="add-skill-btn">Add</button>
                             </div>
+
+                            <!-- Hidden inputs for form submission -->
+                            <div id="hidden-skills-inputs"></div>
                         </div>
                     </div>
+
 
                     <!-- Languages Section with Enhanced Dropdown -->
                     <div class="form-section no-border animated-section">
                         <h2>Languages</h2>
                         <div class="languages-container">
                             <div class="selected-languages">
-                                <span class="language-tag">
-                                    <span class="language-flag">🇸🇦</span> Arabic
-                                    <button class="remove-language">×</button>
-                                </span>
-                                <span class="language-tag">
-                                    <span class="language-flag">🇺🇸</span> English
-                                    <button class="remove-language">×</button>
-                                </span>
-                                <span class="language-tag">
-                                    <span class="language-flag">🇫🇷</span> French
-                                    <button class="remove-language">×</button>
-                                </span>
+                                <?php foreach ($user_language_ids as $lang_id): ?>
+                                    <span class="language-tag" data-id="<?= $lang_id ?>">
+                                        <span class="language-flag"><?= $all_languages[$lang_id]['flag'] ?></span>
+                                        <?= htmlspecialchars($all_languages[$lang_id]['name']) ?>
+                                        <button type="button" class="remove-language">×</button>
+                                        <input type="hidden" name="languages[]" value="<?= $lang_id ?>">
+                                    </span>
+                                <?php endforeach; ?>
                             </div>
+
                             <div class="add-language-container">
                                 <div class="language-search-container">
                                     <input type="text" class="language-search-input" placeholder="Search languages...">
                                     <i class="fas fa-search search-icon"></i>
                                 </div>
                                 <div class="language-dropdown">
-                                    <div class="language-option" data-value="arabic">
+                                    <div class="language-option" data-id="3">
                                         <span class="language-flag">🇸🇦</span>
                                         <span class="language-name">Arabic</span>
                                     </div>
-                                    <div class="language-option" data-value="english">
+                                    <div class="language-option" data-id="1">
                                         <span class="language-flag">🇺🇸</span>
                                         <span class="language-name">English</span>
                                     </div>
-                                    <div class="language-option" data-value="french">
+                                    <div class="language-option" data-id="2">
                                         <span class="language-flag">🇫🇷</span>
                                         <span class="language-name">French</span>
                                     </div>
-                                    <div class="language-option" data-value="spanish">
+                                    <div class="language-option" data-id="4">
                                         <span class="language-flag">🇪🇸</span>
                                         <span class="language-name">Spanish</span>
                                     </div>
-                                    <div class="language-option" data-value="german">
+                                    <div class="language-option" data-id="5">
                                         <span class="language-flag">🇩🇪</span>
                                         <span class="language-name">German</span>
                                     </div>
-                                    <div class="language-option" data-value="chinese">
+                                    <div class="language-option" data-id="8">
                                         <span class="language-flag">🇨🇳</span>
                                         <span class="language-name">Chinese</span>
                                     </div>
-                                    <div class="language-option" data-value="japanese">
+                                    <div class="language-option" data-id="9">
                                         <span class="language-flag">🇯🇵</span>
                                         <span class="language-name">Japanese</span>
                                     </div>
-                                    <div class="language-option" data-value="russian">
+                                    <div class="language-option" data-id="10">
                                         <span class="language-flag">🇷🇺</span>
                                         <span class="language-name">Russian</span>
                                     </div>
-                                    <div class="language-option" data-value="italian">
+                                    <div class="language-option" data-id="6">
                                         <span class="language-flag">🇮🇹</span>
                                         <span class="language-name">Italian</span>
                                     </div>
-                                    <div class="language-option" data-value="portuguese">
+                                    <div class="language-option" data-id="7">
                                         <span class="language-flag">🇵🇹</span>
                                         <span class="language-name">Portuguese</span>
                                     </div>
                                 </div>
-                                <button class="add-language-btn">
+                                <button type="button" class="add-language-btn">
                                     <i class="fas fa-plus"></i>
                                     Add Language
                                 </button>
@@ -285,43 +330,42 @@ if (!empty($user['date_of_birth'])) {
                     </div>
 
                     <!-- Social Media Links Section -->
+                    <!-- Social Media Links Section -->
                     <div class="form-section no-border animated-section">
                         <h2>Social Media Links</h2>
                         <div class="form-grid double">
                             <div class="form-group">
                                 <label><i class="fab fa-github"></i> GitHub</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user[' github_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['github_url'] ?? '') ?>" class="form-input"
                                     name="github">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-twitter"></i> Twitter</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['twit_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['twit_url'] ?? '') ?>" class="form-input"
                                     name="twitter">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-instagram"></i> Instagram</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user[' instagram_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['instagram_url'] ?? '') ?>" class="form-input"
                                     name="instagram">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-linkedin"></i> LinkedIn</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['linkedin_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['linkedin_url'] ?? '') ?>" class="form-input"
                                     name="linkedin">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-facebook"></i> Facebook</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['fb_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['fb_url'] ?? '') ?>" class="form-input"
                                     name="facebook">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-pinterest"></i> Pinterest</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['pin_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['pin_url'] ?? '') ?>" class="form-input"
                                     name="pinterest">
                             </div>
                         </div>
                     </div>
-
-
                 </div>
 
             </div>

@@ -1,0 +1,180 @@
+<?php
+// edit-event.php
+require_once "../config/db.php"; // Make sure this file sets up $pdo (PDO connection)
+
+$errors = []; // initialize errors array
+
+// Get event ID from POST or GET
+$event_id = $_POST['event_id'] ?? $_GET['id'] ?? null;
+if (!$event_id) {
+    die("No event ID provided.");
+}
+
+// Fetch existing event
+$stmt = $pdo->prepare("SELECT * FROM events WHERE id = ?");
+$stmt->execute([$event_id]);
+$event = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$event) {
+    die("Event not found.");
+}
+
+// Handle Delete
+if (isset($_POST['delete'])) {
+    $stmt = $pdo->prepare("DELETE FROM events WHERE id = ?");
+    if ($stmt->execute([$event_id])) {
+        header("Location: /Monovent/index.php?msg=deleted");
+        exit;
+    } else {
+        die("Failed to delete event.");
+    }
+}
+
+// Handle Save / Update
+if (isset($_POST['save'])) {
+    // Clean inputs
+    $name = trim($_POST['event_name'] ?? '');
+    $description = trim($_POST['event_description'] ?? '');
+    $date = $_POST['event_date'] ?? '';
+    $time = $_POST['event_time'] ?? '';
+    $location = trim($_POST['event_location'] ?? '');
+    $email = trim($_POST['contact_email'] ?? '');
+    $phone = trim($_POST['contact_phone'] ?? '');
+    $linkedin = trim($_POST['contact_linkedin'] ?? '');
+    $instagram = trim($_POST['contact_instagram'] ?? '');
+
+    // Validate inputs
+    if (!$name) $errors[] = "Event name is required.";
+    if (!$description) $errors[] = "Description is required.";
+    if (!$date) $errors[] = "Date is required.";
+    if (!$time) $errors[] = "Time is required.";
+    if (!$location) $errors[] = "Location is required.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Valid email is required.";
+    if (!$phone) $errors[] = "Phone number is required.";
+
+    // Handle image upload
+    $image_path = $event['image']; // keep current image by default
+    if (isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK) {
+        $ext = pathinfo($_FILES['event_image']['name'], PATHINFO_EXTENSION);
+        $allowed = ['jpg','jpeg','png','gif'];
+        if (!in_array(strtolower($ext), $allowed)) {
+            $errors[] = "Only JPG, PNG, GIF images are allowed.";
+        } else {
+            $new_image_name = uniqid("event_") . "." . $ext;
+            $destination = "../uploads/events/" . $new_image_name;
+
+            if (!move_uploaded_file($_FILES['event_image']['tmp_name'], $destination)) {
+                $errors[] = "Failed to upload image.";
+            } else {
+                $image_path = "uploads/events/" . $new_image_name;
+            }
+        }
+    }
+
+    // If no errors, update DB
+    if (empty($errors)) {
+        $sql = "UPDATE events SET 
+                    name = ?, 
+                    description = ?, 
+                    date = ?, 
+                    time = ?, 
+                    location = ?, 
+                    contact_email = ?, 
+                    contact_phone = ?, 
+                    contact_linkedin = ?, 
+                    contact_instagram = ?, 
+                    image = ?
+                WHERE id = ?";
+        $stmt = $pdo->prepare($sql);
+        $params = [$name, $description, $date, $time, $location, $email, $phone, $linkedin, $instagram, $image_path, $event_id];
+
+        if ($stmt->execute($params)) {
+            header("Location: /Monovent/html/edit-history.php?id={$event_id}&msg=updated");
+            exit;
+        } else {
+            $errors[] = "Failed to update event.";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/Monovent/css/style.css">
+ <link rel="stylesheet" href="/Monovent/css/edit-history.css">
+<title>Edit Event</title>
+</head>
+<body>
+<h1>Edit Event</h1>
+
+<?php if (!empty($errors)): ?>
+    <ul style="color:red;">
+        <?php foreach($errors as $err): ?>
+            <li><?php echo htmlspecialchars($err); ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+
+<form action="edit-event.php" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($event_id); ?>">
+
+    <p>
+        <label>Event Name:</label><br>
+        <input type="text" name="event_name" value="<?php echo htmlspecialchars($event['name']); ?>" required>
+    </p>
+
+    <p>
+        <label>Description:</label><br>
+        <textarea name="event_description" required><?php echo htmlspecialchars($event['description']); ?></textarea>
+    </p>
+
+    <p>
+        <label>Date:</label><br>
+        <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date']); ?>" required>
+    </p>
+
+    <p>
+        <label>Time:</label><br>
+        <input type="time" name="event_time" value="<?php echo htmlspecialchars($event['time']); ?>" required>
+    </p>
+
+    <p>
+        <label>Location:</label><br>
+        <input type="text" name="event_location" value="<?php echo htmlspecialchars($event['location']); ?>" required>
+    </p>
+
+    <p>
+        <label>Image:</label><br>
+        <input type="file" name="event_image">
+        <?php if(!empty($event['image'])): ?>
+            <br>Current: <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" width="100">
+        <?php endif; ?>
+    </p>
+
+    <p>
+        <label>Email:</label><br>
+        <input type="email" name="contact_email" value="<?php echo htmlspecialchars($event['contact_email']); ?>" required>
+    </p>
+
+    <p>
+        <label>Phone:</label><br>
+        <input type="tel" name="contact_phone" value="<?php echo htmlspecialchars($event['contact_phone']); ?>" required>
+    </p>
+
+    <p>
+        <label>LinkedIn:</label><br>
+        <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin']); ?>">
+    </p>
+
+    <p>
+        <label>Instagram:</label><br>
+        <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram']); ?>">
+    </p>
+
+    <button type="submit" name="save">Save Changes</button>
+    <button type="submit" name="delete" onclick="return confirm('Are you sure you want to delete this event?');">Delete Event</button>
+</form>
+</body>
+</html>
