@@ -121,55 +121,55 @@ try {
         echo json_encode(['status' => 'error', 'message' => implode(', ', $errors)]);
         exit;
     }
-// ======================
-// PROFILE PICTURE UPLOAD - SIMPLE SOLUTION
-// ======================
-$profilePicturePath = null;
+    // ======================
+    // PROFILE PICTURE UPLOAD - SIMPLE SOLUTION
+    // ======================
+    $profilePicturePath = null;
 
-if (!empty($_FILES['profile_picture']['name']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
-    // Use your existing img folder
-    $folder = 'img/';  // Relative to Monovent root
-    
-    // Validate file
-    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    $fileType = mime_content_type($_FILES['profile_picture']['tmp_name']);
-    $maxSize = 5 * 1024 * 1024; // 5MB
-    
-    if (!in_array($fileType, $allowedTypes)) {
-        echo json_encode(['status' => 'error', 'message' => 'Invalid file type. Only JPG, PNG, GIF, and WebP are allowed.']);
-        exit;
-    }
-    
-    if ($_FILES['profile_picture']['size'] > $maxSize) {
-        echo json_encode(['status' => 'error', 'message' => 'File too large. Maximum size is 5MB.']);
-        exit;
-    }
-    
-    // Generate unique filename
-    $fileExt = pathinfo($_FILES['profile_picture']['name'], PATHINFO_EXTENSION);
-    $fileName = 'profile_' . $userId . '_' . time() . '.' . $fileExt;
-    $targetPath = $folder . $fileName;
-    
-    error_log("Attempting to save to: $targetPath");
-    
-    if (move_uploaded_file($_FILES['profile_picture']['tmp_name'], $targetPath)) {
-        $profilePicturePath = $targetPath; // Store as 'img/profile_123_1234567890.jpg'
-        error_log("File saved successfully! Path in DB: $profilePicturePath");
-        
-        // Delete old profile picture if exists and not default
-        $stmt = $pdo->prepare("SELECT profile_photo FROM users WHERE id = ?");
-        $stmt->execute([$userId]);
-        $oldPhoto = $stmt->fetchColumn();
-        
-        if ($oldPhoto && $oldPhoto !== 'default.jpg' && $oldPhoto !== 'photo_profile_main.jpg') {
-            if (file_exists($oldPhoto)) {
-                unlink($oldPhoto);
-            }
+    if (!empty($_FILES['profile_picture']['name']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
+        // Use your existing img folder
+        $folder = 'img/';  // Relative to Monovent root
+
+        // Validate file
+        $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        $fileType = mime_content_type($_FILES['profile_picture']['tmp_name']);
+        $maxSize = 5 * 1024 * 1024; // 5MB
+
+        if (!in_array($fileType, $allowedTypes)) {
+            echo json_encode(['status' => 'error', 'message' => 'Invalid file type. Only JPG, PNG, GIF, and WebP are allowed.']);
+            exit;
         }
-    } else {
-        error_log("Failed to move uploaded file! Error: " . $_FILES['profile_picture']['error']);
+
+        if ($_FILES['profile_picture']['size'] > $maxSize) {
+            echo json_encode(['status' => 'error', 'message' => 'File too large. Maximum size is 5MB.']);
+            exit;
+        }
+
+        // Generate unique filename
+        $fileExt = pathinfo($_FILES['profile_picture']['name'], PATHINFO_EXTENSION);
+        $fileName = 'profile_' . $userId . '_' . time() . '.' . $fileExt;
+        $targetPath = $folder . $fileName;
+
+        error_log("Attempting to save to: $targetPath");
+
+        if (move_uploaded_file($_FILES['profile_picture']['tmp_name'], $targetPath)) {
+            $profilePicturePath = $targetPath; // Store as 'img/profile_123_1234567890.jpg'
+            error_log("File saved successfully! Path in DB: $profilePicturePath");
+
+            // Delete old profile picture if exists and not default
+            $stmt = $pdo->prepare("SELECT profile_photo FROM users WHERE id = ?");
+            $stmt->execute([$userId]);
+            $oldPhoto = $stmt->fetchColumn();
+
+            if ($oldPhoto && $oldPhoto !== 'default.jpg' && $oldPhoto !== 'photo_profile_main.jpg') {
+                if (file_exists($oldPhoto)) {
+                    unlink($oldPhoto);
+                }
+            }
+        } else {
+            error_log("Failed to move uploaded file! Error: " . $_FILES['profile_picture']['error']);
+        }
     }
-}
     // ======================
     // UPDATE USERS TABLE
     // ======================
@@ -281,8 +281,14 @@ if (!empty($_FILES['profile_picture']['name']) && $_FILES['profile_picture']['er
     // Insert new languages
     if (!empty($languages) && is_array($languages)) {
         $langStmt = $pdo->prepare("INSERT INTO user_languages (user_id, language_id) VALUES (?, ?)");
+        $validLangStmt = $pdo->prepare("SELECT id FROM languages WHERE id = ?");
+        $langStmt = $pdo->prepare("INSERT INTO user_languages (user_id, language_id) VALUES (?, ?)");
+
         foreach ($languages as $langId) {
-            if (is_numeric($langId)) {
+            if (!is_numeric($langId)) continue;
+
+            $validLangStmt->execute([$langId]);
+            if ($validLangStmt->fetchColumn()) {
                 $langStmt->execute([$userId, $langId]);
             }
         }
