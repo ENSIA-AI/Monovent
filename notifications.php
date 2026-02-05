@@ -3,7 +3,7 @@ require_once 'config/db.php';
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: signup.html");
+    header("Location: /Monovent/html/signup.php");
     exit();
 }
 $user_id = $_SESSION['user_id'];
@@ -187,7 +187,7 @@ $notifications = $stmt->fetchAll();
                                 <?php if (!empty($app['comments'])): ?>
                                     <p><strong>Comments:</strong> <?= htmlspecialchars($app['comments']) ?></p>
                                 <?php endif; ?>
-                                <p><a href="user_profile.php?user_id=<?= $app['applicant_id'] ?>" class="back-link" style="font-size: 0.95rem;">View Applicant Profile</a></p>
+                                <p><a href="/Monovent/html/user_profile.php?user_id=<?= $app['applicant_id'] ?>" class="back-link" style="font-size: 0.95rem;">View Applicant Profile</a></p>
                             </div>
 
                             <div class="actions">

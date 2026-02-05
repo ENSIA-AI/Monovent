@@ -2,6 +2,11 @@
 require_once 'config/db.php';
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: /Monovent/html/signup.php");
+    exit();
+}
+
 if (!isset($_GET['event_id']) || !is_numeric($_GET['event_id'])) {
     die("Invalid event.");
 }
