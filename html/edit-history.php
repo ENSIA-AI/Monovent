@@ -40,8 +40,8 @@ if (isset($_POST['save'])) {
     $location = trim($_POST['event_location'] ?? '');
     $email = trim($_POST['contact_email'] ?? '');
     $phone = trim($_POST['contact_phone'] ?? '');
-    $linkedin = trim($_POST['contact_linkedin'] ?? '');
-    $instagram = trim($_POST['contact_instagram'] ?? '');
+    $linkedin_url = trim($_POST['linkedin_url'] ?? '');
+    $instagram_url = trim($_POST['instagram_url'] ?? '');
 
     // Validate inputs
     if (!$name) $errors[] = "Event name is required.";
@@ -53,7 +53,7 @@ if (isset($_POST['save'])) {
     if (!$phone) $errors[] = "Phone number is required.";
 
     // Handle image upload
-    $image_path = $event['image']; // keep current image by default
+    $image_url = $event['image_url'] ?? null; // keep current image by default
     if (isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK) {
         $ext = pathinfo($_FILES['event_image']['name'], PATHINFO_EXTENSION);
         $allowed = ['jpg','jpeg','png','gif'];
@@ -66,7 +66,7 @@ if (isset($_POST['save'])) {
             if (!move_uploaded_file($_FILES['event_image']['tmp_name'], $destination)) {
                 $errors[] = "Failed to upload image.";
             } else {
-                $image_path = "uploads/events/" . $new_image_name;
+                $image_url = "uploads/events/" . $new_image_name;
             }
         }
     }
@@ -80,13 +80,13 @@ if (isset($_POST['save'])) {
                     time = ?, 
                     location = ?, 
                     contact_email = ?, 
-                    contact_phone = ?, 
-                    contact_linkedin = ?, 
-                    contact_instagram = ?, 
-                    image = ?
+                    contact_phone = ?,
+                    linkedin_url = ?,
+                    instagram_url = ?,
+                    image_url = ?
                 WHERE id = ?";
         $stmt = $pdo->prepare($sql);
-        $params = [$name, $description, $date, $time, $location, $email, $phone, $linkedin, $instagram, $image_path, $event_id];
+        $params = [$name, $description, $date, $time, $location, $email, $phone, $linkedin_url, $instagram_url, $image_url, $event_id];
 
         if ($stmt->execute($params)) {
             header("Location: /Monovent/html/edit-history.php?id={$event_id}&msg=updated");
@@ -123,56 +123,56 @@ if (isset($_POST['save'])) {
 
             <p>
                 <label>Event Name:</label>
-                <input type="text" name="event_name" value="<?php echo htmlspecialchars($event['name']); ?>" required>
+                <input type="text" name="event_name" value="<?php echo htmlspecialchars($event['name'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>Description:</label>
-                <textarea name="event_description" required><?php echo htmlspecialchars($event['description']); ?></textarea>
+                <textarea name="event_description" required><?php echo htmlspecialchars($event['description'] ?? ''); ?></textarea>
             </p>
 
             <p>
                 <label>Date:</label>
-                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date']); ?>" required>
+                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>Time:</label>
-                <input type="time" name="event_time" value="<?php echo htmlspecialchars($event['time']); ?>" required>
+                <input type="time" name="event_time" value="<?php echo htmlspecialchars($event['time'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>Location:</label>
-                <input type="text" name="event_location" value="<?php echo htmlspecialchars($event['location']); ?>" required>
+                <input type="text" name="event_location" value="<?php echo htmlspecialchars($event['location'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>Image:</label>
                 <input type="file" name="event_image">
-                <?php if(!empty($event['image'])): ?>
+                <?php if(!empty($event['image_url'])): ?>
                     <div style="margin-top: 10px; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem;">Current:</div>
-                    <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" class="eventimage" alt="Event image">
+                    <img src="/Monovent/<?php echo htmlspecialchars($event['image_url']); ?>" class="eventimage" alt="Event image">
                 <?php endif; ?>
             </p>
 
             <p>
                 <label>Email:</label>
-                <input type="email" name="contact_email" value="<?php echo htmlspecialchars($event['contact_email']); ?>" required>
+                <input type="email" name="contact_email" value="<?php echo htmlspecialchars($event['contact_email'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>Phone:</label>
-                <input type="tel" name="contact_phone" value="<?php echo htmlspecialchars($event['contact_phone']); ?>" required>
+                <input type="tel" name="contact_phone" value="<?php echo htmlspecialchars($event['contact_phone'] ?? ''); ?>" required>
             </p>
 
             <p>
                 <label>LinkedIn:</label>
-               <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin'] ?? ''); ?>">
+                <input type="url" name="linkedin_url" value="<?php echo htmlspecialchars($event['linkedin_url'] ?? ''); ?>">
             </p>
 
             <p>
                 <label>Instagram:</label>
-                <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram'] ?? ''); ?>">
+                <input type="url" name="instagram_url" value="<?php echo htmlspecialchars($event['instagram_url'] ?? ''); ?>">
             </p>
 
             <div class="button-section">
