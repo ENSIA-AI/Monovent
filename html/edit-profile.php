@@ -97,7 +97,7 @@ foreach ($languages as $langName) {
                 <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/Monovent/html/user_profile.php">profile</a></li>
                 <li><a href="/Monovent/notifications.php">Notifications</a></li>
 
             </ul>
