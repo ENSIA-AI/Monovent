@@ -41,7 +41,7 @@ $stmt = $pdo->prepare("
     JOIN user_skills us ON s.id = us.skill_id
     WHERE us.user_id = ?
 ");
-$stmt->execute([$profile_user_id ]);
+$stmt->execute([$profile_user_id]);
 $skills = $stmt->fetchAll(PDO::FETCH_COLUMN); // gives array of skill names
 
 $all_languages = [
@@ -63,7 +63,7 @@ $stmt = $pdo->prepare("
     JOIN user_languages ul ON l.id = ul.language_id
     WHERE ul.user_id = ?
 ");
-$stmt->execute([$profile_user_id ]);
+$stmt->execute([$profile_user_id]);
 $languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 $user_language_ids = [];
@@ -98,7 +98,7 @@ $stmtPortfolio = $pdo->prepare("
     ORDER BY a.created_at DESC
     LIMIT 4
 ");
-$stmtPortfolio->execute([$profile_user_id ]);
+$stmtPortfolio->execute([$profile_user_id]);
 $recentPortfolio = $stmtPortfolio->fetchAll(PDO::FETCH_ASSOC);
 
 // Fetch latest 4 events the user added
@@ -109,7 +109,7 @@ $stmtHistory = $pdo->prepare("
     ORDER BY created_at DESC
     LIMIT 4
 ");
-$stmtHistory->execute([$profile_user_id ]);
+$stmtHistory->execute([$profile_user_id]);
 $recentHistory = $stmtHistory->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -190,7 +190,7 @@ $defaults = [
                 <p style="color: #aaaaaa; font-size: 14px;"><?= htmlspecialchars($user['qualifications']) ?></p>
                 <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university"><?= htmlspecialchars($user['university']) ?>
                 </p>
-                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $profile_user_id ): ?>
+                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $profile_user_id): ?>
                     <button onclick="location.href='/Monovent/html/edit-profile.php'">Edit</button>
                 <?php endif; ?>
             </div>
@@ -470,7 +470,7 @@ $defaults = [
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">History</h1>
-                    <a href="history-full.php" class="see-all-link">See All</a>
+                    <a href="history-full.php?user_id=<?= $profile_user_id ?>" class="see-all-link">See All</a>
                 </div>
 
                 <div class="cards-container" id="historyCardsContainer">

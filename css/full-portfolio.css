@@ -459,3 +459,24 @@ nav ul li a:hover {
 .edit-btn {
     display: none;
 }
+   .tag {
+            background: rgba(168, 230, 207, 0.2);
+            color: #a8e6cf;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitReviewBtn = document.querySelector('.submit-review');
     const characterCount = document.querySelector('.current-chars');
     const ratingInput = document.getElementById('ratingInput');
+    attachListenersToAllExistingReviews();
 
     let currentRating = 0;
 
@@ -237,8 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
         editBtn.className = 'edit-review-btn';
         editBtn.dataset.reviewId = reviewData.id;
         editBtn.dataset.rating = reviewData.rating;
-        editBtn.dataset.comment = reviewData.comment;
-        editBtn.textContent = 'Edit';
+        editBtn.dataset.comment = reviewData.comment.replace(/"/g, '&quot;'); editBtn.textContent = 'Edit';
 
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'delete-review-btn';
@@ -254,8 +254,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         container.prepend(newReview);
-        container.prepend(newReview);
-
         attachEventListenersToNewReview(newReview);
     }
 
@@ -359,6 +357,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (response === 'success') {
                             reviewDiv.remove();
 
+                            if (editingReviewId == reviewId) {
+                                editingReviewId = null;
+                            }
                             // Update stats after deletion
                             updateReviewCount();
                             updateRatingBars();
@@ -472,4 +473,15 @@ document.addEventListener('DOMContentLoaded', function () {
             closeModal();
         }
     });
+    // Function to attach listeners to ALL existing reviews on page load
+    function attachListenersToAllExistingReviews() {
+        console.log("📋 Attaching listeners to all existing reviews");
+
+        const reviews = document.querySelectorAll('.review');
+        console.log(`Found ${reviews.length} reviews to attach listeners to`);
+
+        reviews.forEach(review => {
+            attachEventListenersToNewReview(review);
+        });
+    }
 });
