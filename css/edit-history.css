@@ -30,17 +30,16 @@ html {
     animation: fadeIn 1s ease-in-out;
 }
 
-/* === Container === */
+/* === Main Container === */
 .container {
     width: 100%;
-    max-width: 800px;
+    max-width: 700px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(57, 170, 255, 0.1));
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(8px);
     padding: 40px;
-    margin-top: 150px;
-    margin-bottom: 20px;
+    margin: 150px auto 20px auto;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
     animation: slideInFromBottom 0.8s ease-out 0.2s both;
 }
@@ -147,6 +146,7 @@ input[type="file"] {
     border: 1px dashed rgba(255, 255, 255, 0.3);
     cursor: pointer;
     color: rgba(255, 255, 255, 0.8);
+    width: 100%;
 }
 
 input[type="file"]:hover {
@@ -268,6 +268,13 @@ textarea.error {
 }
 
 /* === Responsive Design === */
+@media (max-width: 900px) {
+    body,
+    html {
+        padding: 0 40px;
+    }
+}
+
 @media (max-width: 600px) {
     body,
     html {
@@ -277,7 +284,7 @@ textarea.error {
 
     .container {
         padding: 25px;
-        margin-top: 100px;
+        margin-top: 80px;
         max-width: 100%;
     }
 
@@ -334,7 +341,7 @@ textarea.error {
 
     .eventimage {
         max-width: 120px;
-        margin: 10px auto;
+        margin: 10px 0;
     }
 
     ul[style*="color:red"] {
