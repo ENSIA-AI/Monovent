@@ -57,7 +57,7 @@ try {
     
     // Success message
     $_SESSION['success'] = "Password reset successfully! You can now sign in.";
-    header("Location: /Monovent/html/signin.html");
+    header("Location: /Monovent/html/signin.php");
     exit;
     
 } catch (PDOException $e) {

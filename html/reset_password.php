@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - Monovent</title>
-    <link rel="stylesheet" href="css/reset_password.css">
+    <link rel="stylesheet" href="/Monovent/css/reset_pasword.css">
 </head>
 <body>
     <div class="page-container">
@@ -33,7 +33,7 @@
             </form>
             
             <div class="redirect-text">
-                Remember your password? <a href="/Monovent/html/signin.html">Sign In</a>
+                Remember your password? <a href="/Monovent/html/signin.php">Sign In</a>
             </div>
         </div>
     </div>
