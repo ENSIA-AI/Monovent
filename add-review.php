@@ -2,14 +2,16 @@
 session_start();
 require_once 'config/db.php';
 
+header('Content-Type: application/json');
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    exit('invalid');
+    echo json_encode(['success' => false, 'message' => 'Invalid request method']);
+    exit;
 }
 
 if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    exit('not_logged_in');
+    echo json_encode(['success' => false, 'message' => 'Not logged in']);
+    exit;
 }
 
 $reviewer_id = $_SESSION['user_id'];
@@ -18,8 +20,8 @@ $rating = $_POST['rating'] ?? null;
 $comment = trim($_POST['comment'] ?? '');
 
 if (!$reviewee_id || !$rating || $comment === '') {
-    http_response_code(400);
-    exit('missing_fields');
+    echo json_encode(['success' => false, 'message' => 'Missing fields']);
+    exit;
 }
 
 /* CHECK: already reviewed? */
@@ -30,7 +32,8 @@ $stmt = $pdo->prepare("
 $stmt->execute([$reviewer_id, $reviewee_id]);
 
 if ($stmt->rowCount() > 0) {
-    exit('already_reviewed');
+    echo json_encode(['success' => false, 'message' => 'You have already reviewed this user']);
+    exit;
 }
 
 /* INSERT review */
@@ -47,16 +50,30 @@ $success = $stmt->execute([
 ]);
 
 if ($success) {
-    header("Location: /Monovent/html/user_profile.php?id=$reviewee_id&review=success");
-    exit;
+    // Get the new review ID
+    $newReviewId = $pdo->lastInsertId();
+    
+    // Get reviewer name
+    $stmt = $pdo->prepare("SELECT full_name FROM users WHERE id = ?");
+    $stmt->execute([$reviewer_id]);
+    $reviewer_name = $stmt->fetchColumn();
+    
+    // Get new average rating
+    $stmt = $pdo->prepare("
+        SELECT AVG(rating) as avg_rating 
+        FROM reviews 
+        WHERE reviewee_id = ?
+    ");
+    $stmt->execute([$reviewee_id]);
+    $avgResult = $stmt->fetch();
+    
+    echo json_encode([
+        'success' => true,
+        'review_id' => $newReviewId,
+        'reviewer_name' => $reviewer_name,
+        'average' => $avgResult['avg_rating'] ? round($avgResult['avg_rating'], 1) : 0
+    ]);
 } else {
-    header("Location: /Monovent/html/user_profile.php?id=$reviewee_id&review=error");
-    exit;
+    echo json_encode(['success' => false, 'message' => 'Failed to post review']);
 }
-echo json_encode([
-    'success' => true,
-    'average' => $newAverage,
-    'review_id' => $reviewId ?? null
-]);
 exit;
-header('Content-Type: application/json');

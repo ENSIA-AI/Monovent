@@ -169,6 +169,8 @@ $defaults = [
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
                 <li><a href="/htdocs/Monovent/html/user_profile.php">profile</a></li>
+                <li><a href="/Monovent/notifications.php">Notifications</a></li>
+
             </ul>
         </nav>
     </header>
@@ -177,7 +179,31 @@ $defaults = [
         <!-- LEFT SIDE -->
         <div class="profile-left">
             <div class="image-profile">
-                <img class="profile-pic" src="/Monovent/img/photo_profile_main.jpg" alt="Profile Picture">
+                <div class="image-profile">
+                    <?php
+                    // Always use absolute paths starting with /Monovent/
+                    $defaultImage = '/Monovent/img/photo_profile_main.jpg';
+
+                    if (!empty($user['profile_photo']) && $user['profile_photo'] !== 'default.jpg') {
+                        // Check if path already has /Monovent/
+                        if (strpos($user['profile_photo'], '/Monovent/') === 0) {
+                            $profilePic = $user['profile_photo'];
+                        } else if (strpos($user['profile_photo'], 'img/') === 0) {
+                            $profilePic = '/Monovent/' . $user['profile_photo'];
+                        } else {
+                            $profilePic = '/Monovent/img/' . $user['profile_photo'];
+                        }
+
+                        // Verify file exists
+                        if (!file_exists($_SERVER['DOCUMENT_ROOT'] . $profilePic)) {
+                            $profilePic = $defaultImage;
+                        }
+                    } else {
+                        $profilePic = $defaultImage;
+                    }
+                    ?>
+                    <img class="profile-pic" src="<?= htmlspecialchars($profilePic) ?>" alt="Profile Picture">
+                </div>
             </div>
             <div class="user-name">
                 <h2 data-field="fullName"><?= htmlspecialchars($user['full_name']) ?></h2>
@@ -194,6 +220,7 @@ $defaults = [
 
         <!-- RIGHT SIDE -->
         <div class="profile-right">
+            <!-- In user_profile.php - around line 160-180 -->
             <div class="profile-info">
                 <div class="titles">
                     <p>Availability :</p>
@@ -203,11 +230,18 @@ $defaults = [
                 </div>
 
                 <div class="details">
-                    <p data-field="availability"><?= htmlspecialchars($user['availability'] ?? '-') ?></p>
-                    <p data-field="age"><?= $age ?? '-' ?> </p>
-                    <p data-field="location"><?= htmlspecialchars($user['location'] ?? '-') ?></p>
-                    <p data-field="experience"><?= htmlspecialchars($user['years_of_experience'] ?? '-') ?></p>
-
+                    <p data-field="availability">
+                        <?= !empty($user['availability']) ? htmlspecialchars($user['availability']) : '-' ?>
+                    </p>
+                    <p data-field="age">
+                        <?= isset($age) && $age !== null && $age > 0 ? $age : '-' ?>
+                    </p>
+                    <p data-field="location">
+                        <?= !empty($user['location']) ? htmlspecialchars($user['location']) : '-' ?>
+                    </p>
+                    <p data-field="experience">
+                        <?= isset($user['years_of_experience']) && $user['years_of_experience'] !== '' && $user['years_of_experience'] !== null ? htmlspecialchars($user['years_of_experience']) : '-' ?>
+                    </p>
                 </div>
             </div>
 
@@ -382,32 +416,34 @@ $defaults = [
                     </div>
 
                     <!-- Individual reviews -->
-                    <?php foreach ($reviews as $rev): ?>
-                        <div class="review" data-review-id="<?= $rev['id'] ?>">
-                            <div class="review-header">
-                                <div class="reviewer-info">
-                                    <p class="reviewer-name"><?= htmlspecialchars($rev['reviewer_name']) ?></p>
+                    <div class="reviews-list">
+                        <?php foreach ($reviews as $rev): ?>
+                            <div class="review" data-review-id="<?= $rev['id'] ?>">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <p class="reviewer-name"><?= htmlspecialchars($rev['reviewer_name']) ?></p>
+                                    </div>
+                                    <span class="review-date"><?= date("M d, Y", strtotime($rev['created_at'])) ?></span>
                                 </div>
-                                <span class="review-date"><?= date("M d, Y", strtotime($rev['created_at'])) ?></span>
+                                <div class="review-rating">
+                                    <?php for ($i = 0; $i < 5; $i++): ?>
+                                        <?= ($i < $rev['rating']) ? '★' : '☆' ?>
+                                    <?php endfor; ?>
+                                </div>
+                                <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
+                                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $rev['reviewer_id']): ?>
+                                    <button class="edit-review-btn"
+                                        data-review-id="<?= $rev['id'] ?>"
+                                        data-rating="<?= $rev['rating'] ?>"
+                                        data-comment="<?= htmlspecialchars($rev['comment'], ENT_QUOTES) ?>">
+                                        Edit
+                                    </button>
+                                    <button class="delete-review-btn">Delete</button>
+                                <?php endif; ?>
                             </div>
-                            <div class="review-rating">
-                                <?php for ($i = 0; $i < 5; $i++): ?>
-                                    <?= ($i < $rev['rating']) ? '★' : '☆' ?>
-                                <?php endfor; ?>
-                            </div>
-                            <p class="review-content"><?= nl2br(htmlspecialchars($rev['comment'])) ?></p>
-                            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $rev['reviewer_id']): ?>
-                                <button class="edit-review-btn"
-                                    data-review-id="<?= $rev['id'] ?>"
-                                    data-rating="<?= $rev['rating'] ?>"
-                                    data-comment="<?= htmlspecialchars($rev['comment'], ENT_QUOTES) ?>">
-                                    Edit
-                                </button>
-                                <button class="delete-review-btn">Delete</button>
-                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
 
-                        </div>
-                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
@@ -696,8 +732,8 @@ $defaults = [
     <script>
         const profileUserId = <?= (int)$user_id ?>;
     </script>
-    <script src="/Monovent/js/review-modal.js"></script>
     <script src="/Monovent/js/script2.js"></script>
+    <script src="/Monovent/js/review-modal.js"></script>
     <script src="/Monovent/js/mobile-menu.js"></script>
 </body>
 

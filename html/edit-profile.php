@@ -25,159 +25,6 @@ $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $stmt->execute([$userId]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Handle form submission
-$errors = [];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Collect POST data
-    $fullName = trim($_POST['full_name'] ?? '');
-    $phone = trim($_POST['phone'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $dob = trim($_POST['date_of_birth'] ?? '');
-    $gender = $_POST['gender'] ?? '';
-    $availability = $_POST['availability'] ?? '';
-    $age = trim($_POST['age'] ?? '');
-    $location = trim($_POST['location'] ?? '');
-    $experience = trim($_POST['years_of_experience'] ?? '');
-    $about = trim($_POST['about'] ?? '');
-    $skills = $_POST['skills'] ?? [];
-    $university = trim($_POST['university'] ?? '');
-    $qualifications = trim($_POST['qualifications'] ?? '');
-    $github = trim($_POST['github'] ?? '');
-    $twitter = trim($_POST['twitter'] ?? '');
-    $instagram = trim($_POST['instagram'] ?? '');
-    $linkedin = trim($_POST['linkedin'] ?? '');
-    $facebook = trim($_POST['facebook'] ?? '');
-    $pinterest = trim($_POST['pinterest'] ?? '');
-    $languages = $_POST['languages'] ?? [];
-
-    // ======================
-    // Validations
-    // ======================
-
-    // Full Name
-    if (empty($fullName)) $errors[] = "Full name is required";
-
-    // Phone
-    if (empty($phone)) {
-        $errors[] = "Phone number is required";
-    } elseif (!preg_match('/^(05|06|07)\d{8}$/', $phone)) {
-        $errors[] = "Phone number must start with 05, 06, or 07 and contain exactly 10 digits";
-    }
-
-    // Email
-    if (empty($email)) {
-        $errors[] = "Email is required";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Invalid email address";
-    }
-
-    // Age
-    if (!is_numeric($age) || $age < 16 || $age > 120) {
-        $errors[] = "Age must be a number between 16 and 120";
-    }
-
-    // Date of Birth
-    if (!empty($dob)) {
-        $dobDate = DateTime::createFromFormat('Y-m-d', $dob);
-        $today = new DateTime();
-        $minDate = (new DateTime())->modify('-120 years');
-        $maxDate = (new DateTime())->modify('-16 years');
-
-        if (!$dobDate) {
-            $errors[] = "Invalid date of birth format";
-        } elseif ($dobDate > $today) {
-            $errors[] = "Date of birth cannot be in the future";
-        } elseif ($dobDate < $minDate) {
-            $errors[] = "Date of birth seems too far in the past";
-        } elseif ($dobDate > $maxDate) {
-            $errors[] = "You must be at least 16 years old";
-        }
-    }
-
-    // Experience
-    if (!empty($experience) && (!is_numeric($experience) || $experience < 0 || $experience > 60)) {
-        $errors[] = "Years experience must be a number between 0 and 60";
-    }
-
-    // URLs
-    $urlFields = [
-        'GitHub' => $github,
-        'Twitter' => $twitter,
-        'Instagram' => $instagram,
-        'LinkedIn' => $linkedin,
-        'Facebook' => $facebook,
-        'Pinterest' => $pinterest
-    ];
-    foreach ($urlFields as $name => $url) {
-        if (!empty($url) && !filter_var($url, FILTER_VALIDATE_URL)) {
-            $errors[] = "$name URL is invalid";
-        }
-    }
-
-    // If no errors, update database
-    if (empty($errors)) {
-        try {
-            // Update users table
-            $stmt = $pdo->prepare("
-                UPDATE users SET
-                    full_name = ?, phone = ?, email = ?, date_of_birth = ?, gender = ?,
-                    availability = ?, age = ?, location = ?, experience = ?, about = ?,
-                    university = ?, qualifications = ?, github = ?, twitter = ?, instagram = ?,
-                    linkedin = ?, facebook = ?, pinterest = ?
-                WHERE id = ?
-            ");
-            $stmt->execute([
-                $fullName,
-                $phone,
-                $email,
-                $dob,
-                $gender,
-                $availability,
-                $age,
-                $location,
-                $experience,
-                $about,
-                $university,
-                $qualifications,
-                $github,
-                $twitter,
-                $instagram,
-                $linkedin,
-                $facebook,
-                $pinterest,
-                $userId
-            ]);
-
-            // Update skills
-            $pdo->prepare("DELETE FROM user_skills WHERE user_id = ?")->execute([$userId]);
-            $skillInsert = $pdo->prepare("INSERT INTO user_skills (user_id, skill_id) VALUES (?, ?)");
-            foreach ($skills as $skillId) {
-                $skillInsert->execute([$userId, $skillId]);
-            }
-
-            // Update languages
-            $pdo->prepare("DELETE FROM user_languages WHERE user_id = ?")->execute([$userId]);
-            $langInsert = $pdo->prepare("INSERT INTO user_languages (user_id, language_id) VALUES (?, ?)");
-            foreach ($languages as $langId) {
-                $langInsert->execute([$userId, $langId]);
-            }
-
-            // Return success for AJAX
-            echo json_encode(['status' => 'success', 'message' => 'Profile updated successfully']);
-            exit;
-        } catch (PDOException $e) {
-            echo json_encode(['status' => 'error', 'message' => 'Database error: ' . $e->getMessage()]);
-            exit;
-        }
-    } else {
-        // Return errors for AJAX
-        echo json_encode(['status' => 'error', 'message' => implode(', ', $errors)]);
-        exit;
-    }
-}
-
-
 // Calculate age if date of birth exists
 $age = null;
 if (!empty($user['date_of_birth'])) {
@@ -185,6 +32,7 @@ if (!empty($user['date_of_birth'])) {
     $today = new DateTime();
     $age = $today->diff($dob)->y;
 }
+
 // Fetch user skills
 $skillsStmt = $pdo->prepare("
     SELECT s.id, s.name 
@@ -250,16 +98,15 @@ foreach ($languages as $langName) {
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
                 <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/Monovent/notifications.php">Notifications</a></li>
+
             </ul>
         </nav>
     </header>
 
     <div class="edit-profile-container">
         <h1 class="page-title">Edit Profile</h1>
-        <form id="editProfileForm"
-            method="POST"
-            action="../update-profile.php"
-            enctype="multipart/form-data">
+        <form id="editProfileForm" method="POST" enctype="multipart/form-data">
             <div class="edit-profile-grid">
                 <!-- LEFT COLUMN - Profile Photo + General Information -->
                 <div class="left-column">
@@ -267,8 +114,9 @@ foreach ($languages as $langName) {
                     <div class="profile-photo-section animated-section">
                         <h3>Profile photo</h3>
                         <div class="profile-photo-preview" id="profilePhotoPreview">
+                            <!-- Line ~40 in edit-profile.php -->
                             <img id="profileImage"
-                                src="<?= htmlspecialchars($user['profile_photo'] ?? '/Monovent/img/photo_profile_main.jpg') ?>"
+                                src="<?= htmlspecialchars('/Monovent/' . ($user['profile_photo'] ?? 'img/photo_profile_main.jpg')) ?>"
                                 alt="Profile Photo">
                             <div class="photo-overlay">
                                 <i class="fas fa-camera"></i>
@@ -291,11 +139,12 @@ foreach ($languages as $langName) {
                                 <label>Availability</label>
                                 <div class="availability-container">
                                     <select class="form-input availability-select" name="availability">
-                                        <option>Full-time (40hr/wk)</option>
-                                        <option>Part-time (20hr/wk)</option>
-                                        <option>Freelance</option>
-                                        <option>Contract</option>
-                                        <option>Not available</option>
+                                        <option value="" <?= empty($user['availability']) ? 'selected' : '' ?>>-- Select Availability --</option>
+                                        <option value="full-time" <?= ($user['availability'] ?? '') == 'full-time' ? 'selected' : '' ?>>Full-time </option>
+                                        <option value="part-time" <?= ($user['availability'] ?? '') == 'part-time' ? 'selected' : '' ?>>Part-time</option>
+                                        <option value="Freelance" <?= ($user['availability'] ?? '') == 'Freelance' ? 'selected' : '' ?>>Freelance</option>
+                                        <option value="Contract" <?= ($user['availability'] ?? '') == 'Contract' ? 'selected' : '' ?>>Contract</option>
+                                        <option value="Not available" <?= ($user['availability'] ?? '') == 'Not available' ? 'selected' : '' ?>>Not available</option>
                                     </select>
                                 </div>
                             </div>
@@ -312,7 +161,10 @@ foreach ($languages as $langName) {
                             </div>
                             <div class="form-group">
                                 <label>Years experience</label>
-                                <input type="number" value="<?= htmlspecialchars($user['years_of_experience'] ?? '') ?>" class="form-input" name="years_of_experience">
+                                <input type="number"
+                                    value="<?= htmlspecialchars($user['years_of_experience'] ?? '') ?>"
+                                    class="form-input"
+                                    name="years_of_experience">
                             </div>
                         </div>
                     </div>
@@ -478,43 +330,42 @@ foreach ($languages as $langName) {
                     </div>
 
                     <!-- Social Media Links Section -->
+                    <!-- Social Media Links Section -->
                     <div class="form-section no-border animated-section">
                         <h2>Social Media Links</h2>
                         <div class="form-grid double">
                             <div class="form-group">
                                 <label><i class="fab fa-github"></i> GitHub</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user[' github_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['github_url'] ?? '') ?>" class="form-input"
                                     name="github">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-twitter"></i> Twitter</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['twit_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['twit_url'] ?? '') ?>" class="form-input"
                                     name="twitter">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-instagram"></i> Instagram</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user[' instagram_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['instagram_url'] ?? '') ?>" class="form-input"
                                     name="instagram">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-linkedin"></i> LinkedIn</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['linkedin_url '] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['linkedin_url'] ?? '') ?>" class="form-input"
                                     name="linkedin">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-facebook"></i> Facebook</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['fb_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['fb_url'] ?? '') ?>" class="form-input"
                                     name="facebook">
                             </div>
                             <div class="form-group">
                                 <label><i class="fab fa-pinterest"></i> Pinterest</label>
-                                <input type="url" placeholder="<?= htmlspecialchars($user['pin_url'] ?? '') ?>" class="form-input"
+                                <input type="url" value="<?= htmlspecialchars($user['pin_url'] ?? '') ?>" class="form-input"
                                     name="pinterest">
                             </div>
                         </div>
                     </div>
-
-
                 </div>
 
             </div>
