@@ -1,55 +1,30 @@
 <?php
 session_start();
-require_once "../config/db.php"; // database connection
+require_once "../config/db.php";
 
+// User must be logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: signup.php");
     exit();
 }
-/*if (!isset($_SESSION['user_id'])) {
-    // TEMPORARY for development only
-    $_SESSION['user_id'] = 1;
-}*/
-$user_id = $_SESSION['user_id'];
-// Determine which user profile to show
-if (isset($_GET['id'])) {
-    // If ?id= is in URL, show that user's profile
-    $user_id = intval($_GET['id']);
-} elseif (isset($_SESSION['user_id'])) {
-    // Otherwise, show the logged-in user's profile
-    $user_id = $_SESSION['user_id'];
+
+// Decide whose profile to show
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    // Viewing someone else's profile
+    $profile_user_id = (int) $_GET['id'];
 } else {
-    // No user specified and not logged in, redirect or show error
-    die("No user specified.");
+    // Viewing own profile
+    $profile_user_id = (int) $_SESSION['user_id'];
 }
-// HANDLE REVIEW SUBMISSION 
-/*if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rating'], $_POST['comment'])) {
 
-    // reviewer: allow self-review OR logged-in user
-    $reviewer_id = $_SESSION['user_id'] ?? $user_id;
-    $reviewee_id = $user_id;
-
-    $rating  = (int) $_POST['rating'];
-    $comment = trim($_POST['comment']);
-
-    if ($rating >= 1 && $rating <= 5 && $comment !== '') {
-        $stmt = $pdo->prepare("
-            INSERT INTO reviews (reviewer_id, reviewee_id, rating, comment)
-            VALUES (?, ?, ?, ?)
-        ");
-        $stmt->execute([$reviewer_id, $reviewee_id, $rating, $comment]);
-
-        // Prevent duplicate submit
-        header("Location: user_profile.php?id=" . $user_id);
-        exit;
-    }
-}
-*/
-
-// Fetch user info from database
+// Fetch profile user info
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
-$stmt->execute([$user_id]);
+$stmt->execute([$profile_user_id]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$user) {
+    die("User not found.");
+}
 
 // Calculate age if date of birth exists
 $age = null;
@@ -66,7 +41,7 @@ $stmt = $pdo->prepare("
     JOIN user_skills us ON s.id = us.skill_id
     WHERE us.user_id = ?
 ");
-$stmt->execute([$user_id]);
+$stmt->execute([$profile_user_id ]);
 $skills = $stmt->fetchAll(PDO::FETCH_COLUMN); // gives array of skill names
 
 $all_languages = [
@@ -88,7 +63,7 @@ $stmt = $pdo->prepare("
     JOIN user_languages ul ON l.id = ul.language_id
     WHERE ul.user_id = ?
 ");
-$stmt->execute([$user_id]);
+$stmt->execute([$profile_user_id ]);
 $languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 $user_language_ids = [];
@@ -109,7 +84,7 @@ SELECT r.id, r.reviewer_id, r.rating, r.comment, r.created_at,
     WHERE r.reviewee_id = ?
     ORDER BY r.created_at DESC
 ");
-$stmt->execute([$user_id]);
+$stmt->execute([$profile_user_id]);
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Fetch latest 4 events the user joined WHERE STATUS = 'accepted'
@@ -123,7 +98,7 @@ $stmtPortfolio = $pdo->prepare("
     ORDER BY a.created_at DESC
     LIMIT 4
 ");
-$stmtPortfolio->execute([$user_id]);
+$stmtPortfolio->execute([$profile_user_id ]);
 $recentPortfolio = $stmtPortfolio->fetchAll(PDO::FETCH_ASSOC);
 
 // Fetch latest 4 events the user added
@@ -134,7 +109,7 @@ $stmtHistory = $pdo->prepare("
     ORDER BY created_at DESC
     LIMIT 4
 ");
-$stmtHistory->execute([$user_id]);
+$stmtHistory->execute([$profile_user_id ]);
 $recentHistory = $stmtHistory->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -215,7 +190,7 @@ $defaults = [
                 <p style="color: #aaaaaa; font-size: 14px;"><?= htmlspecialchars($user['qualifications']) ?></p>
                 <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university"><?= htmlspecialchars($user['university']) ?>
                 </p>
-                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $user_id): ?>
+                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $profile_user_id ): ?>
                     <button onclick="location.href='/Monovent/html/edit-profile.php'">Edit</button>
                 <?php endif; ?>
             </div>
@@ -463,7 +438,7 @@ $defaults = [
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">Portfolio</h1>
-                    <a href="portfolio-full.php?user_id=<?= $user_id ?>" class="see-all-link">See All</a>
+                    <a href="portfolio-full.php?user_id=<?= $profile_user_id  ?>" class="see-all-link">See All</a>
                 </div>
 
                 <div class="cards-container">
@@ -540,7 +515,7 @@ $defaults = [
             <div class="review-modal-scroll">
                 <div class="review-question">
                     <div class="emoji-animation">✨</div>
-                    <h3>How was your experience with <span class="user-highlight">Sarah Benali</span>?</h3>
+                    <h3>How was your experience with <span class="user-highlight"><?= htmlspecialchars($user['full_name']) ?></span>?</h3>
                 </div>
 
                 <div class="rating-section">
@@ -557,7 +532,7 @@ $defaults = [
                 <form method="POST" class="review-form" id="reviewForm" action="/Monovent/add-review.php">
                     <textarea name="comment" class="review-textarea" required></textarea>
                     <input type="hidden" name="rating" id="ratingInput">
-                    <input type="hidden" name="reviewee_id" value="<?= $user_id ?>">
+                    <input type="hidden" name="reviewee_id" value="<?= $profile_user_id  ?>">
 
 
                     <div class="character-count">
@@ -737,7 +712,7 @@ $defaults = [
     </script>
 
     <script>
-        const profileUserId = <?= (int)$user_id ?>;
+        const profileUserId = <?= (int)$profile_user_id  ?>;
     </script>
     <script src="/Monovent/js/script2.js"></script>
     <script src="/Monovent/js/review-modal.js"></script>
