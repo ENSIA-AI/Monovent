@@ -1,5 +1,5 @@
 <?php
-// edit-event.php
+// edit-history.php
 require_once "../config/db.php"; // Make sure this file sets up $pdo (PDO connection)
 
 $errors = []; // initialize errors array
@@ -118,7 +118,7 @@ if (isset($_POST['save'])) {
             </ul>
         <?php endif; ?>
 
-        <form action="edit-event.php" method="POST" enctype="multipart/form-data">
+        <form action="edit-history.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($event_id); ?>">
 
             <p>
@@ -151,7 +151,7 @@ if (isset($_POST['save'])) {
                 <input type="file" name="event_image">
                 <?php if(!empty($event['image'])): ?>
                     <div style="margin-top: 10px; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem;">Current:</div>
-                    <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" class="eventimage">
+                    <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" class="eventimage" alt="Event image">
                 <?php endif; ?>
             </p>
 
