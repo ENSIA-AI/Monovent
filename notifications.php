@@ -158,8 +158,9 @@ $notifications = $stmt->fetchAll();
         <h1 style="color: #fff; margin-bottom: 20px; background: linear-gradient(45deg, #fff, #39aaff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
             Notifications
         </h1>
-
+<!--
         <a href="index.php" class="back-link">← Back to Home</a>
+-->
 
         <?php if ($notifications): ?>
             <?php foreach ($notifications as $notif): ?>
@@ -190,10 +191,17 @@ $notifications = $stmt->fetchAll();
                                 <p><a href="/Monovent/html/user_profile.php?id=<?= $app['applicant_id'] ?>" class="back-link" style="font-size: 0.95rem;">View Applicant Profile</a></p>
                             </div>
 
-                            <div class="actions">
-                                <a href="accept_application.php?application_id=<?= $notif['related_id'] ?>">Accept</a>
-                                <a href="reject_application.php?application_id=<?= $notif['related_id'] ?>">Reject</a>
-                            </div>
+                            <!-- EDITED: CHECK STATUS BEFORE SHOWING BUTTONS -->
+                            <?php if ($app['status'] === 'pending'): ?>
+                                <div class="actions">
+                                    <a href="accept_application.php?application_id=<?= $notif['related_id'] ?>">Accept</a>
+                                    <a href="reject_application.php?application_id=<?= $notif['related_id'] ?>">Reject</a>
+                                </div>
+                            <?php elseif ($app['status'] === 'accepted'): ?>
+                                <p style="color: #6bff6b; margin-top: 15px; font-weight: 600;">✓ You already accepted this application</p>
+                            <?php elseif ($app['status'] === 'rejected'): ?>
+                                <p style="color: #ff6b6b; margin-top: 15px; font-weight: 600;">✗ You already rejected this application</p>
+                            <?php endif; ?>
                         <?php endif; ?>
 
                     <?php elseif ($notif['type'] === 'acceptance'): ?>
