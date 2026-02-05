@@ -52,6 +52,17 @@ if (isset($_POST['save'])) {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Valid email is required.";
     if (!$phone) $errors[] = "Phone number is required.";
 
+    // Validate date is in the past
+    if ($date) {
+        $event_date = new DateTime($date);
+        $today = new DateTime();
+        $today->setTime(0, 0, 0); // Set to start of day
+        
+        if ($event_date > $today) {
+            $errors[] = "Event date must be in the past.";
+        }
+    }
+
     // Handle image upload
     $image_url = $event['image_url'] ?? null; // keep current image by default
     if (isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK) {
@@ -60,13 +71,23 @@ if (isset($_POST['save'])) {
         if (!in_array(strtolower($ext), $allowed)) {
             $errors[] = "Only JPG, PNG, GIF images are allowed.";
         } else {
-            $new_image_name = uniqid("event_") . "." . $ext;
-            $destination = "../uploads/events/" . $new_image_name;
+            // Create directory if it doesn't exist
+            $upload_dir = "../uploads/events/";
+            if (!is_dir($upload_dir)) {
+                if (!mkdir($upload_dir, 0755, true)) {
+                    $errors[] = "Failed to create upload directory.";
+                }
+            }
 
-            if (!move_uploaded_file($_FILES['event_image']['tmp_name'], $destination)) {
-                $errors[] = "Failed to upload image.";
-            } else {
-                $image_url = "uploads/events/" . $new_image_name;
+            if (empty($errors) || !in_array("Failed to create upload directory.", $errors)) {
+                $new_image_name = uniqid("event_") . "." . strtolower($ext);
+                $destination = $upload_dir . $new_image_name;
+
+                if (!move_uploaded_file($_FILES['event_image']['tmp_name'], $destination)) {
+                    $errors[] = "Failed to upload image.";
+                } else {
+                    $image_url = "uploads/events/" . $new_image_name;
+                }
             }
         }
     }
@@ -133,7 +154,7 @@ if (isset($_POST['save'])) {
 
             <p>
                 <label>Date:</label>
-                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date'] ?? ''); ?>" required>
+                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date'] ?? ''); ?>" max="<?php echo date('Y-m-d'); ?>" required>
             </p>
 
             <p>
