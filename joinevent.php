@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $selected_roles = $_POST['selected_roles'] ?? [];
 
     // Validate
+    /*
     if (empty($experience) || empty($motivation) || empty($attendance) || empty($selected_roles)) {
         $_SESSION['join_error'] = "You should fill all the form.";
         header("Location: joinevent.php?event_id=$event_id");
@@ -56,6 +57,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: joinevent.php?event_id=$event_id");
         exit();
     }
+        */
+
+
+
+    $validation_error = '';
+if (empty($experience) || empty($motivation) || empty($attendance) || empty($selected_roles)) {
+    $validation_error = "You should fill all the form.";
+} elseif (!in_array($attendance, ['Yes', 'Maybe', 'No'])) {
+    $validation_error = "Invalid attendance option.";
+}
+
+if ($validation_error) {
+    // Stay on page - DO NOT redirect
+} else {
+    // ... [keep your existing try/catch block] ...
+
 
     try {
         $pdo->beginTransaction();
@@ -109,6 +126,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 }
+}
+
+
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -148,6 +171,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
 
+<?php if (!empty($validation_error)): ?>
+<div class="alert alert-error">
+    <?= htmlspecialchars($validation_error) ?>
+</div>
+<?php endif; ?>
+
     <?php if (!empty($_SESSION['join_error'])): ?>
         <div class="alert alert-error">
             <?= htmlspecialchars($_SESSION['join_error']) ?>
@@ -183,12 +212,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form id="joineventform" name="joineveventform" method="post" action="">
             <div>
                 <label for="experience">Describe your previous experiences</label>
-                <textarea id="experience" rows="4" maxlength="1000" name="experience"></textarea>
+                <textarea id="experience" rows="4" maxlength="1000" name="experience" ><?= htmlspecialchars($_POST['experience'] ?? '') ?></textarea>
             </div>
 
             <div>
                 <label for="motivation">Your motivation for joining</label>
-                <textarea id="motivation" rows="4" maxlength="1000" name="motivation"></textarea>
+                <textarea id="motivation" rows="4" maxlength="1000" name="motivation"><?= htmlspecialchars($_POST['motivation'] ?? '') ?></textarea>
             </div>
 
             <div id="AvailableRoles" name="AvailableRoles">
@@ -196,6 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php if ($roles): ?>
                     <?php foreach ($roles as $role): ?>
                         <div class="role-checkbox">
+                            <!--
                             <input type="checkbox" 
                                    name="selected_roles[]" 
                                    value="<?= $role['id'] ?>" 
@@ -203,6 +233,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <label for="role-<?= $role['id'] ?>">
                                 <strong><?= htmlspecialchars($role['name']) ?></strong> - <?= htmlspecialchars($role['type']) ?>
                             </label>
+                    -->
+                              <input type="checkbox" name="selected_roles[]" value="<?= $role['id'] ?>"
+         id="role-<?= $role['id'] ?>"
+         <?= (isset($_POST['selected_roles']) && in_array($role['id'], $_POST['selected_roles'])) ? 'checked' : '' ?>>
+  <label for="role-<?= $role['id'] ?>">
+    <strong><?= htmlspecialchars($role['name']) ?></strong> - <?= htmlspecialchars($role['type']) ?>
+  </label>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -212,6 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div id="attendance">
                 <label>Can you attend a meeting before the event?</label>
+                <!--
                 <label>
                     <input type="radio" name="attendance" value="Yes"> Yes
                 </label>
@@ -221,11 +259,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <label>
                     <input type="radio" name="attendance" value="No"> No
                 </label>
+                -->
+
+                <label>
+  <input type="radio" name="attendance" value="Yes" 
+         <?= (isset($_POST['attendance']) && $_POST['attendance'] === 'Yes') ? 'checked' : '' ?>>
+  Yes
+</label>
+
+
+<label>
+  <input type="radio" name="attendance" value="Maybe" 
+         <?= (isset($_POST['attendance']) && $_POST['attendance'] === 'Maybe') ? 'checked' : '' ?>>
+  Maybe
+</label>
+
+
+<label>
+  <input type="radio" name="attendance" value="No" 
+         <?= (isset($_POST['attendance']) && $_POST['attendance'] === 'No') ? 'checked' : '' ?>>
+  No
+</label>
             </div>
 
             <div id="add-comments">
                 <label for="comment">Additional comments</label>
-                <textarea id="comment" rows="3" maxlength="500" name="comment"></textarea>
+                <textarea id="comment" rows="3" maxlength="500" name="comment"><?= htmlspecialchars($_POST['comment'] ?? '') ?></textarea>
             </div>
 
             <div class="form-buttons">

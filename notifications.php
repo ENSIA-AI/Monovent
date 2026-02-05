@@ -134,9 +134,45 @@ $notifications = $stmt->fetchAll();
             color: #ff6b6b;
             transform: scale(1.05);
         }
+        .alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    text-align: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    min-width: 300px;
+}
+.alert-error {
+    background-color: #f44336;
+    color: white;
+}
+.alert-success {
+    background-color: #4CAF50;
+    color: white;
+}
     </style>
 </head>
 <body>
+    <!-- Add this section at the top of notifications.php -->
+<?php if (!empty($_SESSION['success'])): ?>
+<div class="alert alert-success">
+    <?= htmlspecialchars($_SESSION['success']) ?>
+</div>
+<?php unset($_SESSION['success']); ?>
+<?php endif; ?>
+
+<?php if (!empty($_SESSION['error'])): ?>
+<div class="alert alert-error">
+    <?= htmlspecialchars($_SESSION['error']) ?>
+</div>
+<?php unset($_SESSION['error']); ?>
+<?php endif; ?>
 
     <!-- Exact same header as home.php -->
     <header>
@@ -221,6 +257,21 @@ $notifications = $stmt->fetchAll();
     <footer>
         <p>&copy; 2025 Monovent. All rights reserved.</p>
     </footer>
+
+
+    <script>
+// Auto-hide alerts after 3 seconds
+setTimeout(function() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function(alert) {
+        alert.style.transition = 'opacity 0.5s';
+        alert.style.opacity = '0';
+        setTimeout(function() {
+            alert.remove();
+        }, 500);
+    });
+}, 3000);
+</script>
 
 </body>
 </html>

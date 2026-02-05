@@ -134,12 +134,24 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
             */
     }
 }
-
+/*
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
     header("Location: addevent.php");
     exit();
 }
+    */
+
+
+
+
+
+
+if (!empty($errors)) {
+    $validation_errors = $errors; // Keep errors in local scope
+    // DO NOT redirect - stay on page to repopulate fields
+} else {
+    // ... [keep your existing try/catch block here] ...
 
 
 try{
@@ -190,7 +202,7 @@ try{
     exit();
 }
 }
-
+}
 ?>
 
 
@@ -230,6 +242,14 @@ try{
 </head>
 
 <body>
+
+<?php if (!empty($validation_errors)): ?>
+<div class="alert alert-error" style="background-color: #f44336; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
+    <?= implode('<br>', array_map('htmlspecialchars', $validation_errors)) ?>
+</div>
+<?php endif; ?>
+
+
            <?php if (!empty($_SESSION['errors'])): ?>
     <div class="alert alert-error" style="background-color: #f44336; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
         <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
@@ -283,23 +303,23 @@ try{
         <form id="addeventform" method="post" enctype="multipart/form-data">
             <div>
                 <label for="Eventname">Event name</label>
-                <input type="text" id="Eventname" name="Eventname" maxlength="50">
+                <input type="text" id="Eventname" name="Eventname" value="<?= htmlspecialchars($_POST['Eventname'] ?? '') ?>"  maxlength="50" >
             </div>
             <div>
                 <label for="Eventdiscription">Event discription</label>
-                <textarea id="Eventdiscription" name="Eventdiscription" ></textarea>
+                <textarea id="Eventdiscription" name="Eventdiscription" ><?= htmlspecialchars($_POST['Eventdiscription'] ?? '') ?></textarea>
             </div>
             <div>
                 <label for="Eventtime">Event time</label>
-                <input type="time" id="Eventtime" name="Eventtime">
+                <input type="time" id="Eventtime" name="Eventtime" value="<?= htmlspecialchars($_POST['Eventtime'] ?? '') ?>">
             </div>
             <div>
                 <label for="Eventdate">Event date</label>
-                <input type="date" id="Eventdate" name="Eventdate">
+                <input type="date" id="Eventdate" name="Eventdate" value="<?= htmlspecialchars($_POST['Eventdate'] ?? '') ?>">
             </div>
             <div>
                 <label for="Eventlocation">Event location</label>
-                <input type="url" id="Eventlocation" name="Eventlocation">
+                <input type="url" id="Eventlocation" name="Eventlocation"  value="<?= htmlspecialchars($_POST['Eventlocation'] ?? '') ?>">
             </div>
             <div>
                 <label for="addrole-btn">Add roles</label>
@@ -320,19 +340,19 @@ try{
             </div>
             <div>
                 <label for="email">email</label>
-                <input type="email" id="email" name="email">
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
             </div>
             <div>
                 <label for="phone">phone</label>
-                <input type="text" id="phone" name="phone">
+                <input type="text" id="phone" name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
             </div>
             <div>
                 <label for="linkedin">linkedin</label>
-                <input type="url" id="linkedin" name="linkedin">
+                <input type="url" id="linkedin" name="linkedin" value="<?= htmlspecialchars($_POST['linkedin'] ?? '') ?>">
             </div>
             <div>
                 <label for="Instagram">Instagram</label>
-                <input type="url" id="Instagram" name="Instagram">
+                <input type="url" id="Instagram" name="Instagram" value="<?= htmlspecialchars($_POST['Instagram'] ?? '') ?>">
             </div>
 
             <div class="form-buttons">
