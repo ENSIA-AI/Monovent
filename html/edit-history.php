@@ -167,12 +167,12 @@ if (isset($_POST['save'])) {
 
             <p>
                 <label>LinkedIn:</label>
-                <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin']); ?>">
+               <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin'] ?? ''); ?>">
             </p>
 
             <p>
                 <label>Instagram:</label>
-                <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram']); ?>">
+                <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram'] ?? ''); ?>">
             </p>
 
             <div class="button-section">
