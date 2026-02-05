@@ -1,5 +1,6 @@
 <?php
-// reset_password.php
+// reset_password_process.php
+session_start();
 require_once "../config/db.php";
 
 $errors = [];
@@ -7,14 +8,21 @@ $success = false;
 
 // Handle POST request
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Get form inputs
-    $email = trim($_POST['email'] ?? '');
+    // Get email from URL parameter (passed from forgot password page)
+    $email = isset($_GET['email']) ? trim($_GET['email']) : '';
+    
+    // If no email in URL, check session or POST
+    if (!$email && isset($_SESSION['reset_email'])) {
+        $email = $_SESSION['reset_email'];
+    }
+    
+    // Get passwords from form
     $newPassword = $_POST['newPassword'] ?? '';
     $confirmPassword = $_POST['confirmPassword'] ?? '';
 
     // Validate inputs
     if (!$email) {
-        $errors[] = "Email address is required.";
+        $errors[] = "Email address is missing. Please start over.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Invalid email address.";
     }
@@ -52,8 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 if ($updateStmt->execute([$hashedPassword, $email])) {
                     $success = true;
-                    // Redirect to index after 2 seconds
-                    header("Refresh: 2; url=/Monovent/index.php");
+                    $_SESSION['success'] = "Password reset successfully!";
+                    unset($_SESSION['reset_email']); // Clear the email from session
+                    // Redirect to index
+                    header("Location: /Monovent/index.php");
+                    exit;
                 } else {
                     $errors[] = "Failed to reset password. Please try again.";
                 }
@@ -64,18 +75,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Return JSON response for AJAX or redirect back on error
+// If there are errors, redirect back with error message
 if (!empty($errors)) {
-    // If form was submitted via normal POST, redirect back with error
     $_SESSION['errors'] = $errors;
     header("Location: reset_password.html");
     exit;
 }
 
+// If success, redirect to index
 if ($success) {
-    // Password successfully reset, redirect to index
-    $_SESSION['success'] = "Password reset successfully!";
     header("Location: /Monovent/index.php");
     exit;
 }
+
+// Fallback - should not reach here
+header("Location: reset_password.html");
+exit;
 ?>

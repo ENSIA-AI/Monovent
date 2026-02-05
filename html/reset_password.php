@@ -59,13 +59,6 @@
       <!-- ===== Input Fields ===== -->
       <div class="form-inputs">
         <input 
-          type="email"
-          name="email" 
-          class="input-field" 
-          placeholder="Email Address"
-          required
-        />
-        <input 
           type="password" 
           name="newPassword" 
           class="input-field" 
@@ -95,33 +88,17 @@
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('resetPasswordForm');
         const errorMsg = document.getElementById('errorMessage');
-        const successMsg = document.getElementById('successMessage');
         const newPasswordInput = document.querySelector('input[name="newPassword"]');
         const confirmPasswordInput = document.querySelector('input[name="confirmPassword"]');
-        const emailInput = document.querySelector('input[name="email"]');
 
         form.addEventListener('submit', function(e) {
             e.preventDefault();
 
             // Clear previous messages
             errorMsg.classList.remove('show');
-            successMsg.classList.remove('show');
 
-            const email = emailInput.value.trim();
             const newPassword = newPasswordInput.value.trim();
             const confirmPassword = confirmPasswordInput.value.trim();
-
-            // Validate email
-            if (!email) {
-                showError('Please enter your email address');
-                return;
-            }
-
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                showError('Please enter a valid email address');
-                return;
-            }
 
             // Validate password
             if (!newPassword) {
