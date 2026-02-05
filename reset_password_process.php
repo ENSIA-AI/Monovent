@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['success'] = "Password reset successfully!";
                     unset($_SESSION['reset_email']); // Clear the email from session
                     // Redirect to index
-                    header("Location: /Monovent/index.php");
+                    header("Location:  ../Monovent/index.php");
                     exit;
                 } else {
                     $errors[] = "Failed to reset password. Please try again.";
@@ -78,17 +78,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // If there are errors, redirect back with error message
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
-    header("Location: reset_password.html");
+    header("Location: reset_password.php");
     exit;
 }
 
 // If success, redirect to index
 if ($success) {
-    header("Location: /Monovent/index.php");
+    header("Location: ../Monovent/index.php");
     exit;
 }
 
 // Fallback - should not reach here
-header("Location: reset_password.html");
+header("Location: reset_password.php");
 exit;
 ?>
