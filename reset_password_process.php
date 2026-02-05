@@ -69,7 +69,7 @@ if (empty($errors)) {
                 unset($_SESSION['reset_email']);
                 
                 // Redirect to signin page
-                header("Location: ../html/signin.html");
+                header("Location: ../html/signin.php");
                 exit;
             } else {
                 $_SESSION['errors'] = ["Failed to reset password. Please try again."];
