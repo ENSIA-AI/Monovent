@@ -89,7 +89,7 @@ if (isset($_POST['save'])) {
         $params = [$name, $description, $date, $time, $location, $email, $phone, $linkedin_url, $instagram_url, $image_url, $event_id];
 
         if ($stmt->execute($params)) {
-            header("Location: /Monovent/html/edit-history.php?id={$event_id}&msg=updated");
+            header("Location: /Monovent/html/user_profile.php");
             exit;
         } else {
             $errors[] = "Failed to update event.";
