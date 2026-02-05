@@ -1,137 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="../Monovent/css/reset_password.css" />
-  <title>Reset Password - Monovent</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - Monovent</title>
+    <link rel="stylesheet" href="css/reset_password.css">
 </head>
 <body>
-  <!-- ===== Decorative Background Elements ===== -->
-  <div class="decoration">
-    <!-- Floating circles -->
-    <div class="shape circle-1 float-animation"></div>
-    <div class="shape circle-2 float-animation delay-1"></div>
-    <div class="shape circle-3 float-animation delay-2"></div>
-    
-    <!-- Tech cards -->
-    <div class="tech-card card-1 float-animation">
-      <span class="tech-icon">💻</span>
-      <div class="tech-text">Tech Event</div>
+    <div class="page-container">
+        <div class="resetPassword-form">
+            <div class="form-header">
+                <h1 class="form-title">Reset Password</h1>
+            </div>
+            
+            <?php
+            session_start();
+            if (isset($_SESSION['errors'])) {
+                echo '<div class="error-message show">' . implode('<br>', $_SESSION['errors']) . '</div>';
+                unset($_SESSION['errors']);
+            }
+            if (isset($_SESSION['success'])) {
+                echo '<div class="success-message show">' . $_SESSION['success'] . '</div>';
+                unset($_SESSION['success']);
+            }
+            ?>
+            
+            <form class="form-inputs" action="reset_password_process.php" method="POST">
+                <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
+                <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>
+                <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-submit">Reset Password</button>
+            </form>
+            
+            <div class="redirect-text">
+                Remember your password? <a href="/Monovent/html/signin.html">Sign In</a>
+            </div>
+        </div>
     </div>
     
-    <div class="tech-card card-2 bounce-animation">
-      <span class="tech-icon">🚀</span>
-      <div class="tech-text">Innovation</div>
+    <!-- Decoration elements -->
+    <div class="decoration">
+        <div class="shape circle-1 float-animation"></div>
+        <div class="shape circle-2 pulse-animation delay-1"></div>
+        <div class="shape circle-3 rotate-animation delay-2"></div>
+        
+        <div class="tech-card card-1 slide-in-animation">
+            <span class="tech-icon">💻</span>
+            <span class="tech-text">Tech Event</span>
+        </div>
+        <div class="tech-card card-2 slide-in-animation delay-1">
+            <span class="tech-icon">🚀</span>
+            <span class="tech-text">Innovation</span>
+        </div>
+        <div class="tech-card card-3 slide-in-animation delay-2">
+            <span class="tech-icon">🔬</span>
+            <span class="tech-text">DNA Lab</span>
+        </div>
+        <div class="tech-card card-4 slide-in-animation delay-3">
+            <span class="tech-icon">⚡</span>
+            <span class="tech-text">Dev Summit</span>
+        </div>
+        
+        <div class="mini-icon icon-1 bounce-animation">🔍</div>
+        <div class="mini-icon icon-2 fade-animation">💡</div>
+        <div class="mini-icon icon-3 bounce-animation delay-2">📱</div>
+        <div class="mini-icon icon-4 fade-animation delay-3">🌐</div>
     </div>
-    
-    <div class="tech-card card-3 pulse-animation">
-      <span class="tech-icon">🔬</span>
-      <div class="tech-text">DNA Lab</div>
-    </div>
-    
-    <div class="tech-card card-4 float-animation delay-1">
-      <span class="tech-icon">⚡</span>
-      <div class="tech-text">Dev Summit</div>
-    </div>
-    
-    <!-- Mini icons -->
-    <div class="mini-icon icon-1 rotate-animation">🔍</div>
-    <div class="mini-icon icon-2 bounce-animation">💡</div>
-    <div class="mini-icon icon-3 pulse-animation">📱</div>
-    <div class="mini-icon icon-4 float-animation">🌐</div>
-  </div>
-
-  <!-- ===== Main Container ===== -->
-  <div class="page-container">
-    <!-- ===== Reset Password Form ===== -->
-    <form id="resetPasswordForm" class="resetPassword-form" method="POST" action="reset_password_process.php">
-      
-      <!-- ===== Header Section ===== -->
-      <div class="form-header">
-        <h3 class="form-title">Reset Password</h3>
-      </div>
-
-      <!-- ===== Messages ===== -->
-      <div class="error-message" id="errorMessage"></div>
-      <div class="success-message" id="successMessage"></div>
-
-      <!-- ===== Input Fields ===== -->
-      <div class="form-inputs">
-        <input 
-          type="password" 
-          name="newPassword" 
-          class="input-field" 
-          placeholder="New Password"
-          required
-        />
-        <input 
-          type="password" 
-          name="confirmPassword" 
-          class="input-field" 
-          placeholder="Confirm Password"
-          required
-        />
-      </div>
-
-      <!-- ===== Submit Button ===== -->
-      <button type="submit" class="btn-submit">Reset Password</button>
-
-      <!-- ===== Sign In Redirect ===== -->
-      <p class="redirect-text">
-        Remember your password? <a href="/Monovent/html/signin.html">Sign In</a>
-      </p>
-    </form>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const form = document.getElementById('resetPasswordForm');
-        const errorMsg = document.getElementById('errorMessage');
-        const newPasswordInput = document.querySelector('input[name="newPassword"]');
-        const confirmPasswordInput = document.querySelector('input[name="confirmPassword"]');
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Clear previous messages
-            errorMsg.classList.remove('show');
-
-            const newPassword = newPasswordInput.value.trim();
-            const confirmPassword = confirmPasswordInput.value.trim();
-
-            // Validate password
-            if (!newPassword) {
-                showError('Please enter a new password');
-                return;
-            }
-
-            if (newPassword.length < 8) {
-                showError('Password must be at least 8 characters long');
-                return;
-            }
-
-            if (!confirmPassword) {
-                showError('Please confirm your password');
-                return;
-            }
-
-            if (newPassword !== confirmPassword) {
-                showError('Passwords do not match');
-                confirmPasswordInput.value = '';
-                return;
-            }
-
-            // If validation passes, submit form
-            form.submit();
-        });
-
-        function showError(message) {
-            errorMsg.textContent = message;
-            errorMsg.classList.add('show');
-            window.scrollTo(0, 0);
-        }
-    });
-  </script>
 </body>
 </html>
