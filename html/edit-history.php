@@ -101,82 +101,85 @@ if (isset($_POST['save'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/Monovent/css/style.css">
- <link rel="stylesheet" href="/Monovent/css/edit-history.css">
-<title>Edit Event</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Monovent/css/edit-history.css">
+    <title>Edit Event</title>
 </head>
 <body>
     <div class="container">
-<h1>Edit Event</h1>
+        <h1>Edit Event</h1>
 
-<?php if (!empty($errors)): ?>
-    <ul style="color:red;">
-        <?php foreach($errors as $err): ?>
-            <li><?php echo htmlspecialchars($err); ?></li>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
-
-<form action="edit-event.php" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($event_id); ?>">
-
-    <p>
-        <label>Event Name:</label><br>
-        <input type="text" name="event_name" value="<?php echo htmlspecialchars($event['name']); ?>" required>
-    </p>
-
-    <p>
-        <label>Description:</label><br>
-        <textarea name="event_description" required><?php echo htmlspecialchars($event['description']); ?></textarea>
-    </p>
-
-    <p>
-        <label>Date:</label><br>
-        <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date']); ?>" required>
-    </p>
-
-    <p>
-        <label>Time:</label><br>
-        <input type="time" name="event_time" value="<?php echo htmlspecialchars($event['time']); ?>" required>
-    </p>
-
-    <p>
-        <label>Location:</label><br>
-        <input type="text" name="event_location" value="<?php echo htmlspecialchars($event['location']); ?>" required>
-    </p>
-
-    <p>
-        <label>Image:</label><br>
-        <input type="file" name="event_image">
-        <?php if(!empty($event['image'])): ?>
-            <br>Current: <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" width="100">
+        <?php if (!empty($errors)): ?>
+            <ul style="color:red;">
+                <?php foreach($errors as $err): ?>
+                    <li><?php echo htmlspecialchars($err); ?></li>
+                <?php endforeach; ?>
+            </ul>
         <?php endif; ?>
-    </p>
 
-    <p>
-        <label>Email:</label><br>
-        <input type="email" name="contact_email" value="<?php echo htmlspecialchars($event['contact_email']); ?>" required>
-    </p>
+        <form action="edit-event.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="event_id" value="<?php echo htmlspecialchars($event_id); ?>">
 
-    <p>
-        <label>Phone:</label><br>
-        <input type="tel" name="contact_phone" value="<?php echo htmlspecialchars($event['contact_phone']); ?>" required>
-    </p>
+            <p>
+                <label>Event Name:</label>
+                <input type="text" name="event_name" value="<?php echo htmlspecialchars($event['name']); ?>" required>
+            </p>
 
-    <p>
-        <label>LinkedIn:</label><br>
-        <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin']); ?>">
-    </p>
+            <p>
+                <label>Description:</label>
+                <textarea name="event_description" required><?php echo htmlspecialchars($event['description']); ?></textarea>
+            </p>
 
-    <p>
-        <label>Instagram:</label><br>
-        <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram']); ?>">
-    </p>
+            <p>
+                <label>Date:</label>
+                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date']); ?>" required>
+            </p>
 
-    <button type="submit" name="save">Save Changes</button>
-    <button type="submit" name="delete" onclick="return confirm('Are you sure you want to delete this event?');">Delete Event</button>
-</form>
-        </div>
+            <p>
+                <label>Time:</label>
+                <input type="time" name="event_time" value="<?php echo htmlspecialchars($event['time']); ?>" required>
+            </p>
+
+            <p>
+                <label>Location:</label>
+                <input type="text" name="event_location" value="<?php echo htmlspecialchars($event['location']); ?>" required>
+            </p>
+
+            <p>
+                <label>Image:</label>
+                <input type="file" name="event_image">
+                <?php if(!empty($event['image'])): ?>
+                    <div style="margin-top: 10px; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem;">Current:</div>
+                    <img src="/Monovent/<?php echo htmlspecialchars($event['image']); ?>" class="eventimage">
+                <?php endif; ?>
+            </p>
+
+            <p>
+                <label>Email:</label>
+                <input type="email" name="contact_email" value="<?php echo htmlspecialchars($event['contact_email']); ?>" required>
+            </p>
+
+            <p>
+                <label>Phone:</label>
+                <input type="tel" name="contact_phone" value="<?php echo htmlspecialchars($event['contact_phone']); ?>" required>
+            </p>
+
+            <p>
+                <label>LinkedIn:</label>
+                <input type="url" name="contact_linkedin" value="<?php echo htmlspecialchars($event['contact_linkedin']); ?>">
+            </p>
+
+            <p>
+                <label>Instagram:</label>
+                <input type="url" name="contact_instagram" value="<?php echo htmlspecialchars($event['contact_instagram']); ?>">
+            </p>
+
+            <div class="button-section">
+                <button type="submit" name="save">Save Changes</button>
+                <button type="submit" name="delete" onclick="return confirm('Are you sure you want to delete this event?');">Delete Event</button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
