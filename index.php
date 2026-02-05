@@ -18,10 +18,11 @@ session_start();
             right: 0;
             z-index: 10000;
             text-align: center;
-            padding: 15px 20px;
+            padding: 20px 0px;
             font-size: 16px;
             font-weight: bold;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin: 100px;
         }
         
         .alert-error {
@@ -37,18 +38,18 @@ session_start();
 </head>
 
 <body>
-        <?php if (!empty($_SESSION['signup_success'])): ?>
+        <?php if (!empty($_SESSION['success'])): ?>
         <div class="alert alert-success">
-            <?= htmlspecialchars($_SESSION['signup_success']) ?>
+            <?= htmlspecialchars($_SESSION['success']) ?>
         </div>
-        <?php unset($_SESSION['signup_success']); ?>
+        <?php unset($_SESSION['success']); ?>
     <?php endif; ?>
 
-    <?php if (!empty($_SESSION['signin_success'])): ?>
+    <?php if (!empty($_SESSION['success'])): ?>
         <div class="alert alert-success">
-            <?= htmlspecialchars($_SESSION['signin_success']) ?>
+            <?= htmlspecialchars($_SESSION['success']) ?>
         </div>
-        <?php unset($_SESSION['signin_success']); ?>
+        <?php unset($_SESSION['success']); ?>
     <?php endif; ?>
 
     <?php if (!empty($_SESSION['error'])): ?>

@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validate
     if (empty($experience) || empty($motivation) || empty($attendance) || empty($selected_roles)) {
-        $_SESSION['join_error'] = "All fields are required.";
+        $_SESSION['join_error'] = "You should fill all the form.";
         header("Location: joinevent.php?event_id=$event_id");
         exit();
     }
