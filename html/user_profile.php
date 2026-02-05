@@ -44,18 +44,34 @@ $stmt = $pdo->prepare("
 $stmt->execute([$profile_user_id]);
 $skills = $stmt->fetchAll(PDO::FETCH_COLUMN); // gives array of skill names
 
-$all_languages = [
-    1 => ['name' => 'English', 'flag' => '🇬🇧'],
-    2 => ['name' => 'French',  'flag' => '🇫🇷'],
-    3 => ['name' => 'Arabic',  'flag' => '🇩🇿'],
-    4 => ['name' => 'Spanish', 'flag' => '🇪🇸'],
-    5 => ['name' => 'German',  'flag' => '🇩🇪'],
-    6 => ['name' => 'Italian', 'flag' => '🇮🇹'],
-    7 => ['name' => 'Portuguese', 'flag' => '🇵🇹'],
-    8 => ['name' => 'Chinese', 'flag' => '🇨🇳'],
-    9 => ['name' => 'Japanese', 'flag' => '🇯🇵'],
-    10 => ['name' => 'Russian', 'flag' => '🇷🇺']
-];
+// Fetch all languages from database
+$stmt = $pdo->query("SELECT id, name FROM languages ORDER BY id");
+$all_languages = [];
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    $all_languages[$row['id']] = [
+        'name' => $row['name'],
+        'flag' => getFlagForLanguage($row['name'])
+    ];
+}
+
+// Helper function for flags
+function getFlagForLanguage($languageName)
+{
+    $flags = [
+        'English' => '🇬🇧',
+        'French' => '🇫🇷',
+        'Arabic' => '🇩🇿',
+        'Spanish' => '🇪🇸',
+        'German' => '🇩🇪',
+        'Italian' => '🇮🇹',
+        'Portuguese' => '🇵🇹',
+        'Chinese' => '🇨🇳',
+        'Japanese' => '🇯🇵',
+        'Russian' => '🇷🇺'
+    ];
+    return $flags[$languageName] ?? '🏳️';
+}
+
 // Fetch languages
 $stmt = $pdo->prepare("
     SELECT l.name 
@@ -68,10 +84,11 @@ $languages = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 $user_language_ids = [];
 foreach ($languages as $langName) {
-    foreach ($all_languages as $id => $lang) {
-        if ($lang['name'] === $langName) {
-            $user_language_ids[] = $id;
-        }
+    $stmt = $pdo->prepare("SELECT id FROM languages WHERE name = ?");
+    $stmt->execute([$langName]);
+    $langId = $stmt->fetchColumn();
+    if ($langId) {
+        $user_language_ids[] = $langId;
     }
 }
 
