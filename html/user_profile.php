@@ -2,6 +2,10 @@
 session_start();
 require_once "../config/db.php"; // database connection
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: signup.php");
+    exit();
+}
 /*if (!isset($_SESSION['user_id'])) {
     // TEMPORARY for development only
     $_SESSION['user_id'] = 1;
@@ -108,12 +112,13 @@ SELECT r.id, r.reviewer_id, r.rating, r.comment, r.created_at,
 $stmt->execute([$user_id]);
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch latest 4 events the user joined
+// Fetch latest 4 events the user joined WHERE STATUS = 'accepted'
 $stmtPortfolio = $pdo->prepare("
     SELECT e.* 
     FROM events e
     JOIN applications a ON e.id = a.event_id
-    WHERE a.user_id = ?
+    WHERE a.user_id = ? 
+    AND a.status = 'accepted'  -- ONLY ACCEPTED APPLICATIONS
     GROUP BY e.id
     ORDER BY a.created_at DESC
     LIMIT 4
@@ -210,7 +215,9 @@ $defaults = [
                 <p style="color: #aaaaaa; font-size: 14px;"><?= htmlspecialchars($user['qualifications']) ?></p>
                 <p> <img class="university-icon" src="/Monovent/img/icons/university_icon.svg" alt="university"><?= htmlspecialchars($user['university']) ?>
                 </p>
-                <button onclick="location.href='/Monovent/html/edit-profile.php'">Edit</button>
+                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $user_id): ?>
+                    <button onclick="location.href='/Monovent/html/edit-profile.php'">Edit</button>
+                <?php endif; ?>
             </div>
 
         </div>
@@ -456,7 +463,7 @@ $defaults = [
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">Portfolio</h1>
-                    <a href="portfolio-full.php" class="see-all-link">See All</a>
+                    <a href="portfolio-full.php?user_id=<?= $user_id ?>" class="see-all-link">See All</a>
                 </div>
 
                 <div class="cards-container">
