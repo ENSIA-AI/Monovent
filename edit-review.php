@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $review_id = (int)($_POST['id'] ?? 0);
 $rating    = (int)($_POST['rating'] ?? 0);
 $comment   = trim($_POST['comment'] ?? '');
-$user_id  = $_SESSION['user_id'];
+$profile_user_id  = $_SESSION['user_id'];
 
 if ($review_id <= 0 || $rating < 1 || $rating > 5 || $comment === '') {
     echo json_encode(['success' => false, 'message' => 'Invalid data']);
@@ -30,7 +30,7 @@ $stmt = $pdo->prepare("
     SET rating = ?, comment = ?
     WHERE id = ? AND reviewer_id = ?
 ");
-$stmt->execute([$rating, $comment, $review_id, $user_id]);
+$stmt->execute([$rating, $comment, $review_id, $profile_user_id]);
 
 /* Get reviewee */
 $stmt = $pdo->prepare("SELECT reviewee_id FROM reviews WHERE id = ?");
