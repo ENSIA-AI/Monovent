@@ -107,6 +107,7 @@ if (isset($_POST['save'])) {
 <title>Edit Event</title>
 </head>
 <body>
+    <div class="container">
 <h1>Edit Event</h1>
 
 <?php if (!empty($errors)): ?>
@@ -176,5 +177,6 @@ if (isset($_POST['save'])) {
     <button type="submit" name="save">Save Changes</button>
     <button type="submit" name="delete" onclick="return confirm('Are you sure you want to delete this event?');">Delete Event</button>
 </form>
+        </div>
 </body>
 </html>
