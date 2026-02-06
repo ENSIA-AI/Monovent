@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - Monovent</title>
-    <link rel="stylesheet" href="../css/reset_pasword.css">
+    <link rel="stylesheet" href="/Monovent/css/reset_pasword.css">
 </head>
 <body>
     <div class="page-container">
