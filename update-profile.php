@@ -43,10 +43,6 @@ try {
     $skills = $_POST['skills'] ?? [];
     $languages = $_POST['languages'] ?? [];
 
-    // ======================
-    // YOUR VALIDATION RULES (from edit-profile.php)
-    // ======================
-
     // Full Name
     if (empty($fullName)) {
         $errors[] = "Full name is required";
@@ -124,13 +120,10 @@ try {
         echo json_encode(['status' => 'error', 'message' => implode(', ', $errors)]);
         exit;
     }
-    // ======================
-    // PROFILE PICTURE UPLOAD - SIMPLE SOLUTION
-    // ======================
+    // PROFILE PICTURE UPLOAD 
     $profilePicturePath = null;
 
     if (!empty($_FILES['profile_picture']['name']) && $_FILES['profile_picture']['error'] === UPLOAD_ERR_OK) {
-        // Use your existing img folder
         $folder = 'img/';  // Relative to Monovent root
 
         // Validate file
@@ -173,13 +166,7 @@ try {
             error_log("Failed to move uploaded file! Error: " . $_FILES['profile_picture']['error']);
         }
     }
-    // ======================
     // UPDATE USERS TABLE
-    // ======================
-    // NOTE: You have mismatched column names! Let's fix them:
-    // Your form has: github, twitter, instagram, linkedin, facebook, pinterest
-    // Your DB has: github_url, twit_url, instagram_url, linkedin_url, fb_url, pin_url
-
     $sql = "UPDATE users SET 
                 full_name = :full_name,
                 phone = :phone,
@@ -234,9 +221,7 @@ try {
 
     $stmt->execute($params);
 
-    // ======================
     // UPDATE SKILLS
-    // ======================
     // Delete existing skills
     $stmt = $pdo->prepare("DELETE FROM user_skills WHERE user_id = ?");
     $stmt->execute([$userId]);
@@ -274,9 +259,7 @@ try {
         }
     }
 
-    // ======================
     // UPDATE LANGUAGES
-    // ======================
     // Delete existing languages
     $stmt = $pdo->prepare("DELETE FROM user_languages WHERE user_id = ?");
     $stmt->execute([$userId]);

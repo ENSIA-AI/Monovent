@@ -483,7 +483,6 @@ $defaults = [
 
             <div class="section-divider">---</div>
 
-            <!-- Replace the entire History section in user_profile.html -->
             <div class="portfolio-section">
                 <div class="section-header">
                     <h1 class="section-main-title">History</h1>
