@@ -21,9 +21,8 @@ $stmt->execute([$user_id]);
 $portfolio = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 foreach ($portfolio as &$item) {
-    // Optional: add tags/categories dynamically if you have them in DB
-    $item['tags'] = []; // or fetch from another table
-    $item['category'] = 'web'; // or dynamic
+    $item['tags'] = []; 
+    $item['category'] = 'web'; 
 }
 
 header('Content-Type: application/json');

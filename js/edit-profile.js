@@ -231,7 +231,7 @@ if (addLanguageBtn) {
                 // SHOW ERROR MESSAGE FOR DUPLICATE
                 showNotification(languageName + ' is already selected', 'error');
                 
-                // Optional: Highlight the already selected language
+                //  Highlight the already selected language
                 const duplicateTag = Array.from(existingLanguages).find(lang => lang.dataset.id === languageId);
                 if (duplicateTag) {
                     duplicateTag.style.animation = 'none';
