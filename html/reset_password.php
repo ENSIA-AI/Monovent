@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,17 +17,18 @@
             </div>
             
             <?php
-            session_start();
-            if (isset($_SESSION['errors'])) {
+            // Display errors
+            if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0) {
                 echo '<div class="error-message show">' . implode('<br>', $_SESSION['errors']) . '</div>';
                 unset($_SESSION['errors']);
             }
+            // Display success
             if (isset($_SESSION['success'])) {
                 echo '<div class="success-message show">' . $_SESSION['success'] . '</div>';
                 unset($_SESSION['success']);
             }
             ?>
-            
+
             <form class="form-inputs" action="../php/reset_password_process.php" method="POST">
                 <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
                 <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>

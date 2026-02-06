@@ -1,88 +1,77 @@
 <?php
-ob_start(); // Start output buffering
+ob_start();
 session_start();
-require_once "../config/db.php";
+require_once "../config/db.php"; // Make sure your db.php sets up $pdo correctly
 
+// Initialize errors array
 $errors = [];
-$success = false;
 
-// Get email from POST (passed from form)
+// Get POST values
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-
-// Get passwords from form
 $newPassword = $_POST['newPassword'] ?? '';
 $confirmPassword = $_POST['confirmPassword'] ?? '';
 
-// Validate inputs
+// Validate email
 if (!$email) {
-    $_SESSION['errors'] = ["Email address is missing. Please start over."];
-    header("Location: ../html/reset_password.php");
-    exit;
+    $errors[] = "Email address is missing. Please start over.";
 } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $_SESSION['errors'] = ["Invalid email address."];
-    header("Location: ../html/reset_password.php");
-    exit;
+    $errors[] = "Invalid email address.";
 }
 
+// Validate passwords
 if (!$newPassword) {
-    $_SESSION['errors'] = ["New password is required."];
-    header("Location: ../html/reset_password.php?email=" . urlencode($email));
-    exit;
+    $errors[] = "New password is required.";
 } elseif (strlen($newPassword) < 8) {
-    $_SESSION['errors'] = ["Password must be at least 8 characters long."];
-    header("Location: ../html/reset_password.php?email=" . urlencode($email));
-    exit;
+    $errors[] = "Password must be at least 8 characters long.";
 }
 
 if (!$confirmPassword) {
-    $_SESSION['errors'] = ["Please confirm your password."];
-    header("Location: ../html/reset_password.php?email=" . urlencode($email));
-    exit;
+    $errors[] = "Please confirm your password.";
 }
 
 if ($newPassword !== $confirmPassword) {
-    $_SESSION['errors'] = ["Passwords do not match."];
+    $errors[] = "Passwords do not match.";
+}
+
+// If there are validation errors, redirect back
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
     header("Location: ../html/reset_password.php?email=" . urlencode($email));
     exit;
 }
 
-// If no validation errors
-if (empty($errors)) {
-    try {
-        // Check if user exists
-        $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
-        $stmt->execute([$email]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-        
-        if (!$user) {
-            $_SESSION['errors'] = ["User with this email address not found."];
-            header("Location: ../html/reset_password.php");
-            exit;
-        } else {
-            // Hash the new password
-            $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
-            
-            // Update password in database - using 'password' column (not 'password_hash')
-            $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
-            if ($updateStmt->execute([$hashedPassword, $email])) {
-                $_SESSION['success'] = "Password reset successfully!";
-                unset($_SESSION['reset_email']);
-                
-                // Redirect to signin page
-                header("Location: ../html/signin.php");
-                exit;
-            } else {
-                $_SESSION['errors'] = ["Failed to reset password. Please try again."];
-                header("Location: ../html/reset_password.php?email=" . urlencode($email));
-                exit;
-            }
-        }
-    } catch (Exception $e) {
-        $_SESSION['errors'] = ["An error occurred. Please try again later."];
+// Process password reset
+try {
+    // Check if user exists
+    $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$user) {
+        $_SESSION['errors'] = ["User with this email address not found."];
+        header("Location: ../html/reset_password.php");
+        exit;
+    }
+
+    // Hash the new password
+    $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+
+    // Update password in database
+    $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
+    if ($updateStmt->execute([$hashedPassword, $email])) {
+        $_SESSION['success'] = "Password reset successfully!";
+        header("Location: ../html/signin.html"); // Redirect to sign-in page
+        exit;
+    } else {
+        $_SESSION['errors'] = ["Failed to reset password. Please try again."];
         header("Location: ../html/reset_password.php?email=" . urlencode($email));
         exit;
     }
+} catch (Exception $e) {
+    $_SESSION['errors'] = ["An error occurred: " . $e->getMessage()];
+    header("Location: ../html/reset_password.php?email=" . urlencode($email));
+    exit;
 }
 
-ob_end_flush(); // Flush output buffer
+ob_end_flush();
 ?>
