@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+<?php session_start(); ?><!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,6 +8,17 @@
   <link rel="stylesheet" href="/Monovent/css/signup.css" />
 </head>
 <body>
+  <?php
+if (!empty($_SESSION['errors'])) {
+    echo '<div style="background:#ffe5e5; color:#900; padding:10px; margin-bottom:15px; border-radius:5px;">';
+    foreach ($_SESSION['errors'] as $error) {
+        echo "<p>• $error</p>";
+    }
+    echo '</div>';
+    unset($_SESSION['errors']);
+}
+?>
+
   <div class="container">
     <form id="loginForm" class="form-box" action="/Monovent/signup_process.php" method="POST">
       <h2>Create account</h2>
