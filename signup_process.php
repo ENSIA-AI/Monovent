@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $raw_password   = $_POST['password'] ?? '';
     $phone          = clean($_POST['phone'] ?? '');
     $date_of_birth  = $_POST['date_of_birth'] ?? '';
-    $qualification  = clean($_POST['qualification'] ?? '');
+    $qualifications  = clean($_POST['qualifications'] ?? '');
     $university     = clean($_POST['university'] ?? '');
 
 
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password_hash = password_hash($raw_password, PASSWORD_DEFAULT);
 
     $stmt = $pdo->prepare("
-        INSERT INTO users (full_name, email, password_hash, phone, date_of_birth, qualification, university, created_at)
+        INSERT INTO users (full_name, email, password_hash, phone, date_of_birth, qualifications, university, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
     ");
 
@@ -103,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password_hash,
         $phone,
         $date_of_birth,
-        $qualification,
+        $qualifications,
         $university
     ]);
 
