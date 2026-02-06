@@ -32,29 +32,13 @@ $notifications = $stmt->fetchAll();
     <title>Notifications - MONOVENT</title>
     <link rel="stylesheet" href="/Monovent/css/home.css">
     <style>
-        /* Override section padding for notifications */
-        /*
-        #notifications-section {
-            padding: 40px;
-            text-align: left;
-        }
-
-        .notification {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-left: 4px solid #39aaff;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-            */
 
 
         #notifications-section {
-        padding-top: 120px; /* Critical: pushes content below fixed header */
+        padding-top: 120px; 
         width: 1200px;
         margin: 170px 80px 80px 80px;
-        padding: 50px 20px; /* optional: keeps text from edge */
+        padding: 50px 20px; 
     }
 
     .notification {
@@ -64,7 +48,7 @@ $notifications = $stmt->fetchAll();
         margin-bottom: 20px;
         border-left: 4px solid #39aaff;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        width: 100%; /* ensure full width */
+        width: 100%; 
     }
 
         .notification:hover {
@@ -159,7 +143,7 @@ $notifications = $stmt->fetchAll();
     </style>
 </head>
 <body>
-    <!-- Add this section at the top of notifications.php -->
+    
 <?php if (!empty($_SESSION['success'])): ?>
 <div class="alert alert-success">
     <?= htmlspecialchars($_SESSION['success']) ?>
@@ -174,7 +158,6 @@ $notifications = $stmt->fetchAll();
 <?php unset($_SESSION['error']); ?>
 <?php endif; ?>
 
-    <!-- Exact same header as home.php -->
     <header>
         <h1>MONOVENT</h1>
         <nav>
@@ -194,9 +177,6 @@ $notifications = $stmt->fetchAll();
         <h1 style="color: #fff; margin-bottom: 20px; background: linear-gradient(45deg, #fff, #39aaff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
             Notifications
         </h1>
-<!--
-        <a href="index.php" class="back-link">← Back to Home</a>
--->
 
         <?php if ($notifications): ?>
             <?php foreach ($notifications as $notif): ?>
@@ -205,7 +185,6 @@ $notifications = $stmt->fetchAll();
                     <small><?= $notif['created_at'] ?> • From: <?= htmlspecialchars($notif['actor_name']) ?></small>
 
                     <?php if ($notif['type'] === 'application'): 
-                        // Fetch full application data
                         $stmt = $pdo->prepare("
                             SELECT a.*, u.full_name as applicant_name, u.id as applicant_id
                             FROM applications a

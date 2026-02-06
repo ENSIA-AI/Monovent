@@ -102,17 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
             // if two roles have the same name , they gonna be removed by id
             addedRoles = addedRoles.filter(role => role.id !== id);
 
-            /*
-            const hiddenInputs = document.querySelectorAll('.role-hidden');
-            if (hiddenInputs.length >= 3) {
-                // Remove the last 3 (most recently added)
-                
-                for (let i = 0; i < 3; i++) {
-                    hiddenInputs[hiddenInputs.length - 1 - i].remove();
-                }
-            }
-                */
-
             const hiddenInputs = document.querySelectorAll(
                 `.role-hidden[data-role-id="${id}"]`
             );

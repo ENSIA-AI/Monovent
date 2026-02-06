@@ -1,7 +1,6 @@
-/* add.css */
+
 @import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-/* === Reset Defaults === */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -30,12 +29,9 @@ html {
     background-blend-mode: overlay;
     background-color: rgba(0, 0, 0, 0.3);
     color: #fff;
-    /*
-    animation: fadeIn 1s ease-in-out;
-    */
+
 }
 
-/* === Header Styles === */
 header {
     width: 100%;
     max-width: 1200px;
@@ -93,7 +89,7 @@ nav ul li a:hover {
     text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
 }
 
-/* === Main Form Section === */
+
 #addevent {
     width: 100%;
     max-width: 800px;
@@ -124,7 +120,7 @@ nav ul li a:hover {
     font-size: 2.2rem;
 }
 
-/* === Form Styles === */
+
 #addeventform {
     display: flex;
     flex-direction: column;
@@ -165,7 +161,7 @@ input::placeholder, textarea::placeholder {
     color: rgba(255, 255, 255, 0.6);
 }
 
-/* File input styling */
+
 input[type="file"] {
     padding: 10px;
     background: rgba(255, 255, 255, 0.1);
@@ -178,7 +174,7 @@ input[type="file"]:hover {
     border-color: #39aaff;
 }
 
-/* Role section styling */
+
 #addrole-btn {
     width: 40px;
     height: 40px;
@@ -298,7 +294,7 @@ small {
     white-space: pre-line;
 }
 
-/* Validation styles */
+
 input.success, textarea.success, #addrole.success {
     border-color: #39aaff;
     box-shadow: 0 0 5px rgba(57, 170, 255, 0.5);
