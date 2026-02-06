@@ -137,17 +137,6 @@ session_start();
                 <a href="eventdetails.php?event_id=<?= $event['id'] ?>">see details</a>
             </div>
         <?php endwhile; ?>
-
-            <!--
-            IT WILL BE ADDED 
-            <div class="eventcard">
-                <img src="/image/page1/eventimage.jpeg">
-                <h3>event title</h3>
-                <h3>event date</h3>
-                <p>event discription here</p>
-                <a href="/html/details.html">see details</a>
-            </div>
-            -->
         </div>
     </section>
 
@@ -196,6 +185,4 @@ session_start();
             });
         }, 3000);
     </script>
-<!-- <script src="/Monovent/js/home2.js"></script>
-        -->
 </html>

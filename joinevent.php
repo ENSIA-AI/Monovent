@@ -116,8 +116,9 @@ if ($validation_error) {
 
         $pdo->commit();
 
-        $_SESSION['join_success'] = "Successfully joined the event!";
-        header("Location: joinevent.php?event_id=" . $event_id);
+        $_SESSION['success'] = "Successfully joined the event!";
+        //header("Location: joinevent.php?event_id=" . $event_id);
+        header("Location: /Monovent/index.php#exploreevent"); 
         exit();
     } catch (Exception $e) {
         $pdo->rollback();

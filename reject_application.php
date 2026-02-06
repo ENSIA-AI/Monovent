@@ -40,7 +40,7 @@ $stmt = $pdo->prepare("
 $message = "Your application to \"{$app['event_name']}\" was rejected.";
 $stmt->execute([$app['user_id'], $user_id, $application_id, $message]);
 
-// EDITED: DELETE THE NOTIFICATION FROM EVENT OWNER'S VIEW
+// DELETE THE NOTIFICATION FROM EVENT OWNER'S VIEW
 $stmt = $pdo->prepare("DELETE FROM notifications WHERE type = 'application' AND related_id = ? AND user_id = ?");
 $stmt->execute([$application_id, $user_id]);
 

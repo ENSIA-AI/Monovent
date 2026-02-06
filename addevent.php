@@ -27,28 +27,14 @@ $Instagram = trim($_POST['Instagram']);
 if(empty($Eventname) ||empty($Eventdisc) ||empty($Eventtime) ||empty($Eventdate) ||empty($Eventlocation) ||empty($email) ||empty($phone) ||empty($linkedin) ||empty($Instagram)){
     $errors[] = "you need to fill all the required information"; 
 }
-//if (strtotime($Eventdate) < strtotime(date('Y-m-d'))) {
-//    $errors[] = "Date cannot be in the past.";
-//}
+
 if (!empty($Eventdate) && strtotime($Eventdate) < strtotime(date('Y-m-d'))) {
     $errors[] = "Date cannot be in the past.";
 }
-//if (!preg_match('/^0[5-7][0-9]{8}$/', $phone)) {
-//    $errors[] = "Invalid phone number.";
-//}
+
 if (!empty($phone) && !preg_match('/^0[5-7][0-9]{8}$/', $phone)) {
     $errors[] = "Invalid phone number.";
 }
-
-
-//////////
-//if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-//    echo '<pre>';
-//    var_dump($_POST['roles']);
-//    exit;
-//}
-
-/////////////////////////
 
 
 
@@ -58,14 +44,6 @@ $addedroles = $_POST['roles'] ?? [];
 if (empty($addedroles) || !is_array($addedroles)) {
     $errors[] = "At least one role is required.";
 } else {
-    /*
-foreach ($addedroles as $role) {
-    var_dump($role);
-}
-exit;
-*/
-
-
     foreach ($addedroles as $role) {
         $name = trim($role['name'] ?? '');
         $desc = trim($role['description'] ?? '');
@@ -94,11 +72,8 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
     $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
     if (!in_array($file_type, $allowed_types)) {
         $errors[] = "Only JPG, PNG, or GIF images allowed.";
-    //}
-    //elseif ($file_size > 5 * 1024 * 1024) {
-    //    $errors[] = "Image must be less than 5MB.";
     } else {
-            // ✅ ABSOLUTE filesystem path (inside htdocs)
+
         $upload_dir = $_SERVER['DOCUMENT_ROOT'] . '/Monovent/img/';
 
         if (!is_dir($upload_dir)) {
@@ -111,36 +86,14 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
         $destination = $upload_dir . $new_filename;
 
         if (move_uploaded_file($tmp_path, $destination)) {
-        // ✅ URL path saved to database
+    
         $image_path_for_db = '/Monovent/img/' . $new_filename;
         } else {
         $errors[] = "Failed to save image.";
         }
-
-
-
-    /*
-        $upload_dir = '/Monovent/img/';
-        if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
-        
-        $new_filename = uniqid() . '_' . basename($filename);
-        $destination = $upload_dir . $new_filename;
-
-        if (move_uploaded_file($tmp_path, $destination)) {
-            $image_path_for_db = '/Monovent/img/' . $new_filename;
-        } else {
-            $errors[] = "Failed to save image.";
-        }
-            */
     }
 }
-/*
-if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
-    header("Location: addevent.php");
-    exit();
-}
-    */
+
 
 
 
@@ -148,10 +101,8 @@ if (!empty($errors)) {
 
 
 if (!empty($errors)) {
-    $validation_errors = $errors; // Keep errors in local scope
-    // DO NOT redirect - stay on page to repopulate fields
+    $validation_errors = $errors; 
 } else {
-    // ... [keep your existing try/catch block here] ...
 
 
 try{
@@ -176,7 +127,7 @@ try{
     $event_id = $pdo->lastInsertId();
 
         foreach ($addedroles as $role) {
-        // Insert role (you can allow duplicates — or check if exists later)
+        // Insert role (we can allow duplicates — or check if exists later)
         $stmt = $pdo->prepare("
         INSERT INTO roles (name, description, type, created_at)
         VALUES (?, ?, ?, NOW())
@@ -326,12 +277,6 @@ try{
                 <button type="button" id="addrole-btn" name="addrole-btn">+</button>
                 <div id="addrole" name="addrole">
                     <p>Roles</p>
-                    <!--
-                    <div class="role-card" data-id="newRole.id">
-                    <p>Role Name</p>
-                    <button type="button" class="remove-role">x</button>
-                    </div>
-                    -->
                 </div>
             </div>
             <div>

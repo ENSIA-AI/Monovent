@@ -217,6 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
 */
 
     // Cancel button
+    /*
     cancelBtn.addEventListener("click", () => {
         if (confirm("Are you sure you want to cancel? All entered data will be lost.")) {
             joinForm.reset();
@@ -224,8 +225,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
             //window.location.href = `../html/details.html?eventId=${eventId}`;
             window.history.back();
+            
         }
     });
+    */
+
+    // Cancel button
+cancelBtn.addEventListener("click", () => {
+    if (confirm("Are you sure you want to cancel? All entered data will be lost.")) {
+        joinForm.reset();
+        clearValidationClasses();
+        
+        // Get event ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventId = urlParams.get('event_id');
+        
+        // Always redirect to details page when canceling
+        window.location.href = `/Monovent/eventdetails.php?event_id=${eventId}`;
+    }
+});
 
 /*
     // Form submission
