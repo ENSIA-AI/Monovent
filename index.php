@@ -10,9 +10,53 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MONEVENT - home</title>
     <link rel="stylesheet" href="/Monovent/css/home.css">
+       <style>
+        .alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            text-align: center;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .alert-error {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .alert-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
+        <?php if (!empty($_SESSION['signup_success'])): ?>
+        <div class="alert alert-success">
+            <?= htmlspecialchars($_SESSION['signup_success']) ?>
+        </div>
+        <?php unset($_SESSION['signup_success']); ?>
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['signin_success'])): ?>
+        <div class="alert alert-success">
+            <?= htmlspecialchars($_SESSION['signin_success']) ?>
+        </div>
+        <?php unset($_SESSION['signin_success']); ?>
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['error'])): ?>
+        <div class="alert alert-error">
+            <?= htmlspecialchars($_SESSION['error']) ?>
+        </div>
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
 
     <header>
         <h1>MONOVENT</h1>
@@ -131,7 +175,19 @@ session_start();
         <p>&copy; 2025 Monovent. All rights reserved.</p>
     </footer>
 </body>
-
+    <script>
+        // Auto-hide alerts after 3 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            });
+        }, 3000);
+    </script>
 <!-- <script src="/Monovent/js/home2.js"></script>
         -->
 </html>

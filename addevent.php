@@ -180,7 +180,7 @@ try{
     }
 
     $_SESSION['success'] = "Event created successfully!";
-    header("Location: index.php");
+    header("Location: addevent.php");
     exit();
 
 } catch (Exception $e){
@@ -203,9 +203,60 @@ try{
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Event</title>
     <link rel="stylesheet" href="/Monovent/css/add.css">
+        <style>
+        .alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            text-align: center;
+            padding: 0px 0px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .alert-error {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .alert-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
+           <?php if (!empty($_SESSION['errors'])): ?>
+    <div class="alert alert-error" style="background-color: #f44336; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
+        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
+    </div>
+    <?php unset($_SESSION['errors']); ?>
+<?php endif; ?>
+
+<?php if (!empty($_SESSION['success'])): ?>
+    <div class="alert alert-success" style="background-color: #4CAF50; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
+        <?= htmlspecialchars($_SESSION['success']) ?>
+    </div>
+    <?php unset($_SESSION['success']); ?>
+<?php endif; ?>
+
+<script>
+    // Auto-hide alerts after 3 seconds
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            alert.style.transition = 'opacity 0.5s';
+            alert.style.opacity = '0';
+            setTimeout(function() {
+                alert.remove();
+            }, 500);
+        });
+    }, 3000);
+</script>
 
 
 
@@ -218,11 +269,14 @@ try{
                 <li><a href="/Monovent/index.php#exploreevent">Events</a></li>
                 <li><a href="/Monovent/index.php#aboutus">About</a></li>
                 <li><a href="/Monovent/index.php#contact">Contact</a></li>
-                <li><a href="/Monovent/html/user_profile.html">profile</a></li>
+                <li><a href="/Monovent/html/user_profile.php">profile</a></li>
                 <li><a href="notifications.php">Notifications</a></li>
             </ul>
         </nav>
     </header>
+
+
+ 
 
     <section id="addevent">
         <h1>Add your event</h1>
@@ -323,12 +377,19 @@ try{
     </div>
 
 
-<?php if (!empty($_SESSION['errors'])): ?>
-    <div style="color: red; text-align: center; margin: 10px;">
-        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
-    </div>
-    <?php unset($_SESSION['errors']); ?>
-<?php endif; ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
