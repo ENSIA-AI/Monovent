@@ -1,5 +1,4 @@
 <?php
-ob_start();
 session_start();
 require_once "../config/db.php"; // Make sure your db.php sets up $pdo correctly
 
@@ -73,6 +72,4 @@ try {
     header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
     exit;
 }
-
-ob_end_flush();
 ?>
