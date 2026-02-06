@@ -36,7 +36,7 @@ if ($newPassword !== $confirmPassword) {
 // If there are validation errors, redirect back
 if (!empty($errors)) {
     $_SESSION['errors'] = $errors;
-    header("Location: ../html/reset_password.php?email=" . urlencode($email));
+    header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
     exit;
 }
 
@@ -49,7 +49,7 @@ try {
 
     if (!$user) {
         $_SESSION['errors'] = ["User with this email address not found."];
-        header("Location: ../html/reset_password.php");
+        header("Location: /Monovent/html/reset_password.php");
         exit;
     }
 
@@ -60,16 +60,16 @@ try {
     $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
     if ($updateStmt->execute([$hashedPassword, $email])) {
         $_SESSION['success'] = "Password reset successfully!";
-        header("Location: ../html/signin.php"); // Redirect to sign-in page
+        header("Location: /Monovent/html/signin.php"); // Redirect to sign-in page
         exit;
     } else {
         $_SESSION['errors'] = ["Failed to reset password. Please try again."];
-        header("Location: ../html/reset_password.php?email=" . urlencode($email));
+        header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
         exit;
     }
 } catch (Exception $e) {
     $_SESSION['errors'] = ["An error occurred: " . $e->getMessage()];
-    header("Location: ../html/reset_password.php?email=" . urlencode($email));
+    header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
     exit;
 }
 

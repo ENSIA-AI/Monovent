@@ -25,7 +25,7 @@
             }
             ?>
             
-            <form class="form-inputs" action="../php/reset_password_process.php" method="POST">
+            <form class="form-inputs" action="/Monovent/reset_password_process.php" method="POST">
                 <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
                 <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>
                 <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>
@@ -33,7 +33,7 @@
             </form>
             
             <div class="redirect-text">
-                Remember your password? <a href="../html/signin.php">Sign In</a>
+                Remember your password? <a href="/Monovent/html/signin.php">Sign In</a>
             </div>
         </div>
     </div>
