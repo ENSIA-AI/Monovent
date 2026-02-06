@@ -105,7 +105,7 @@ $roles = $stmt->fetchAll();
     </section>
 
     <div class="nav-buttons">
-        <a href="index.php" id="back">Back</a>
+        <a href="index.php#exploreevent" id="back">Back</a>
         <a href="joinevent.php?event_id=<?= $event_id ?>" id="join">Join Event</a>
     </div>
 
