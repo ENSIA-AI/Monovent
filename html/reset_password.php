@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - Monovent</title>
-    <link rel="stylesheet" href="/Monovent/css/reset_pasword.css">
+    <link rel="stylesheet" href="/Monovent/css/reset_password.css">
 </head>
 <body>
     <div class="page-container">
@@ -61,7 +61,7 @@
             <span class="tech-text">Dev Summit</span>
         </div>
         
-        <div class="mini-icon icon-1 bounce-animation">🔍</div>
+        <div class="mini-icon icon-1 bounce-animation">🔐</div>
         <div class="mini-icon icon-2 fade-animation">💡</div>
         <div class="mini-icon icon-3 bounce-animation delay-2">📱</div>
         <div class="mini-icon icon-4 fade-animation delay-3">🌐</div>

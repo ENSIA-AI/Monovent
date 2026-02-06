@@ -60,7 +60,8 @@ try {
     $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
     if ($updateStmt->execute([$hashedPassword, $email])) {
         $_SESSION['success'] = "Password reset successfully!";
-        header("Location: /Monovent/html/signin.php"); // Redirect to sign-in page
+        // Redirect to signin page
+        header("Location: /Monovent/html/signin.php");
         exit;
     } else {
         $_SESSION['errors'] = ["Failed to reset password. Please try again."];
