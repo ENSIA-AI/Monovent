@@ -1,97 +1,77 @@
+<?php
+session_start();
 
-<?php session_start(); ?><!DOCTYPE html>
+/* get errors + old values from session */
+$errors = $_SESSION['errors'] ?? [];
+$old    = $_SESSION['old'] ?? [];
+
+/* clear session after reading */
+unset($_SESSION['errors'], $_SESSION['old']);
+?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Create Account</title>
-  <link rel="stylesheet" href="/Monovent/css/signup.css" />
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+    <style>
+        body { font-family: Arial; }
+        .form-group { margin-bottom: 15px; }
+        .error { color: red; font-size: 13px; margin-top: 3px; }
+        input { width: 300px; padding: 8px; }
+    </style>
 </head>
 <body>
-  <?php
-if (!empty($_SESSION['errors'])) {
-    echo '<div style="background:#ffe5e5; color:#900; padding:10px; margin-bottom:15px; border-radius:5px;">';
-    foreach ($_SESSION['errors'] as $error) {
-        echo "<p>• $error</p>";
-    }
-    echo '</div>';
-    unset($_SESSION['errors']);
-}
-?>
 
-  <div class="container">
-    <form id="loginForm" class="form-box" action="/Monovent/signup_process.php" method="POST">
-      <h2>Create account</h2>
-      <input type="text" name="fullname" placeholder="Full name" id="fullname"  />
+<h2>Create account</h2>
 
-      <div class="date-input">
-        <input type="date" name="date_of_birth" placeholder="Date of birth"  />
-        <span class="calendar-icon"></span>
-      </div>
+<form method="POST" action="/Monovent/signup_process.php">
 
-      <input type="tel" name="phone" placeholder="Phone number" id="phone"  />
-      <input type="email" name="email" placeholder="E-mail" id="email"  />
-      <input type="text" name="university" placeholder="University" />
-      <input type="text" name="qualifications" placeholder="Qualification" />
-      
-      <div class="password-group">
-        <input type="password" name="password" placeholder="Password" id="password"  />
-        <input type="password" name="password_confirm" placeholder="Confirm password"id="confirmPassword"  />
-      </div>
-
-      <label class="checkbox-label">
-        <input type="checkbox" name="terms"  />
-        I agree to the 
-        <a href="/Monovent/html/termsAndConditions.html" target="_blank">Terms and Conditions</a> and 
-        <a href="/Monovent/html/privacyPolicy.html" target="_blank">Privacy policy</a>
-      </label>
-
-      <button type="submit" class="submit-btn" >Create account</button>
-
-      <p class="login-text">
-        Already have an account? <a href="/Monovent/html/signin.html">Sign in</a>
-      </p>
-    </form>
-  </div>
-   <!-- Tech-themed decorative animations for the right side -->
-    <div class="decoration">
-        <!-- Floating circles -->
-        <div class="shape circle-1 float-animation"></div>
-        <div class="shape circle-2 float-animation delay-1"></div>
-        <div class="shape circle-3 float-animation delay-2"></div>
-        
-        <!-- Tech cards with icons and text -->
-        <div class="tech-card card-1 float-animation">
-            <span class="tech-icon">💻</span>
-            <div class="tech-text">Tech Event</div>
-        </div>
-        
-        <div class="tech-card card-2 bounce-animation">
-            <span class="tech-icon">🚀</span>
-            <div class="tech-text">Innovation</div>
-        </div>
-        
-        <div class="tech-card card-3 pulse-animation">
-            <span class="tech-icon">🔬</span>
-            <div class="tech-text">DNA Lab</div>
-        </div>
-        
-        <div class="tech-card card-4 float-animation delay-1">
-            <span class="tech-icon">⚡</span>
-            <div class="tech-text">Dev Summit</div>
-        </div>
-        
-        <!-- Miniature icons -->
-        <div class="mini-icon icon-1 rotate-animation">🔍</div>
-        <div class="mini-icon icon-2 bounce-animation">💡</div>
-        <div class="mini-icon icon-3 pulse-animation">📱</div>
-        <div class="mini-icon icon-4 float-animation">🌐</div>
-        
-        <!-- Floating text bubbles -->
-        <div class="text-bubble bubble-1 fade-animation">Coding</div>
-        <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
-        <div class="text-bubble bubble-3 fade-animation delay-2">Future</div>
+    <!-- Full name -->
+    <div class="form-group">
+        <input type="text" name="fullname" placeholder="Full name"
+               value="<?= htmlspecialchars($old['fullname'] ?? '') ?>">
+        <?php if (isset($errors['fullname'])): ?>
+            <div class="error"><?= $errors['fullname'] ?></div>
+        <?php endif; ?>
     </div>
-    <!-- <script src="/Monovent/js/signup.js"></script> -->
+
+    <!-- Email -->
+    <div class="form-group">
+        <input type="email" name="email" placeholder="Email"
+               value="<?= htmlspecialchars($old['email'] ?? '') ?>">
+        <?php if (isset($errors['email'])): ?>
+            <div class="error"><?= $errors['email'] ?></div>
+        <?php endif; ?>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+        <input type="password" name="password" placeholder="Password">
+        <?php if (isset($errors['password'])): ?>
+            <div class="error"><?= $errors['password'] ?></div>
+        <?php endif; ?>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+        <input type="text" name="phone" placeholder="Phone (05/06/07...)"
+               value="<?= htmlspecialchars($old['phone'] ?? '') ?>">
+        <?php if (isset($errors['phone'])): ?>
+            <div class="error"><?= $errors['phone'] ?></div>
+        <?php endif; ?>
+    </div>
+
+    <!-- Date of birth -->
+    <div class="form-group">
+        <input type="date" name="date_of_birth"
+               value="<?= htmlspecialchars($old['date_of_birth'] ?? '') ?>">
+        <?php if (isset($errors['date_of_birth'])): ?>
+            <div class="error"><?= $errors['date_of_birth'] ?></div>
+        <?php endif; ?>
+    </div>
+
+    <button type="submit">Sign up</button>
+</form>
+
 </body>
 </html>
