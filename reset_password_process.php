@@ -1,54 +1,77 @@
 <?php
-// /Monovent/php/reset_password.php
-require_once "../config/db.php"; 
+ob_start();
+session_start();
+require_once "../config/db.php"; // Make sure your db.php sets up $pdo correctly
 
+// Initialize errors array
 $errors = [];
 
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: /Monovent/html/reset_password.html");
-    exit;
+// Get POST values
+$email = isset($_POST['email']) ? trim($_POST['email']) : '';
+$newPassword = $_POST['newPassword'] ?? '';
+$confirmPassword = $_POST['confirmPassword'] ?? '';
+
+// Validate email
+if (!$email) {
+    $errors[] = "Email address is missing. Please start over.";
+} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Invalid email address.";
 }
 
-function clean($v) {
-    return trim($v);
-}
-
-$newPassword = clean($_POST["newPassword"] ?? "");
-$confirmPassword = clean($_POST["confirmPassword"] ?? "");
-
-/* ===== VALIDATION ===== */
-if (empty($newPassword)) {
-    $errors[] = "New password is required";
+// Validate passwords
+if (!$newPassword) {
+    $errors[] = "New password is required.";
 } elseif (strlen($newPassword) < 8) {
-    $errors[] = "Password must be at least 8 characters long";
-} elseif (
-    !preg_match("/[a-z]/", $newPassword) ||
-    !preg_match("/[A-Z]/", $newPassword) ||
-    !preg_match("/[0-9]/", $newPassword)
-) {
-    $errors[] = "Password must contain uppercase, lowercase and a number";
+    $errors[] = "Password must be at least 8 characters long.";
 }
 
-if (empty($confirmPassword)) {
-    $errors[] = "Please confirm your password";
-} elseif ($newPassword !== $confirmPassword) {
-    $errors[] = "Passwords do not match";
+if (!$confirmPassword) {
+    $errors[] = "Please confirm your password.";
 }
 
-/* ===== IF ERRORS ===== */
+if ($newPassword !== $confirmPassword) {
+    $errors[] = "Passwords do not match.";
+}
+
+// If there are validation errors, redirect back
 if (!empty($errors)) {
-    echo "<h3>Password Reset Error</h3>";
-    foreach ($errors as $e) {
-        echo "<p style='color:red'>$e</p>";
-    }
-    echo "<a href='/Monovent/html/reset_password.html'>Go back</a>";
+    $_SESSION['errors'] = $errors;
+    header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
     exit;
 }
 
-/* ===== SUCCESS (example) ===== */
+// Process password reset
+try {
+    // Check if user exists
+    $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// $hashed = password_hash($newPassword, PASSWORD_DEFAULT);
-// UPDATE users SET password=? WHERE reset_token=?
+    if (!$user) {
+        $_SESSION['errors'] = ["User with this email address not found."];
+        header("Location: /Monovent/html/reset_password.php");
+        exit;
+    }
 
-header("Location: /Monovent/html/verificationCode.html");
-exit;
+    // Hash the new password
+    $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+
+    // Update password in database
+    $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
+    if ($updateStmt->execute([$hashedPassword, $email])) {
+        $_SESSION['success'] = "Password reset successfully!";
+        header("Location: /Monovent/html/signin.php"); // Redirect to sign-in page
+        exit;
+    } else {
+        $_SESSION['errors'] = ["Failed to reset password. Please try again."];
+        header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
+        exit;
+    }
+} catch (Exception $e) {
+    $_SESSION['errors'] = ["An error occurred: " . $e->getMessage()];
+    header("Location: /Monovent/html/reset_password.php?email=" . urlencode($email));
+    exit;
+}
+
+ob_end_flush();
+?>
