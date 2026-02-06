@@ -95,6 +95,9 @@ try {
             $errors[] = "You must be at least 16 years old";
         }
     }
+    if (empty($dob)) {
+        $errors[] = "Date of birth is required";
+    }
 
     // Experience
     if (!empty($experience) && (!is_numeric($experience) || $experience < 0 || $experience > 60)) {
