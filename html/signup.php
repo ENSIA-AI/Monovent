@@ -14,6 +14,16 @@ unset($_SESSION['errors'], $_SESSION['old']);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Create Account</title>
   <link rel="stylesheet" href="/Monovent/css/signup.css" />
+  <style>
+    .error-message {
+      color: #ff6b6b;
+      font-size: 12px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      display: block;
+      font-weight: 500;
+    }
+  </style>
 </head>
 <body>
 
@@ -25,39 +35,31 @@ unset($_SESSION['errors'], $_SESSION['old']);
     <input type="text" name="fullname" placeholder="Full name" id="fullname"
            value="<?= htmlspecialchars($old['fullname'] ?? '') ?>" />
     <?php if(isset($errors['fullname'])): ?>
-        <div class="error-message" style="color:red; font-size:13px; margin-top:3px;">
-            <?= $errors['fullname'] ?>
-        </div>
+        <span class="error-message">⚠ <?= $errors['fullname'] ?></span>
     <?php endif; ?>
 
     <!-- Date of birth -->
     <div class="date-input">
       <input type="date" name="date_of_birth" placeholder="Date of birth"
              value="<?= htmlspecialchars($old['date_of_birth'] ?? '') ?>" />
-      <span class="calendar-icon"></span>
-      <?php if(isset($errors['date_of_birth'])): ?>
-          <div class="error-message" style="color:red; font-size:13px; margin-top:3px;">
-              <?= $errors['date_of_birth'] ?>
-          </div>
-      <?php endif; ?>
+      <span class="calendar-icon">📅</span>
     </div>
+    <?php if(isset($errors['date_of_birth'])): ?>
+        <span class="error-message">⚠ <?= $errors['date_of_birth'] ?></span>
+    <?php endif; ?>
 
     <!-- Phone -->
     <input type="tel" name="phone" placeholder="Phone number" id="phone"
            value="<?= htmlspecialchars($old['phone'] ?? '') ?>" />
     <?php if(isset($errors['phone'])): ?>
-        <div class="error-message" style="color:red; font-size:13px; margin-top:3px;">
-            <?= $errors['phone'] ?>
-        </div>
+        <span class="error-message">⚠ <?= $errors['phone'] ?></span>
     <?php endif; ?>
 
     <!-- Email -->
     <input type="email" name="email" placeholder="E-mail" id="email"
            value="<?= htmlspecialchars($old['email'] ?? '') ?>" />
     <?php if(isset($errors['email'])): ?>
-        <div class="error-message" style="color:red; font-size:13px; margin-top:3px;">
-            <?= $errors['email'] ?>
-        </div>
+        <span class="error-message">⚠ <?= $errors['email'] ?></span>
     <?php endif; ?>
 
     <!-- University -->
@@ -70,23 +72,21 @@ unset($_SESSION['errors'], $_SESSION['old']);
 
     <!-- Password -->
     <div class="password-group">
-      <input type="password" name="password" placeholder="Password" id="password"  />
-      <?php if(isset($errors['password'])): ?>
-          <div class="error-message" style="color:red; font-size:13px; margin-top:3px;">
-              <?= $errors['password'] ?>
-          </div>
-      <?php endif; ?>
-      <input type="password" name="password_confirm" placeholder="Confirm password" id="confirmPassword"  />
+      <input type="password" name="password" placeholder="Password" id="password" />
+      <input type="password" name="password_confirm" placeholder="Confirm password" id="confirmPassword" />
     </div>
+    <?php if(isset($errors['password'])): ?>
+        <span class="error-message">⚠ <?= $errors['password'] ?></span>
+    <?php endif; ?>
 
     <label class="checkbox-label">
-      <input type="checkbox" name="terms"  />
+      <input type="checkbox" name="terms" />
       I agree to the 
       <a href="/Monovent/html/termsAndConditions.html" target="_blank">Terms and Conditions</a> and 
       <a href="/Monovent/html/privacyPolicy.html" target="_blank">Privacy policy</a>
     </label>
 
-    <button type="submit" class="submit-btn" >Create account</button>
+    <button type="submit" class="submit-btn">Create account</button>
 
     <p class="login-text">
       Already have an account? <a href="/Monovent/html/signin.html">Sign in</a>
@@ -120,10 +120,10 @@ unset($_SESSION['errors'], $_SESSION['old']);
       <div class="tech-text">Dev Summit</div>
   </div>
 
-  <div class="mini-icon icon-1 rotate-animation">🔍</div>
+  <div class="mini-icon icon-1 rotate-animation">🔐</div>
   <div class="mini-icon icon-2 bounce-animation">💡</div>
   <div class="mini-icon icon-3 pulse-animation">📱</div>
-  <div class="mini-icon icon-4 float-animation">🌐</div>
+  <div class="mini-icon icon-4 float-animation">🌍</div>
 
   <div class="text-bubble bubble-1 fade-animation">Coding</div>
   <div class="text-bubble bubble-2 fade-animation delay-1">Science</div>
