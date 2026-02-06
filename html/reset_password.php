@@ -386,9 +386,16 @@ session_start();
             ?>
             
             <form class="form-inputs" action="/Monovent/reset_password_process.php" method="POST">
-                <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
-                <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>
+                <!-- Email Field -->
+                <input type="email" name="email" class="input-field" placeholder="Enter your email" required>
+                
+                <!-- New Password Field -->
+                <input type="password" name="newPassword" class="input-field" placeholder="New Password (minimum 8 characters)" required>
+                
+                <!-- Confirm Password Field -->
                 <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>
+                
+                <!-- Submit Button -->
                 <button type="submit" class="btn-submit">Reset Password</button>
             </form>
             
