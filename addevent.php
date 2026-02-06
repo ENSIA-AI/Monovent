@@ -191,13 +191,13 @@ try{
         $stmt->execute([$event_id, $role_id]);
     }
 
-    $_SESSION['success'] = "Event created successfully!";
+    $_SESSION['add-success'] = "Event created successfully!";
     header("Location: addevent.php");
     exit();
 
 } catch (Exception $e){
     error_log("Event creation failed: " . $e->getMessage());
-    $_SESSION['errors'] = ["Failed to save event. Please try again."];
+    $_SESSION['add-errors'] = ["Failed to save event. Please try again."];
     header("Location: " . ($_SERVER['HTTP_REFERER'] ?? '../addevent.php'));
     exit();
 }
@@ -250,18 +250,18 @@ try{
 <?php endif; ?>
 
 
-           <?php if (!empty($_SESSION['errors'])): ?>
+           <?php if (!empty($_SESSION['add-errors'])): ?>
     <div class="alert alert-error" style="background-color: #f44336; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
-        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['errors'])) ?>
+        <?= implode('<br>', array_map('htmlspecialchars', $_SESSION['add-errors'])) ?>
     </div>
-    <?php unset($_SESSION['errors']); ?>
+    <?php unset($_SESSION['add-errors']); ?>
 <?php endif; ?>
 
-<?php if (!empty($_SESSION['success'])): ?>
+<?php if (!empty($_SESSION['add-success'])): ?>
     <div class="alert alert-success" style="background-color: #4CAF50; color: white; text-align: center; padding: 15px; margin: 100px; border-radius: 5px;">
-        <?= htmlspecialchars($_SESSION['success']) ?>
+        <?= htmlspecialchars($_SESSION['add-success']) ?>
     </div>
-    <?php unset($_SESSION['success']); ?>
+    <?php unset($_SESSION['add-success']); ?>
 <?php endif; ?>
 
 <script>
