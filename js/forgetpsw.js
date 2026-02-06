@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // If validation passes, redirect to reset_password page
         // You can also pass email as parameter if needed
-        window.location.href = '/Monovent/html/reset_password.html?email=' + encodeURIComponent(email);
+        window.location.href = '/Monovent/html/reset_password.php?email=' + encodeURIComponent(email);
     });
 
     // Optional: Allow pressing Enter key to submit
