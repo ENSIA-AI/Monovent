@@ -140,6 +140,122 @@ section a:hover {
 }
 
 /* Specific for #home */
+/* Replace the existing #home styles with this: */
+#home {
+    margin-top: 150px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 40px;
+}
+
+/* Add this new class for the home content container */
+.home-content {
+    flex: 1;
+    text-align: left;
+    max-width: 550px;
+}
+
+.home-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.home-content p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+/* Add this new class for button container */
+.button-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.button-container a {
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #8a63d2, #39aaff);
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 99, 210, 0.3);
+    text-decoration: none;
+}
+
+.button-container a:hover {
+    background: linear-gradient(45deg, #8a63d2a9, #8f77f9);
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+}
+
+/* Add this new class for the image container with floating effect */
+.home-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 500px;
+}
+
+.home-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(138, 99, 210, 0.4);
+    animation: floating 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.home-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Add floating animation */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 #home {
     margin-top: 150px;
     display: flex;
@@ -147,6 +263,7 @@ section a:hover {
     align-items: center;
     gap: 25px;
 }
+*/
 
 #home h3 {
     font-size: 1.8rem;
@@ -522,6 +639,12 @@ footer p {
 
 
 /* === Responsive Design - 600px Only === */
+
+
+/* Update responsive design for home section 
+@media (max-width: 600px) {
+
+*/
 @media (max-width: 600px) {
 
     body,
@@ -546,7 +669,7 @@ footer p {
         padding: 25px;
         margin-top: 100px;
     }
-
+/*
     #home {
         margin-top: 180px;
     }
@@ -558,6 +681,44 @@ footer p {
     #home p {
         font-size: 1.1rem;
     }
+    */
+
+
+        #home {
+        margin-top: 180px;
+        flex-direction: column;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+
+    .home-content {
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .home-content h3 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .home-content p {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .button-container {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .home-image {
+        max-width: 100%;
+    }
+
+    .home-image img {
+        max-width: 300px;
+    }
+
 
     #ourservices>div {
         flex-wrap: wrap;

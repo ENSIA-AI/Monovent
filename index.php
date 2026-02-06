@@ -75,11 +75,18 @@ session_start();
     </header>
 
     <section id="home">
+        <div class="home-content">
         <h3>Empowering Student Events & Collaboration</h3>
         <p>From campus activities to creative services — connect, contribute, and collaborate.</p>
         <h3> Start your journey!</h3>
+        <div class=button-container>
         <a href="/Monovent/html/signin.php">sign in</a>
         <a href="/Monovent/html/signup.php">sign up</a>
+        </div>
+        </div>
+        <div class="home-image">
+            <img src="/Monovent/img/page1/welcome.png" alt="Welcome image">
+        </div>
     </section>
 
     <section id="ourservices">

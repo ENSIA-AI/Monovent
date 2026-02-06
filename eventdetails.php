@@ -46,7 +46,7 @@ $roles = $stmt->fetchAll();
                 <li><a href="index.php#exploreevent">Events</a></li>
                 <li><a href="index.php#aboutus">About</a></li>
                 <li><a href="index.php#contact">Contact</a></li>
-                <li><a href="user_profile.php">Profile</a></li>
+                <li><a href="/Monovent/html/user_profile.php">Profile</a></li>
                 <li><a href="notifications.php">Notifications</a></li>
             </ul>
         </nav>
