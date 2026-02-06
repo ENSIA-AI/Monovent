@@ -1,13 +1,10 @@
-<?php
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - Monovent</title>
-    <link rel="stylesheet" href="../css/reset_password.css">
+    <link rel="stylesheet" href="../css/reset_pasword.css">
 </head>
 <body>
     <div class="page-container">
@@ -17,19 +14,18 @@ session_start();
             </div>
             
             <?php
-            // Display errors
-            if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0) {
+            session_start();
+            if (isset($_SESSION['errors'])) {
                 echo '<div class="error-message show">' . implode('<br>', $_SESSION['errors']) . '</div>';
                 unset($_SESSION['errors']);
             }
-            // Display success
             if (isset($_SESSION['success'])) {
                 echo '<div class="success-message show">' . $_SESSION['success'] . '</div>';
                 unset($_SESSION['success']);
             }
             ?>
-
-            <form class="form-inputs" action="../reset_password_process.php" method="POST">
+            
+            <form class="form-inputs" action="../php/reset_password_process.php" method="POST">
                 <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
                 <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>
                 <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>
@@ -37,7 +33,7 @@ session_start();
             </form>
             
             <div class="redirect-text">
-                Remember your password? <a href="../html/signin.html">Sign In</a>
+                Remember your password? <a href="../html/signin.php">Sign In</a>
             </div>
         </div>
     </div>

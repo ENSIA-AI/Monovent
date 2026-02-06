@@ -60,7 +60,7 @@ try {
     $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
     if ($updateStmt->execute([$hashedPassword, $email])) {
         $_SESSION['success'] = "Password reset successfully!";
-        header("Location: ../html/signin.html"); // Redirect to sign-in page
+        header("Location: ../html/signin.php"); // Redirect to sign-in page
         exit;
     } else {
         $_SESSION['errors'] = ["Failed to reset password. Please try again."];
