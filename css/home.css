@@ -9,6 +9,7 @@
     font-family: 'Amaranth', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+
 body,
 html {
     height: 100%;
@@ -27,7 +28,9 @@ html {
     background-blend-mode: overlay;
     background-color: rgba(0, 0, 0, 0.3);
     color: #fff;
+    /*
     animation: fadeIn 1s ease-in-out;
+    */
     overflow-x: hidden;
 }
 

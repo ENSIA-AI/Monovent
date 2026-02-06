@@ -30,7 +30,9 @@ html {
     background-blend-mode: overlay;
     background-color: rgba(0, 0, 0, 0.3);
     color: #fff;
+    /*
     animation: fadeIn 1s ease-in-out;
+    */
 }
 
 /* === Header Styles === */
