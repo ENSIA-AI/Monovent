@@ -2,7 +2,7 @@
 
 ## 📋 Project Overview
 
-**Monovent** is a comprehensive web-based platform designed to connect event organizers with professionals and volunteers. The platform enables users to create accounts, build professional profiles, post events, and participate in event management through a user-friendly interface.
+Monovent revolutionizes how Algerian university students connect with events and opportunities. Designed for accessibility and ease of navigation, this comprehensive platform enables students and club administrators to manage, promote, and participate in campus events
 
 ---
 
@@ -130,14 +130,9 @@ The event organizer (who posted the event) receives the applications and can:
 - Review all applications
 - Review the applicant's profile and experience
 - Accept or Reject the application
-- Choose which role to accept the applicant for (if they applied for multiple roles)
 
-### 4. Email Notifications
 
-Automated email notifications are sent to:
 
-- **Event Organizer:** When a new application is received
-- **Applicant:** When their application is accepted or rejected
 
 ---
 
@@ -201,22 +196,7 @@ The platform uses MySQL database with the following main tables:
 
 ---
 
-## ✨ Key Features Summary
 
-- ✅ User registration with validation (age 13+, email format, phone format)
-- ✅ Comprehensive profile management with 20+ information fields
-- ✅ Language selection (8 predefined languages)
-- ✅ Unlimited skill addition by users
-- ✅ Event creation with multiple roles per event
-- ✅ Multiple role application by users
-- ✅ Application review system for event organizers
-- ✅ Email notifications for applications and decisions
-- ✅ User portfolio (events joined)
-- ✅ Event history (events created)
-- ✅ Rating and review system
-- ✅ Social media profile links
-- ✅ Password hashing for security
-- ✅ Form validation with error display
 
 ---
 
@@ -320,6 +300,8 @@ The system sends automated notifications for:
 - **Hadjer Benhamou** - Frontend & Backend Developer (Events & Notifications)
 - **Senouici Assia** - Frontend & Backend Developer (Profiles & Portfolio)
 - **zahra Maatallah** - Frontend & Backend Developer (Authentication & History)
+  ## web site Url:
+  
 
 
 
