@@ -18,6 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $raw_password   = $_POST['password'] ?? '';
     $phone          = clean($_POST['phone'] ?? '');
     $date_of_birth  = $_POST['date_of_birth'] ?? '';
+    $qualification  = clean($_POST['qualification'] ?? '');
+    $university     = clean($_POST['university'] ?? '');
+
 
     // =======================
     // Validation
@@ -90,8 +93,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password_hash = password_hash($raw_password, PASSWORD_DEFAULT);
 
     $stmt = $pdo->prepare("
-        INSERT INTO users (full_name, email, password_hash, phone, date_of_birth, created_at)
-        VALUES (?, ?, ?, ?, ?, NOW())
+        INSERT INTO users (full_name, email, password_hash, phone, date_of_birth, qualification, university, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
     ");
 
     $stmt->execute([
@@ -99,7 +102,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email,
         $password_hash,
         $phone,
-        $date_of_birth
+        $date_of_birth,
+        $qualification,
+        $university
     ]);
 
     // Login

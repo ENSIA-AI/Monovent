@@ -61,11 +61,11 @@ unset($_SESSION['errors'], $_SESSION['old']);
     <?php endif; ?>
 
     <!-- University -->
-    <input type="text" name="university" placeholder="University"
+    <input type="text" name="university" placeholder="University" id="university"
            value="<?= htmlspecialchars($old['university'] ?? '') ?>" />
 
     <!-- Qualifications -->
-    <input type="text" name="qualifications" placeholder="Qualification"
+    <input type="text" name="qualifications" placeholder="Qualification" id="qualification"
            value="<?= htmlspecialchars($old['qualifications'] ?? '') ?>" />
 
     <!-- Password -->
