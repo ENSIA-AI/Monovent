@@ -177,57 +177,75 @@ function initLanguageSelection() {
         });
     });
 
-    // Add selected language
-    if (addLanguageBtn) {
-        addLanguageBtn.addEventListener('click', function () {
-            const selectedOption = document.querySelector('.language-option.selected');
-            if (selectedOption) {
-                const languageId = selectedOption.dataset.id;
-                const languageName = selectedOption.querySelector('.language-name').textContent;
-                const languageFlag = selectedOption.querySelector('.language-flag').textContent;
+// Add selected language
+if (addLanguageBtn) {
+    addLanguageBtn.addEventListener('click', function () {
+        const selectedOption = document.querySelector('.language-option.selected');
+        if (selectedOption) {
+            const languageId = selectedOption.dataset.id;
+            const languageName = selectedOption.querySelector('.language-name').textContent;
+            const languageFlag = selectedOption.querySelector('.language-flag').textContent;
 
-                // Check if already added
-                const existingLanguages = Array.from(selectedLanguages.querySelectorAll('.language-tag'));
-                const isAlreadyAdded = existingLanguages.some(lang => lang.dataset.id === languageId);
+            // Check if already added
+            const existingLanguages = Array.from(selectedLanguages.querySelectorAll('.language-tag'));
+            const isAlreadyAdded = existingLanguages.some(lang => lang.dataset.id === languageId);
 
-                if (!isAlreadyAdded) {
-                    const newLanguage = document.createElement('span');
-                    newLanguage.className = 'language-tag';
-                    newLanguage.dataset.id = languageId;
-                    newLanguage.innerHTML = `
-                        <span class="language-flag">${languageFlag}</span>
-                        ${languageName}
-                        <button type="button" class="remove-language">×</button>
-                        <input type="hidden" name="languages[]" value="${languageId}">
-                    `;
+            if (!isAlreadyAdded) {
+                const newLanguage = document.createElement('span');
+                newLanguage.className = 'language-tag';
+                newLanguage.dataset.id = languageId;
+                newLanguage.innerHTML = `
+                    <span class="language-flag">${languageFlag}</span>
+                    ${languageName}
+                    <button type="button" class="remove-language">×</button>
+                    <input type="hidden" name="languages[]" value="${languageId}">
+                `;
 
-                    selectedLanguages.appendChild(newLanguage);
+                selectedLanguages.appendChild(newLanguage);
 
-                    // Add remove functionality
-                    newLanguage.querySelector('.remove-language').addEventListener('click', function (e) {
-                        e.stopPropagation();
-                        newLanguage.style.animation = 'fadeOut 0.3s ease-out';
-                        setTimeout(() => {
-                            if (newLanguage.parentNode) {
-                                newLanguage.parentNode.removeChild(newLanguage);
-                            }
-                        }, 300);
-                    });
+                // Add remove functionality
+                newLanguage.querySelector('.remove-language').addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    newLanguage.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => {
+                        if (newLanguage.parentNode) {
+                            newLanguage.parentNode.removeChild(newLanguage);
+                        }
+                    }, 300);
+                });
 
-                    // Reset selection
-                    languageOptions.forEach(opt => {
-                        opt.classList.remove('selected');
-                        opt.style.background = 'transparent';
-                    });
-                    languageSearch.value = '';
-                    languageDropdown.classList.remove('show');
+                // Reset selection
+                languageOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    opt.style.background = 'transparent';
+                });
+                languageSearch.value = '';
+                languageDropdown.classList.remove('show');
 
-                    // Animate
-                    newLanguage.style.animation = 'bounceIn 0.5s ease-out';
+                // Animate
+                newLanguage.style.animation = 'bounceIn 0.5s ease-out';
+                
+                // Show success message
+                showNotification(languageName + ' added successfully', 'success');
+            } else {
+                // SHOW ERROR MESSAGE FOR DUPLICATE
+                showNotification(languageName + ' is already selected', 'error');
+                
+                // Optional: Highlight the already selected language
+                const duplicateTag = Array.from(existingLanguages).find(lang => lang.dataset.id === languageId);
+                if (duplicateTag) {
+                    duplicateTag.style.animation = 'none';
+                    setTimeout(() => {
+                        duplicateTag.style.animation = 'pulse 0.5s ease-out';
+                    }, 10);
                 }
             }
-        });
-    }
+        } else {
+            // No language selected
+            showNotification('Please select a language first', 'error');
+        }
+    });
+}
 }
 
 function initSkillsManagement() {
