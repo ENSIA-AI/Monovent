@@ -95,11 +95,6 @@ if (!$image || $image['error'] !== UPLOAD_ERR_OK) {
 }
 
 
-
-
-
-
-
 if (!empty($errors)) {
     $validation_errors = $errors; 
 } else {

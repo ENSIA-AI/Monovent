@@ -1,7 +1,6 @@
 /* join.css */
 @import url('https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-/* === Reset Defaults === */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -27,12 +26,10 @@ html {
     background-blend-mode: overlay;
     background-color: rgba(0, 0, 0, 0.3);
     color: #fff;
-    /*
-    animation: fadeIn 1s ease-in-out;
-    */
+
 }
 
-/* === Header Styles === */
+
 header {
     width: 100%;
     max-width: 1200px;
@@ -172,7 +169,7 @@ textarea {
     min-height: 100px;
 }
 
-/* === Role Checkboxes Styling === */
+
 #AvailableRoles {
     background: rgba(255, 255, 255, 0.05);
     padding: 20px;
@@ -218,7 +215,7 @@ textarea {
     color: #39aaff;
 }
 
-/* === Radio Buttons Styling === */
+
 #attendance {
     background: rgba(255, 255, 255, 0.05);
     padding: 20px;
@@ -251,7 +248,7 @@ textarea {
     cursor: pointer;
 }
 
-/* Form buttons */
+
 .form-buttons {
     display: flex;
     flex-direction: column;
@@ -302,7 +299,6 @@ small {
     white-space: pre-line;
 }
 
-/*validation */
 
 input.success,
 textarea.success,
@@ -320,7 +316,7 @@ textarea.error,
     box-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
 }
 
-/* === No Roles Message === */
+
 #AvailableRoles p {
     color: rgba(255, 255, 255, 0.6);
     text-align: center;
@@ -355,7 +351,7 @@ footer p {
     color: #eee;
 }
 
-/* === Animations === */
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -390,7 +386,7 @@ footer p {
     }
 }
 
-/* === Responsive Design === */
+
 @media (max-width: 600px) {
 
     body,

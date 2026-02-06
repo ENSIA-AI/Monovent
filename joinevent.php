@@ -44,21 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $comment = trim($_POST['comment'] ?? '');
     $selected_roles = $_POST['selected_roles'] ?? [];
 
-    // Validate
-    /*
-    if (empty($experience) || empty($motivation) || empty($attendance) || empty($selected_roles)) {
-        $_SESSION['join_error'] = "You should fill all the form.";
-        header("Location: joinevent.php?event_id=$event_id");
-        exit();
-    }
-
-    if (!in_array($attendance, ['Yes', 'Maybe', 'No'])) {
-        $_SESSION['join_error'] = "Invalid attendance option.";
-        header("Location: joinevent.php?event_id=$event_id");
-        exit();
-    }
-        */
-
 
 
     $validation_error = '';
@@ -69,10 +54,8 @@ if (empty($experience) || empty($motivation) || empty($attendance) || empty($sel
 }
 
 if ($validation_error) {
-    // Stay on page - DO NOT redirect
-} else {
-    // ... [keep your existing try/catch block] ...
 
+} else {
 
     try {
         $pdo->beginTransaction();
@@ -117,7 +100,7 @@ if ($validation_error) {
         $pdo->commit();
 
         $_SESSION['success'] = "Successfully joined the event!";
-        //header("Location: joinevent.php?event_id=" . $event_id);
+
         header("Location: /Monovent/index.php#exploreevent"); 
         exit();
     } catch (Exception $e) {
