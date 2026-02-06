@@ -390,7 +390,7 @@ session_start();
                 <input type="email" name="email" class="input-field" placeholder="Enter your email" required>
                 
                 <!-- New Password Field -->
-                <input type="password" name="newPassword" class="input-field" placeholder="New Password (minimum 8 characters)" required>
+                <input type="password" name="newPassword" class="input-field" placeholder="New Password (minimum 6 characters)" required>
                 
                 <!-- Confirm Password Field -->
                 <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>

@@ -44,8 +44,8 @@ if (!$email) {
 // Validate new password
 if (!$newPassword) {
     $errors[] = "New password is required.";
-} elseif (strlen($newPassword) < 8) {
-    $errors[] = "Password must be at least 8 characters long.";
+} elseif (strlen($newPassword) < 6) {
+    $errors[] = "Password must be at least 6 characters long.";
 }
 
 // Validate confirm password
@@ -83,7 +83,7 @@ try {
     $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
 
     // Update password in database
-    $updateStmt = $pdo->prepare("UPDATE users SET password = ? WHERE email = ?");
+    $updateStmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE email = ?");
     $updateSuccess = $updateStmt->execute([$hashedPassword, $email]);
 
     if ($updateSuccess) {
