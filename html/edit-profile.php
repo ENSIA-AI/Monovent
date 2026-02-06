@@ -54,7 +54,8 @@ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
 }
 
 // Helper function for flags
-function getFlagForLanguage($languageName) {
+function getFlagForLanguage($languageName)
+{
     $flags = [
         'English' => '🇬🇧',
         'French' => '🇫🇷',
@@ -295,46 +296,12 @@ foreach ($languages as $langName) {
                                     <i class="fas fa-search search-icon"></i>
                                 </div>
                                 <div class="language-dropdown">
-                                    <div class="language-option" data-id="3">
-                                        <span class="language-flag">🇸🇦</span>
-                                        <span class="language-name">Arabic</span>
-                                    </div>
-                                    <div class="language-option" data-id="1">
-                                        <span class="language-flag">🇺🇸</span>
-                                        <span class="language-name">English</span>
-                                    </div>
-                                    <div class="language-option" data-id="2">
-                                        <span class="language-flag">🇫🇷</span>
-                                        <span class="language-name">French</span>
-                                    </div>
-                                    <div class="language-option" data-id="4">
-                                        <span class="language-flag">🇪🇸</span>
-                                        <span class="language-name">Spanish</span>
-                                    </div>
-                                    <div class="language-option" data-id="5">
-                                        <span class="language-flag">🇩🇪</span>
-                                        <span class="language-name">German</span>
-                                    </div>
-                                    <div class="language-option" data-id="8">
-                                        <span class="language-flag">🇨🇳</span>
-                                        <span class="language-name">Chinese</span>
-                                    </div>
-                                    <div class="language-option" data-id="9">
-                                        <span class="language-flag">🇯🇵</span>
-                                        <span class="language-name">Japanese</span>
-                                    </div>
-                                    <div class="language-option" data-id="10">
-                                        <span class="language-flag">🇷🇺</span>
-                                        <span class="language-name">Russian</span>
-                                    </div>
-                                    <div class="language-option" data-id="6">
-                                        <span class="language-flag">🇮🇹</span>
-                                        <span class="language-name">Italian</span>
-                                    </div>
-                                    <div class="language-option" data-id="7">
-                                        <span class="language-flag">🇵🇹</span>
-                                        <span class="language-name">Portuguese</span>
-                                    </div>
+                                    <?php foreach ($all_languages as $id => $lang): ?>
+                                        <div class="language-option" data-id="<?= $id ?>">
+                                            <span class="language-flag"><?= $lang['flag'] ?></span>
+                                            <span class="language-name"><?= htmlspecialchars($lang['name']) ?></span>
+                                        </div>
+                                    <?php endforeach; ?>
                                 </div>
                                 <button type="button" class="add-language-btn">
                                     <i class="fas fa-plus"></i>
