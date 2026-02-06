@@ -130,7 +130,6 @@ foreach ($languages as $langName) {
                     <div class="profile-photo-section animated-section">
                         <h3>Profile photo</h3>
                         <div class="profile-photo-preview" id="profilePhotoPreview">
-                            <!-- Line ~40 in edit-profile.php -->
                             <img id="profileImage"
                                 src="<?= htmlspecialchars('/Monovent/' . ($user['profile_photo'] ?? 'img/photo_profile_main.jpg')) ?>"
                                 alt="Profile Photo">
@@ -163,13 +162,6 @@ foreach ($languages as $langName) {
                                         <option value="Not available" <?= ($user['availability'] ?? '') == 'Not available' ? 'selected' : '' ?>>Not available</option>
                                     </select>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Age</label>
-                                <input type="number"
-                                    id="ageInput"
-                                    class="form-input"
-                                    value="<?= $age ?>">
                             </div>
                             <div class="form-group">
                                 <label>Location</label>
@@ -311,7 +303,6 @@ foreach ($languages as $langName) {
                         </div>
                     </div>
 
-                    <!-- Social Media Links Section -->
                     <!-- Social Media Links Section -->
                     <div class="form-section no-border animated-section">
                         <h2>Social Media Links</h2>
