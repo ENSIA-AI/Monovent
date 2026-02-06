@@ -29,7 +29,7 @@ session_start();
             }
             ?>
 
-            <form class="form-inputs" action="../php/reset_password_process.php" method="POST">
+            <form class="form-inputs" action="../reset_password_process.php" method="POST">
                 <input type="hidden" name="email" value="<?php echo isset($_GET['email']) ? htmlspecialchars($_GET['email']) : ''; ?>">
                 <input type="password" name="newPassword" class="input-field" placeholder="New Password" required>
                 <input type="password" name="confirmPassword" class="input-field" placeholder="Confirm Password" required>
