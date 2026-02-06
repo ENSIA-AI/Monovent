@@ -31,7 +31,7 @@
           <input type="checkbox" name="remember"  />
           Remember me
         </label>
-        <a href="/Monovent/html/forgetpassword.html" class="forgot-password">Forgot password?</a>
+        <a href="/Monovent/html/reset_password.php" class="forgot-password">Forgot password?</a>
       </div>
 
       <!-- ===== Submit Button ===== -->

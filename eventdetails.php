@@ -53,19 +53,24 @@ $roles = $stmt->fetchAll();
     </header>
 
     <section id="event-header">
-        <div id="event-content">
-            <div id="event-title">
-                <h1><?= htmlspecialchars($event['name']) ?></h1>
-                <img class="eventimage" src="<?= htmlspecialchars($event['image_url']) ?>" alt="Event Image">
-                <p><?= htmlspecialchars($event['description']) ?></p>
-            </div>
-
-            <div id="event-meta">
-                <p><strong>Date:</strong> <?= htmlspecialchars($event['date']) ?></p>
-                <p><strong>Time:</strong> <?= htmlspecialchars($event['time']) ?></p>
-                <p><strong>Location:</strong> <?= htmlspecialchars($event['location']) ?></p>
-            </div>
+<div id="event-content">
+    <div id="event-title">
+        <h1><?= htmlspecialchars($event['name']) ?></h1>
+    </div>
+    <div id="event-main">
+        <div id="event-text">
+            <p><?= htmlspecialchars($event['description']) ?></p>
         </div>
+        <div id="event-image">
+            <img class="eventimage" src="<?= htmlspecialchars($event['image_url']) ?>" alt="Event Image">
+        </div>
+    </div>
+    <div id="event-meta">
+        <p><strong>Date:</strong> <?= htmlspecialchars($event['date']) ?></p>
+        <p><strong>Time:</strong> <?= htmlspecialchars($event['time']) ?></p>
+        <p><strong>Location:</strong> <?= htmlspecialchars($event['location']) ?></p>
+    </div>
+</div>
     </section>
 
     <section id="roles-section">
