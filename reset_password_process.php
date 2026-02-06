@@ -1,6 +1,26 @@
 <?php
 session_start();
-require_once "../config/db.php"; // Make sure your db.php sets up $pdo correctly
+
+// Try multiple possible paths for db.php
+$dbPaths = [
+    "config/db.php",
+    "../config/db.php",
+    __DIR__ . "/config/db.php",
+    __DIR__ . "/../config/db.php",
+];
+
+$dbFound = false;
+foreach ($dbPaths as $path) {
+    if (file_exists($path)) {
+        require_once $path;
+        $dbFound = true;
+        break;
+    }
+}
+
+if (!$dbFound) {
+    die("Error: Could not find db.php file. Checked paths: " . implode(", ", $dbPaths));
+}
 
 // Initialize errors array
 $errors = [];
