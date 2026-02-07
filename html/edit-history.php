@@ -52,14 +52,13 @@ if (isset($_POST['save'])) {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Valid email is required.";
     if (!$phone) $errors[] = "Phone number is required.";
 
-    // Validate date is in the past
     if ($date) {
         $event_date = new DateTime($date);
         $today = new DateTime();
         $today->setTime(0, 0, 0); // Set to start of day
         
-        if ($event_date > $today) {
-            $errors[] = "Event date must be in the past.";
+        if ($event_date < $today) {
+            $errors[] = "Event date must be in the future.";
         }
     }
 
