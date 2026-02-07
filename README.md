@@ -4,6 +4,13 @@
 
 Monovent revolutionizes how Algerian university students connect with events and opportunities. Designed for accessibility and ease of navigation, this comprehensive platform enables students and club administrators to manage, promote, and participate in campus events
 
+## SERVICES
+🎯 user account
+🎯 event management
+🎯 notifications
+🎯 rating and reviews
+🎯 user skills
+🎯 user languages
 ---
 
 ## 👤 User Registration & Profile Management
