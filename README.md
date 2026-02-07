@@ -8,12 +8,12 @@ Monovent revolutionizes how Algerian university students connect with events and
 
 
 ## SERVICES
-##🎯 user account
-##🎯 event management
-##🎯 notifications
-##🎯 rating and reviews
-##🎯 user skills
-##🎯 user languages
+## 🎯 user account
+## 🎯 event management
+## 🎯 notifications
+## 🎯 rating and reviews
+## 🎯 user skills
+## 🎯 user languages
 ---
 
 ## 👤 User Registration & Profile Management
