@@ -4,6 +4,9 @@
 
 Monovent revolutionizes how Algerian university students connect with events and opportunities. Designed for accessibility and ease of navigation, this comprehensive platform enables students and club administrators to manage, promote, and participate in campus events
 
+## web site Url: http://monovent.byethost32.com/
+
+
 ## SERVICES
 🎯 user account
 🎯 event management
@@ -159,8 +162,6 @@ A separate **HISTORY** section shows:
 
 - All events the user has posted/created as an organizer
 - Event status and dates
-- Number of applications and acceptances for each event
-
 ---
 
 ## 🔄 User Flow Diagram
@@ -187,8 +188,10 @@ The platform uses MySQL database with the following main tables:
 - **event_roles** - Linking events with their available roles
 - **applications** - User applications to events
 - **reviews** - Ratings and reviews from other users
-- **user_skills** - Skills associated with users
-- **user_languages** - Languages spoken by users
+- **skills** - Skills added by all the users in the platform
+- **user_skills** - Skills associated with user
+- **languages** - Languages available in the platform (prefailed)
+- **user_languages** - Languages spoken by user
 - **notifications** - System notifications for applications and status changes
 - **password_resets** - Password recovery functionality
 
@@ -211,7 +214,7 @@ The platform uses MySQL database with the following main tables:
 
 ### Frontend Development
 
-| Developer | Hadjer Benhamou | Senouici Assia | Maatallah |
+| Developer | Hadjer Benhamou | Senouci Assia | Maatallah |
 |-----------|-----------------|----------------|-----------|
 | **Home Page** | ✅ | | |
 | **Notifications Page** | ✅ | | |
@@ -232,7 +235,7 @@ The platform uses MySQL database with the following main tables:
 
 ### Backend Development
 
-| Developer | Hadjer Benhamou | Senouici Assia | Maatallah |
+| Developer | Hadjer Benhamou | Senouci Assia | Maatallah |
 |-----------|-----------------|----------------|-----------|
 | **Home Page Logic** | ✅ | | |
 | **Notifications Backend** | ✅ | | |
@@ -259,7 +262,6 @@ This project demonstrates proficiency in:
 - Database design and SQL
 - User authentication and security
 - Form validation and error handling
-- Email integration and notifications
 - Session management
 - UI/UX design principles
 - Object-oriented programming concepts
@@ -274,11 +276,12 @@ This project demonstrates proficiency in:
 ### Sign Up Validation
 
 - ✅ Full name: Minimum 3 characters required
-- ✅ Email: Valid email format required
+- ✅ Email: Valid email format required 
 - ✅ Password: Minimum 6 characters required
 - ✅ Phone: Must start with 05, 06, or 07 and have 10 digits total
 - ✅ Date of Birth: User must be 13+ years old
 - ✅ Duplicate email: Each email can only be registered once
+- ✅ Events date: dates in the past are not accepted
 
 ---
 
@@ -305,9 +308,8 @@ The system sends automated notifications for:
 ## 👨‍💻 Team Members
 
 - **Hadjer Benhamou** - Frontend & Backend Developer (Events & Notifications)
-- **Senouici Assia** - Frontend & Backend Developer (Profiles & Portfolio)
+- **Senouci Assia** - Frontend & Backend Developer (Profiles & Portfolio)
 - **zahra Maatallah** - Frontend & Backend Developer (Authentication & History)
-  ## web site Url: http://monovent.byethost32.com/
   
 
 
