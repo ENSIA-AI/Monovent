@@ -34,6 +34,20 @@ html {
     overflow-x: hidden;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* Add padding-top to all sections to account for fixed header */
+section {
+    scroll-margin-top: 130px; /* This creates space above each section when scrolling to it */
+}
+
+
+
+
+
+
 /* === Header Styles === */
 header {
     width: 100%;

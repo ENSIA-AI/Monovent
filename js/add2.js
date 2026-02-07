@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
             existingRoles.forEach(card => card.remove());
             clearValidationClasses();
             addedRoles = [];
-            window.location.href = "/Monovent/index.php";
+            window.location.href = "/Monovent/index.php#exploreevent";
         }
     });
 
