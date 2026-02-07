@@ -99,7 +99,7 @@ if ($validation_error) {
 
         $pdo->commit();
 
-        $_SESSION['success'] = "Successfully joined the event!";
+        $_SESSION['home-success'] = "Successfully joined the event!";
 
         header("Location: /Monovent/index.php#exploreevent"); 
         exit();

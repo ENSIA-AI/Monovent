@@ -212,11 +212,11 @@ $notifications = $stmt->fetchAll();
 </head>
 <body>
     
-<?php if (!empty($_SESSION['success'])): ?>
+<?php if (!empty($_SESSION['home-success'])): ?>
 <div class="alert alert-success">
-    <?= htmlspecialchars($_SESSION['success']) ?>
+    <?= htmlspecialchars($_SESSION['home-success']) ?>
 </div>
-<?php unset($_SESSION['success']); ?>
+<?php unset($_SESSION['home-success']); ?>
 <?php endif; ?>
 
 <?php if (!empty($_SESSION['error'])): ?>
