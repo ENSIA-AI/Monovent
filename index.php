@@ -46,11 +46,11 @@ session_start();
         <?php unset($_SESSION['home-success']); ?>
     <?php endif; ?>
 
-    <?php if (!empty($_SESSION['error'])): ?>
+    <?php if (!empty($_SESSION['home-error'])): ?>
         <div class="alert alert-error">
-            <?= htmlspecialchars($_SESSION['error']) ?>
+            <?= htmlspecialchars($_SESSION['home-error']) ?>
         </div>
-        <?php unset($_SESSION['error']); ?>
+        <?php unset($_SESSION['home-error']); ?>
     <?php endif; ?>
 
     <header>

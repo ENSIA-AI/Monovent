@@ -153,7 +153,7 @@ if (isset($_POST['save'])) {
 
             <p>
                 <label>Date:</label>
-                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date'] ?? ''); ?>" max="<?php echo date('Y-m-d'); ?>" required>
+                <input type="date" name="event_date" value="<?php echo htmlspecialchars($event['date'] ?? ''); ?>" min="<?php echo date('Y-m-d'); ?>" required>
             </p>
 
             <p>
