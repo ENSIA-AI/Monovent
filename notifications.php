@@ -140,6 +140,74 @@ $notifications = $stmt->fetchAll();
     background-color: #4CAF50;
     color: white;
 }
+
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+        body, html {
+        padding: 0 20px;
+        gap: 30px;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    #notifications-section {
+        width: 100%;
+        margin: 170px 15px 100px 15px;
+        padding: 30px 15px;
+    }
+    
+    .notification {
+        padding: 20px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .notification p {
+        font-size: 0.95rem;
+        margin: 6px 0;
+    }
+    
+    .notification small {
+        font-size: 0.8rem;
+    }
+    
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .actions a {
+        padding: 12px 25px;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+    }
+    
+    .alert {
+        min-width: 90%;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    section h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+}
     </style>
 </head>
 <body>
@@ -186,9 +254,10 @@ $notifications = $stmt->fetchAll();
 
                     <?php if ($notif['type'] === 'application'): 
                         $stmt = $pdo->prepare("
-                            SELECT a.*, u.full_name as applicant_name, u.id as applicant_id
+                            SELECT a.*, u.full_name as applicant_name, u.id as applicant_id, r.name as role_name, r.type as role_type
                             FROM applications a
                             JOIN users u ON a.user_id = u.id
+                            JOIN roles r ON a.role_id = r.id                 
                             WHERE a.id = ?
                         ");
                         $stmt->execute([$notif['related_id']]);
@@ -199,6 +268,7 @@ $notifications = $stmt->fetchAll();
                             <div style="margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px;">
                                 <p><strong>Motivation:</strong> <?= htmlspecialchars($app['motivation']) ?></p>
                                 <p><strong>Experience:</strong> <?= htmlspecialchars($app['experience_description']) ?></p>
+                                <p><strong>Role:</strong> <?= htmlspecialchars($app['role_name']) ?> - <?= htmlspecialchars($app['role_type']) ?></p>
                                 <p><strong>Attendance:</strong> <?= htmlspecialchars($app['attendance']) ?></p>
                                 <?php if (!empty($app['comments'])): ?>
                                     <p><strong>Comments:</strong> <?= htmlspecialchars($app['comments']) ?></p>

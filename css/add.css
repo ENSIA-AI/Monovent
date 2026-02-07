@@ -90,6 +90,15 @@ nav ul li a:hover {
 }
 
 
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 130px; /* This creates space above each section when scrolling to it */
+}
+
+
 #addevent {
     width: 100%;
     max-width: 800px;
@@ -102,6 +111,7 @@ nav ul li a:hover {
     margin-bottom: 20px;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
     animation: slideInFromBottom 0.8s ease-out 0.2s both;
+    scroll-margin-top: 150px;
 }
 
 #addevent:hover {
