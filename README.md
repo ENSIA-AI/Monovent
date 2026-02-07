@@ -45,7 +45,7 @@ The platform distinguishes between **Languages** and **Skills**:
 | Aspect | Languages | Skills |
 |--------|-----------|--------|
 | **Definition** | Predefined languages the platform offers | User-defined professional competencies |
-| **Quantity** | 8 languages available | User can add unlimited skills |
+| **Quantity** | 10 languages available | User can add unlimited skills |
 | **Input Method** | Checkbox selection | Free text input by user |
 | **Available Languages** | English, French, Arabic, Spanish, German, Italian, Portuguese, Chinese, Japanese, Russian | User determines (e.g., Web Development, Data Analysis, Leadership, etc.) |
 
