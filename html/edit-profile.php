@@ -164,13 +164,6 @@ foreach ($languages as $langName) {
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Age</label>
-                                <input type="number"
-                                    id="ageInput"
-                                    class="form-input"
-                                    value="<?= $age ?>">
-                            </div>
-                            <div class="form-group">
                                 <label>Location</label>
                                 <input type="text" value="<?= htmlspecialchars($user['location'] ?? '') ?>" class="form-input" name="location">
                             </div>
